@@ -2,7 +2,7 @@
 
 ## 1. Scope and source of truth
 
-This is an English-only extraction of the rules implemented by the V7.4 Block IDE and Retro text IDE. It documents the existing V7 DSL; it does not introduce a new language or change either IDE.
+This is an English-only extraction of the rules implemented by the V7.6 Block IDE and Retro text IDE. It documents the V7 DSL with the V7.6 representation-safety fixes. The XML engine and block catalog remain unchanged; DSL parsing/output and this reference are synchronized.
 
 The extraction is based on each IDE's actual `BLOCK_DEFS`, DSL lookup tables, parser, serializer, V7 preservation wrappers, and IDE admission/export guards. Both editions contain 389 definitions. Their definition order and six definition records differ; those differences are retained below rather than silently merged.
 
@@ -172,13 +172,15 @@ Freq "A" octave
 _Screen
 cp.alt
 In.thr
+cp.in.thr
+%cp.in.thr()
 Craft.alt "craftName"
 Craft.n2id "craftName"
 Craft.id2n craftId
 Part.mass partId
 Part.n2id "partName"
-Part.l2p expression
-Part.p2l expression
+%cp.part.l2p(partId,vectorExpr)
+%cp.part.p2l(partId,vectorExpr)
 Planet.mass "planetName"
 Planet.pos expression
 Planet.posasl expression
@@ -210,6 +212,46 @@ Additional identity rules:
 - `Craft`, `Part`, and `Planet` are distinct namespaces. Their string-name and expression arguments differ by operation; use the extracted maps and generic argument contracts rather than assuming one universal calling convention.
 - Legacy string-led extra arguments for `Planet.llagl`/`Planet.llasl` can be consumed by the parser without becoming extra XML slots. Use the supported one-slot generic/modern shape for reliable generation; this legacy acceptance is not a four-slot schema.
 - `op.random`, `var.ref.local`, `var.ref.list`, and `var.ref.list.local` are emitted generically when needed to preserve identity.
+
+### 6.1 IDs, aliases, and safe automatic output
+
+A stable block ID is not automatically a bare DSL alias. For example, `planet.mass` is an identity, `%planet.mass(cp.pname)` is a generic call, and `Planet.mass "planetName"` is a narrower shorthand. Preserve case and punctuation. Likewise, `Input.Throttle` is an XML property value, not a DSL expression.
+
+Input-state reads support the preferred `In.thr` spelling, its exact zero-argument ID `cp.in.thr`, and `%cp.in.thr()`. The same exact-ID acceptance applies to the other entries in the `inputState` map. This is not permission to invent arbitrary `cp.*` names. `thr=expr` writes the throttle command; it is not the input-read expression.
+
+V7.6 output uses shorthand only for argument shapes it can retain without loss. An expression in a literal-shaped slot, a differently typed value, an ambiguous reference, or an unsupported short-form argument count triggers `%ID(...)` output. More generic syntax after conversion is intentional; it does not change a block's semantics.
+
+| Operation | Short-form boundary | Dynamic / exact form |
+|---|---|---|
+| Mapped `Planet.*` name queries | Quoted string constant | `%planet.mass(cp.pname)`, `%planet.atmosphereHeight(cp.pname)` |
+| `Craft.n2id`, `Part.n2id` | Quoted string constant | `%cp.craft.n2id(nameExpr)`, `%cp.part.n2id(nameExpr)` |
+| `hex`, `Freq` | First argument is a quoted string constant | `%vec.hex(textExpr)`, `%sound.freq(noteExpr,octaveExpr)` |
+| `bc`, `bcg`, `bca`, `bcw` | Channel is a quoted string constant | `%msg.broadcast.local(channelExpr,payloadExpr)` and the matching broadcast ID |
+| `input` | Title and prompt are quoted string constants | `%ui.userinput(titleExpr,promptExpr)` |
+| `agN` | Integer group spelling and literal Boolean state | `%input.ag(groupExpr,conditionExpr)` |
+| `log` | Optional literal Boolean flag | `%disp.log(messageExpr,conditionExpr)` |
+| `// comment` | Single physical line of literal text | `%misc.comment(textExpr)` or a quoted newline-bearing text argument |
+| Part coordinate transforms | Historical `Part.l2p` / `Part.p2l` shorthand supplies only its first slot | `%cp.part.l2p(partId,vectorExpr)`, `%cp.part.p2l(partId,vectorExpr)` |
+
+Other Part-property and list-mutation output conservatively uses generic nodes. Existing supported handwritten shorthand remains accepted; do not interpret its continued acceptance as a complete serialization contract. A direct text Constant in a craft-reference slot is not interchangeable with the name-to-ID wrapper produced by `Craft.alt "craftName"`; generic output preserves that distinction.
+
+For `str.join` and `str.format`, the catalogued minimum variadic item count is one. `%str.join("")` and `%str.format("message","")` supply an actual empty item; `%str.join()` and `%str.format("message")` are rejected as missing required items.
+
+Vector constructors remain expressions, including when passed into vector-shaped generic arguments. They are not silently folded into vector Constants or zero components. A vector Constant whose source string cannot be represented by the three-number compact widget is retained as an explicit Constant node; two-component and unparsed source strings are not replaced with `(0, 0, 0)`. Preservation is not runtime validation of an unparsed vector string. Explicit `%var.ref...` arguments retain scalar/list and local/global identities even in a list-reference-shaped slot. A bare reference can still be interpreted as a list reference by the generic list-operation convenience path; use an explicit reference ID for exact identity.
+
+Runnable example:
+
+```dsl
+!"Dynamic arguments"
+group=1
+@S{
+  mass=%planet.mass(cp.pname)
+  top=%planet.atmosphereHeight(cp.pname)
+  %input.ag(group,cp.alt > 1000)
+  %disp.log("altitude check",cp.alt > 1000)
+  %input.locknavvec(vec cp.tt 2 3)
+}
+```
 
 ## 7. MFD convenience forms
 
@@ -249,12 +291,16 @@ Rules:
 2. Attribute braces are optional. Argument parentheses are required even when there are zero arguments.
 3. Accepted ordinary attributes are the definition's declared attributes. `pos` and `_xml7` are special preservation fields.
 4. A fixed attribute cannot be reassigned to another semantic operation. Use the matching block ID. Unknown ordinary attributes are errors; imported extra XML attributes belong in preservation metadata.
-5. Positional arguments follow non-body slots in the original slot order. Variadic arguments follow the fixed non-body arguments.
+5. Positional arguments follow non-body slots in the original slot order. Variadic arguments follow the fixed non-body arguments. Supply at least `variadicSlot.min` items when declared; V7.6 rejects missing required variadic items rather than allowing a later XML pass to invent zero values. An empty string can be an actual item in generic form.
 6. Bodies follow the parentheses, one brace block per body slot in slot order. They are statement lists, not expression arguments.
 7. Excess arguments on a nonvariadic definition are errors. Missing arguments can leave defaults/empty slots in the existing implementation; do not rely on that as a complete or meaningful generated program. Supply the intended argument contract explicitly.
 8. Expression positions and top-level `Expressions` reject instruction/Event nodes through IDE admission guards. Imported expressions inside `Instructions` can instead produce a preservation warning; this is not permission to insert instructions into expression slots.
 9. The catalog's original slot indices include bodies. A generic argument index excludes bodies. Never confuse those two indices when constructing `_xml7.body`.
 10. `%ctl.else` has a non-body slot in its raw definition. Preserve it when round-tripping source. A generic `(F)` example illustrates slot order; it does not establish how the game executes that slot.
+
+Explicit `%const.*` arguments remain full literal nodes; quoted/numeric/Boolean literal tokens may use the compact slot representation. This avoids inventing context-specific text attributes or changing Boolean presentation merely by converting to DSL.
+
+Explicit generic reference arguments are not automatically converted between scalar and list identities. A vector constructor argument remains a vector-construction expression, rather than being folded into a Constant.
 
 Slot kinds:
 
@@ -385,7 +431,7 @@ history=[]
 
 ## 13. Extracted shorthand maps
 
-The following maps are copied from the actual reference exports. They agree between the two V7.4 flavors. Keys and values are implementation identifiers, not translated labels. An empty map means the exporter provided no entries; it must not be filled with invented values.
+The following maps are copied from the actual reference exports. They agree between the two V7.6 flavors. Keys and values are implementation identifiers, not translated labels. An empty map means the exporter provided no entries; it must not be filled with invented values.
 
 ### telemetry
 
@@ -1806,7 +1852,7 @@ Default generic form:
 Default generic form:
 
 ```text
-%var.set(x,0)
+%var.set(%var.ref{variableName:"x"}(),0)
 ```
 
 ```json
@@ -1867,7 +1913,7 @@ Default generic form:
 Default generic form:
 
 ```text
-%var.change(x,0)
+%var.change(%var.ref{variableName:"x"}(),0)
 ```
 
 ```json
@@ -1928,7 +1974,7 @@ Default generic form:
 Default generic form:
 
 ```text
-%var.set.listinit(x,0)
+%var.set.listinit(%var.ref.list{variableName:"x"}(),0)
 ```
 
 ```json
@@ -5166,7 +5212,7 @@ Default generic form:
 Default generic form:
 
 ```text
-%list.get(x,0)
+%list.get(%var.ref.list{variableName:"x"}(),0)
 ```
 
 ```json
@@ -5228,7 +5274,7 @@ Default generic form:
 Default generic form:
 
 ```text
-%list.index(x,0)
+%list.index(%var.ref.list{variableName:"x"}(),0)
 ```
 
 ```json
@@ -5290,7 +5336,7 @@ Default generic form:
 Default generic form:
 
 ```text
-%list.length(x)
+%list.length(%var.ref.list{variableName:"x"}())
 ```
 
 ```json
@@ -5337,7 +5383,7 @@ Default generic form:
 Default generic form:
 
 ```text
-%setlist.add(x,0)
+%setlist.add(%var.ref.list{variableName:"x"}(),0)
 ```
 
 ```json
@@ -5399,7 +5445,7 @@ Default generic form:
 Default generic form:
 
 ```text
-%setlist.insert(x,0,0)
+%setlist.insert(%var.ref.list{variableName:"x"}(),0,0)
 ```
 
 ```json
@@ -5476,7 +5522,7 @@ Default generic form:
 Default generic form:
 
 ```text
-%setlist.remove(x,0)
+%setlist.remove(%var.ref.list{variableName:"x"}(),0)
 ```
 
 ```json
@@ -5538,7 +5584,7 @@ Default generic form:
 Default generic form:
 
 ```text
-%setlist.set(x,0,0)
+%setlist.set(%var.ref.list{variableName:"x"}(),0,0)
 ```
 
 ```json
@@ -5615,7 +5661,7 @@ Default generic form:
 Default generic form:
 
 ```text
-%setlist.sort(x)
+%setlist.sort(%var.ref.list{variableName:"x"}())
 ```
 
 ```json
@@ -5662,7 +5708,7 @@ Default generic form:
 Default generic form:
 
 ```text
-%setlist.reverse(x)
+%setlist.reverse(%var.ref.list{variableName:"x"}())
 ```
 
 ```json
@@ -5709,7 +5755,7 @@ Default generic form:
 Default generic form:
 
 ```text
-%setlist.clear(x)
+%setlist.clear(%var.ref.list{variableName:"x"}())
 ```
 
 ```json
@@ -23277,8 +23323,6 @@ Default generic form:
 
 ## 16. Extraction provenance and limits
 
-Extracted from the actual V7.4 per-flavor reference data and checked against both running IDEs. Core sources are each flavor's `01-engine.js` through `11-app_dsl_parse.js`; effective IDE admission rules are also in `23-ide-v3-adapters.js` (Block) or `14-ide-v3-adapters.js` (Retro), with final export checks in the corresponding `ui-v7-script.js`. Advisory types and reference exports come from `types-v73.js` and `reference-v73.js` modules retained by V7.4. Historical filenames do not imply a new DSL grammar version.
+Extracted from the actual V7.6 per-flavor reference data and checked against both running IDEs. Core sources are each flavor's `01-engine.js` through `11-app_dsl_parse.js`; effective IDE admission rules are also in `23-ide-v3-adapters.js` (Block) or `14-ide-v3-adapters.js` (Retro), with final export checks in the corresponding `ui-v7-script.js`. Advisory types and reference exports come from `types-v73.js` and `reference-v73.js` modules retained by V7.6. Historical filenames do not imply a new DSL grammar version.
 
-This document intentionally excludes UI operation instructions, local-storage configuration, AI API configuration, and translated non-English labels. It contains no new engine implementation or invented game validation rules.
-
-Extraction checks: both exported dictionaries were compared with the running IDEs; all 389 Block catalog entries were accounted for, and the six Retro differences were compared by stable ID. The three complete DSL examples and two complete XML examples were parsed, structurally checked, and converted using both complete IDE environments (10 example checks). These checks do not constitute game-runtime validation.
+This document intentionally excludes UI operation instructions, local-storage configuration, AI API configuration, and translated non-English labels. The V7.6 DSL output policy is documented in Section 6.1; no game-runtime validation rules are invented.

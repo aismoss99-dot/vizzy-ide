@@ -2,7 +2,7 @@
 
 ## 1. Scope and source of truth
 
-This English-only reference extracts the XML rules actually used by the V7.4 Block IDE and Retro text IDE. It describes the existing parser, serializer, V7 compatibility/preservation layer, IDE admission/export guards, and the complete definition catalogs. It is not an official game XSD and does not change the IDE kernels.
+This English-only reference extracts the XML rules actually used by the V7.6 Block IDE and Retro text IDE. It describes the existing parser, serializer, V7 compatibility/preservation layer, IDE admission/export guards, and the complete definition catalogs. It is not an official game XSD. V7.6 changes DSL representation safety, not the XML engine or block definitions.
 
 Each flavor has 389 stable block definitions. The Block IDE is the baseline catalog below; six differing Retro definition records are reproduced separately. Do not assume that a matching display name implies the same XML shape. In particular, the screen-size expression differs between flavors.
 
@@ -201,7 +201,15 @@ Non-body children consume one child in order. Body slots only consume a child if
 
 The IDE's admission guard rejects instruction/Event nodes in any expression argument, including literal-shaped, reference-shaped, and variadic positions. It also rejects instruction/Event nodes under top-level `Expressions`. This is a structural rule, not a general numeric/text/Boolean type checker.
 
-### 8.2 Missing values and placeholders
+### 8.2 DSL conversion boundary
+
+Literal-shaped XML slots are not restricted to the constants accepted by a particular DSL shorthand. A planet-name slot may contain a recognized expression such as the current planet property. Its dynamic DSL representation is `%planet.mass(cp.pname)`, not the string-only `Planet.mass "name"` shorthand.
+
+V7.6 preserves dynamic arguments through generic DSL output instead of replacing them with constants or emitting an unreadable shorthand. This also applies to dynamic activation-group/log flags, broadcast channels, comments, dialog text, and other literal-shaped arguments. Reference flags and vector-construction identities remain significant; do not cast them just to fit a shorthand.
+
+XML-only import/export and XML-to-DSL-to-XML are distinct paths. Verification of the first does not certify the second, and comparison of catalog records does not test either executable behavior. Cross-format tests should compare represented structure and attributes after normalizing only permitted differences such as generated IDs and formatting. Unknown game-runtime behavior is not resolved by a successful conversion.
+
+### 8.3 Missing values and placeholders
 
 The base serializer can emit default Constants and `<!-- EMPTY SLOT -->` comments for unresolved editor slots. This is draft/default behavior, not a guarantee that an incomplete program is meaningful or game-valid. Import does not silently manufacture missing required child values when doing so would lose source information; the V7 wrapper turns the older parser's replacement/default/skip diagnostics into an import failure.
 
@@ -218,11 +226,11 @@ Representative Constant forms:
 
 Use the actual stored literal attribute to identify its storage type. A text attribute containing `123` or `#ff8800` remains text. A slot's default shape does not automatically cast the supplied value.
 
-A literal can remain a full explicit node instead of being collapsed into a small editor value when collapsing would lose position or source metadata. Some text-shaped slot definitions add `xmlAttrs` such as replacement-related attributes when a text literal is emitted through that convenience path; retain those slot flags rather than applying them to all Constants.
+A literal can remain a full explicit node instead of being collapsed into a small editor value when collapsing would lose position or source metadata. Some text-shaped slot definitions add `xmlAttrs` such as replacement-related attributes when a text literal is emitted through that convenience path; retain those slot flags rather than applying them to all Constants. If collapsing an imported Constant would invent slot-specific attributes that were absent in the source, V7.6 retains an explicit Constant node instead.
 
 Boolean style presence is source-sensitive. Explicit source style, including an empty or nondefault value, can be retained; an absent style can remain absent. Newly created Boolean nodes/literal slots have context-specific style defaults in the serializer. Do not normalize every Boolean to a universally required `style="true"` or `style="false"` regardless of source and parent.
 
-`Constant vector="..."` and the vector-construction expression are different definitions. The existing literal-widget parser/folding helper expects three comma-separated values; two-component values must not be assumed safe through every compact editing path. Full source strings and metadata may preserve more than those convenience paths expose.
+`Constant vector="..."` and the vector-construction expression are different definitions. The existing literal-widget parser/folding helper expects three comma-separated values; two-component values must not be assumed safe through every compact editing path. V7.6 retains a full explicit Constant node when its source vector string cannot be represented by the three-number compact widget, rather than substituting zero components. This includes two-component and unparsed source strings; preserving a source string does not validate its game-runtime meaning. Manual compact-widget editing still has its own three-component limits.
 
 The vector/tuple icon does not establish dimensionality. PID pitch/roll values are user-confirmed three-component; MFD color is user-confirmed RGB with three components. No numeric color range is asserted. Color is a usage hint, not a fifth Constant storage attribute. Other color APIs do not automatically inherit MFD's confirmed dimensionality.
 
@@ -11832,8 +11840,6 @@ Raw definitions refer to label keys for blocks, slots, and option display names.
 
 ## 18. Extraction provenance and limits
 
-The catalog comes from the actual V7.4 `BLOCK_DEFS` exports. Behavioral rules were inspected in both flavors' `07-app_xml.js`, `08-app_xml_parse.js`, and the installed compatibility wrappers in `11-app_dsl_parse.js`, together with the IDE admission/export guards. Raw historical tolerant-parser messages are not taken as the effective V7.4 import policy where later wrappers override them.
+The catalog comes from the actual V7.6 `BLOCK_DEFS` exports. Behavioral rules were inspected in both flavors' `07-app_xml.js`, `08-app_xml_parse.js`, and the installed compatibility wrappers in `11-app_dsl_parse.js`, together with the IDE admission/export guards. Raw historical tolerant-parser messages are not taken as the effective V7.6 import policy where later wrappers override them.
 
 Type annotations are advisory metadata and are not part of the raw XML definitions. This extraction does not add a game XSD, promise arbitrary unknown XML support, or claim true game execution. Consult dsl.md for DSL forms, all shorthand maps, complete argument/body contracts, and type-evidence limits.
-
-Extraction checks: both exported dictionaries were compared with the running IDEs; all 389 Block catalog entries were accounted for, and the six Retro differences were compared by stable ID. The three complete DSL examples and two complete XML examples were parsed, structurally checked, and converted using both complete IDE environments (10 example checks). These checks do not constitute game-runtime validation.
