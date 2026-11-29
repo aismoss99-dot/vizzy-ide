@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta name="vizzy-ui-version" content="7.5.1">
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Retro — Vizzy DSL/XML IDE</title>
@@ -4568,7 +4569,8 @@ function setupKeyboard(){
       // findbar specific
       if(e.target.id==='findInput' && e.key==='Enter'){ e.preventDefault(); gotoHit(e.shiftKey?-1:1); return; }
       if(e.target.id==='palSearch') return; // normal typing in search
-      if(ctrl) return handleGlobalCtrl(e); // allow ctrl+c etc inside textarea
+      // Native fields own their clipboard, selection and undo shortcuts.
+      if(ctrl && !['a','c','x','v','z','y'].includes(e.key.toLowerCase()))return handleGlobalCtrl(e);
       return;
     }
 
@@ -5097,15 +5099,18 @@ const IDEGuard = (() => {
 
 /* Shared themed mobile keyboard; routes to existing editing APIs, never the parser. */
 /* Stable keyboard DOM, delegated pointer input, and cancellable hold-repeat. */
+/* Stable code-key DOM with one authoritative target for code keys, paste and IME. */
 function setupStudioKeyboard(){
   const toolbar=document.getElementById('toolbar');
   const toggle=document.createElement('button');toggle.id='studioKeyboardToggle';toggle.className='tb';toggle.type='button';toggle.textContent='⌨ Keyboard';toggle.setAttribute('aria-controls','studioKeyboard');toggle.setAttribute('aria-expanded','false');toolbar.prepend(toggle);
   const box=document.createElement('section');box.id='studioKeyboard';box.setAttribute('aria-label','Code keyboard');
   box.innerHTML='<div class="vk-top"><strong>CODE KEYS <span id="vkMode">/ ABC</span></strong><span id="vkTarget">DSL</span><span><button type="button" id="vkSystem">System input</button><button type="button" id="vkHide" aria-label="Hide keyboard">Hide ▾</button></span></div><div id="vkRows"></div>';
   document.body.append(box);
-  const native=document.createElement('textarea');native.id='vkNative';native.setAttribute('aria-label','System input');native.autocapitalize='off';native.autocomplete='off';native.spellcheck=false;document.body.append(native);
-  let field=null,shift=false,symbol=false,composing=false,lastHeight=-1;
-  const holds=new Map();
+  const nativePanel=document.createElement('section');nativePanel.id='retroNativeInputPanel';nativePanel.hidden=true;nativePanel.setAttribute('role','dialog');nativePanel.setAttribute('aria-label','System input for DSL');
+  nativePanel.innerHTML='<header><strong>DSL / SYSTEM INPUT</strong><span><button type="button" id="vkNativeCode">Code keys</button><button type="button" id="vkNativeDone">Done</button></span></header><p>Type or paste with your system keyboard. Changes are kept in the DSL editor.</p>';
+  const native=document.createElement('textarea');native.id='vkNative';native.setAttribute('aria-label','System input');native.autocapitalize='off';native.autocomplete='off';native.spellcheck=false;native.inputMode='text';native.wrap='off';nativePanel.append(native);document.body.append(nativePanel);
+  let field=null,shift=false,symbol=false,composing=false,lastHeight=-1,mode='code',nativeSnapshot='',fromNative=false;
+  const fieldModes=new WeakMap(),holds=new Map();
   const tools=['Undo','Redo','Paste','Home','End','↑','Del','Apply'];
   const abc=['1234567890','qwertyuiop','asdfghjkl','zxcvbnm'].map(s=>[...s]);
   const symbols=['1 2 3 4 5 6 7 8 9 0','! @ # $ % ^ & * ( )','{ } [ ] < > = + - _','\\ | / : ; " \' , . ? ~ `'].map(s=>s.split(' '));
@@ -5117,41 +5122,72 @@ function setupStudioKeyboard(){
   function draw(){
     const chars=symbol?symbols:abc.map(r=>r.map(c=>shift?c.toUpperCase():c));
     const rows=[tools,...chars,[symbol?'ABC':'123','Shift','Tab','←','↓','→','Space','⌫','↵']];
-    pool.forEach((row,i)=>row.forEach((b,j)=>{
-      const k=rows[i][j];b.hidden=!k;if(!k)return;
-      b.dataset.key=k;b.setAttribute('aria-label',k);b.textContent=k==='Space'?'space':k;
-      b.classList.toggle('space',k==='Space');b.classList.toggle('wide',k.length>1&&k!=='Space');b.classList.toggle('active',k==='Shift'&&shift);
-    }));
+    pool.forEach((row,i)=>row.forEach((b,j)=>{const k=rows[i][j];b.hidden=!k;if(!k)return;b.dataset.key=k;b.setAttribute('aria-label',k);b.textContent=k==='Space'?'space':k;b.classList.toggle('space',k==='Space');b.classList.toggle('wide',k.length>1&&k!=='Space');b.classList.toggle('active',k==='Shift'&&shift);}));
     box.dataset.symbols=String(symbol);document.getElementById('vkMode').textContent='/ '+(symbol?'123':shift?'SHIFT':'ABC');
   }
+  const touch=()=>window.VizzyMobileViewport?.isTouch()||navigator.maxTouchPoints>0||matchMedia('(any-pointer:coarse)').matches;
   function editable(el){return el&&el!==native&&el.matches('textarea,input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=color]):not([type=range])')&&!el.readOnly&&!el.disabled;}
-  document.addEventListener('focusin',e=>{if(editable(e.target)){field=e.target;document.getElementById('vkTarget').textContent=field.id==='palSearch'?'SEARCH':'FIELD';}});
-  function focusEditor(){field=null;document.activeElement?.blur?.();document.getElementById('vkTarget').textContent='DSL';}
+  function visible(el){return el?.isConnected&&!el.closest('.collapsed,[hidden]')&&el.getClientRects().length>0;}
+  function label(){document.getElementById('vkTarget').textContent=field?(field.id==='palSearch'?'SEARCH':field.id==='importTextarea'?'IMPORT':'FIELD'):'DSL';document.body.classList.toggle('retro-code-field',!!field&&box.classList.contains('open'));}
+  function prepareField(el){
+    if(!editable(el))return;
+    // Pointerdown happens before focus, so inputmode is set before the OS opens an IME.
+    if(touch())el.inputMode=fieldModes.get(el)==='system'?'text':box.classList.contains('open')?'none':'text';
+  }
+  document.addEventListener('pointerdown',e=>{if(editable(e.target))prepareField(e.target);},{capture:true,passive:true});
+  document.addEventListener('focusin',e=>{if(editable(e.target)){field=e.target;prepareField(field);label();}});
+  function nativeSelection(){cursorIndex=Math.max(0,Math.min(dslText.length,native.selectionEnd??0));selectionAnchor=Math.max(0,Math.min(dslText.length,native.selectionStart??cursorIndex));}
+  function flushNative(){if(composing)return;if(native.value!==dslText){pushHistory();dslText=native.value;nativeSelection();fromNative=true;try{onDslChange();}finally{fromNative=false;nativeSnapshot=dslText;}}else nativeSelection();}
+  function leaveNative(){if(nativePanel.hidden)return;native.blur();composing=false;flushNative();nativePanel.hidden=true;document.body.classList.remove('retro-native-open');}
+  function focusEditor(){leaveNative();field=null;document.activeElement?.blur?.();label();}
   window.addEventListener('pointerdown',e=>{if(e.target.closest('#editorScroll,#palList'))focusEditor();},true);
-  function fieldText(text){
-    const f=field,a=f.selectionStart??f.value.length,b=f.selectionEnd??a;
-    try{f.setRangeText(text,a,b,'end');}catch(_){f.value=f.value.slice(0,a)+text+f.value.slice(b);}
+  function setRange(f,a,b=a){try{f.setSelectionRange(a,b);}catch(_){} }
+  function replaceField(f,text,a=f.selectionStart??f.value.length,b=f.selectionEnd??a){
+    if(!visible(f))return;
+    try{f.setRangeText(text,a,b,'end');}catch(_){f.value=f.value.slice(0,a)+text+f.value.slice(b);setRange(f,a+text.length);}
     f.dispatchEvent(new Event('input',{bubbles:true}));
   }
+  function fieldText(text){if(field)replaceField(field,text);}
+  function rememberPaste(e){const text=e.clipboardData?.getData('text/plain');if(typeof text==='string'&&text.length)clipboardText=text;}
+  // A native paste updates its own textarea normally. Remember only the pasted fragment
+  // for the code keyboard fallback; importing a textbox still requires Confirm Import.
+  document.addEventListener('paste',rememberPaste,true);
+  async function readClipboard(){
+    try{if(navigator.clipboard?.readText){const text=await navigator.clipboard.readText();if(text){clipboardText=text;return text;}}}catch(_){}
+    return clipboardText||'';
+  }
+  async function pasteIntoField(){
+    const target=field;if(!visible(target))return;
+    const a=target.selectionStart??target.value.length,b=target.selectionEnd??a,before=target.value;
+    const text=await readClipboard();
+    if(field!==target||!visible(target)||target.value!==before)return;
+    if(text)replaceField(target,text,a,b);else{systemInput();appAlert('Paste with the system keyboard in the current field.');}
+  }
+  pasteText=async function(){
+    if(field&&visible(field)){await pasteIntoField();return;}
+    if(!nativePanel.hidden){native.focus({preventScroll:true});return;}
+    const before=dslText,a=cursorIndex,b=selectionAnchor,text=await readClipboard();
+    if(before!==dslText||a!==cursorIndex||b!==selectionAnchor)return;
+    if(text){insertTextAtCursor(text);toast(`Pasted ${text.length} chars`);}else{systemInput();toast('Paste into the system input area, then return to Code keys.');}
+  };
   function fieldKey(key){
     const f=field,a=f.selectionStart??f.value.length,b=f.selectionEnd??a;
-    if(key==='Apply'){const id=f.id;f.dispatchEvent(new Event('change',{bubbles:true}));field=document.getElementById(id);return;}
+    if(key==='Apply'){f.dispatchEvent(new Event('change',{bubbles:true}));if(f.id)field=document.getElementById(f.id);label();return;}
     if(key==='Undo'||key==='Redo'){appAlert('Use the system keyboard to undo or redo in this field.');return;}
-    if(key==='Paste'){navigator.clipboard?.readText().then(fieldText).catch(()=>appAlert('Use system input to paste.'));return;}
-    if(['←','→','Home','End'].includes(key)){
-      const at=key==='Home'?0:key==='End'?f.value.length:Math.max(0,Math.min(f.value.length,key==='←'?a-1:b+1));try{f.setSelectionRange(at,at);}catch(_){}return;
+    if(key==='Paste'){pasteIntoField();return;}
+    if(['←','→','Home','End'].includes(key)){const at=key==='Home'?0:key==='End'?f.value.length:Math.max(0,Math.min(f.value.length,key==='←'?a-1:b+1));setRange(f,at);return;}
+    if(key==='↑'||key==='↓'){
+      const start=f.value.lastIndexOf('\n',Math.max(0,a-1))+1,col=a-start;
+      if(key==='↑'){const prevEnd=start-1,prevStart=prevEnd<0?0:f.value.lastIndexOf('\n',Math.max(0,prevEnd-1))+1;setRange(f,Math.max(0,Math.min(prevEnd,prevStart+col)));}
+      else{const end=f.value.indexOf('\n',b),next=end<0?f.value.length:end+1,nextEnd=f.value.indexOf('\n',next);setRange(f,Math.min(next+col,nextEnd<0?f.value.length:nextEnd));}return;
     }
-    if(key==='↑'||key==='↓')return;
-    if(key==='⌫'||key==='Del'){
-      let s=a,e=b;if(s===e){if(key==='⌫')s=Math.max(0,s-1);else e=Math.min(f.value.length,e+1);}
-      try{f.setRangeText('',s,e,'end');}catch(_){}f.dispatchEvent(new Event('input',{bubbles:true}));return;
-    }
+    if(key==='⌫'||key==='Del'){let s=a,e=b;if(s===e){if(key==='⌫')s=Math.max(0,s-1);else e=Math.min(f.value.length,e+1);}replaceField(f,'',s,e);return;}
     fieldText(key==='Space'?' ':key==='Tab'?'  ':key==='↵'?'\n':key);
   }
   function press(key){
     if(key==='Shift'){shift=!shift;draw();return;}
     if(key==='123'||key==='ABC'){symbol=!symbol;draw();return;}
-    if(field&&(!field.isConnected||field.closest('.collapsed')||!field.getClientRects().length))focusEditor();
+    if(field&&!visible(field))focusEditor();
     if(field){fieldKey(key);return;}
     const commands={Undo:undo,Redo:redo,Paste:pasteText,Home:()=>moveHome(shift),End:()=>moveEnd(shift),'←':()=>moveCursor('left',shift),'→':()=>moveCursor('right',shift),'↑':()=>moveCursor('up',shift),'↓':()=>moveCursor('down',shift),'⌫':deleteSelectionOrBack,Del:deleteForward,'↵':smartEnter,Tab:()=>smartTab(shift),Apply:()=>{try{window.RetroEngine?.flush();}catch(e){appAlert(e.message);}}};
     if(commands[key])commands[key]();else insertTextAtCursor(key==='Space'?' ':key);
@@ -5160,35 +5196,54 @@ function setupStudioKeyboard(){
   function stop(id){const h=holds.get(id);if(!h)return;clearTimeout(h.delay);clearInterval(h.repeat);h.button.classList.remove('is-pressed');holds.delete(id);}
   function stopAll(){[...holds.keys()].forEach(stop);}
   box.addEventListener('pointerdown',e=>{
-    const button=e.target.closest('.vk-key');if(!button||button.hidden||e.button>0)return;
-    e.preventDefault();e.stopPropagation();
-    const key=button.dataset.key;stop(e.pointerId);button.classList.add('is-pressed');
-    const h={button,key,delay:0,repeat:0};holds.set(e.pointerId,h);
-    try{button.setPointerCapture(e.pointerId);}catch(_){}
-    press(key);
+    const button=e.target.closest('.vk-key');if(!button||button.hidden||e.button>0)return;e.preventDefault();e.stopPropagation();
+    // Dismiss a previously opened system keyboard without losing the field/caret.
+    if(field&&document.activeElement===field){const f=field,a=f.selectionStart,b=f.selectionEnd;f.blur();f.inputMode='none';fieldModes.set(f,'code');setRange(f,a,b);}
+    const key=button.dataset.key;stop(e.pointerId);button.classList.add('is-pressed');const h={button,key,delay:0,repeat:0};holds.set(e.pointerId,h);try{button.setPointerCapture(e.pointerId);}catch(_){}press(key);
     if(['⌫','Del','←','→','↑','↓'].includes(key))h.delay=setTimeout(()=>{h.repeat=setInterval(()=>press(key),65);},340);
   });
   box.addEventListener('pointermove',e=>{const h=holds.get(e.pointerId);if(!h)return;const r=h.button.getBoundingClientRect();if(e.clientX<r.left-6||e.clientX>r.right+6||e.clientY<r.top-6||e.clientY>r.bottom+6)stop(e.pointerId);},{passive:true});
   window.addEventListener('pointerup',e=>stop(e.pointerId),true);window.addEventListener('pointercancel',e=>stop(e.pointerId),true);box.addEventListener('lostpointercapture',e=>stop(e.pointerId));window.addEventListener('blur',stopAll);
   box.addEventListener('click',e=>{const b=e.target.closest('.vk-key');if(b&&e.detail===0)press(b.dataset.key);});
-  function size(){
-    const height=box.classList.contains('open')?box.getBoundingClientRect().height:0;
-    if(height===lastHeight)return;lastHeight=height;document.documentElement.style.setProperty('--vk-height',height+'px');window.dispatchEvent(new Event('studio-keyboard-resize'));
+  function size(){const height=box.classList.contains('open')?box.getBoundingClientRect().height:0;if(height===lastHeight)return;lastHeight=height;document.documentElement.style.setProperty('--vk-height',height+'px');window.dispatchEvent(new Event('studio-keyboard-resize'));}
+  function show(open){
+    stopAll();if(open){leaveNative();mode='code';if(field&&!visible(field))field=null;if(field&&visible(field)){const a=field.selectionStart,b=field.selectionEnd;fieldModes.set(field,'code');field.inputMode='none';field.blur();setRange(field,a,b);}}
+    box.classList.toggle('open',open);document.body.classList.toggle('retro-code-keys',open);toggle.setAttribute('aria-expanded',String(open));toggle.classList.toggle('on',open);label();size();
   }
-  function show(open){stopAll();box.classList.toggle('open',open);toggle.setAttribute('aria-expanded',String(open));toggle.classList.toggle('on',open);size();}
   function activate(el,fn){el.addEventListener('pointerdown',e=>{if(e.button>0)return;e.preventDefault();e.stopPropagation();fn();});el.addEventListener('click',e=>{if(e.detail===0)fn();});}
   activate(toggle,()=>show(!box.classList.contains('open')));activate(document.getElementById('vkHide'),()=>show(false));
   function systemInput(){
-    show(false);if(field?.isConnected){field.focus();return;}
-    native.value=dslText;native.focus({preventScroll:true});native.setSelectionRange(Math.min(cursorIndex,selectionAnchor),Math.max(cursorIndex,selectionAnchor));
+    mode='system';show(false);
+    if(field&&visible(field)){fieldModes.set(field,'system');field.inputMode='text';field.blur();field.focus({preventScroll:true});return;}
+    field=null;native.value=dslText;nativeSnapshot=dslText;nativePanel.hidden=false;document.body.classList.add('retro-native-open');native.inputMode='text';native.focus({preventScroll:true});native.setSelectionRange(Math.min(cursorIndex,selectionAnchor),Math.max(cursorIndex,selectionAnchor));label();
   }
   activate(document.getElementById('vkSystem'),systemInput);
+  activate(document.getElementById('vkNativeCode'),()=>show(true));
+  activate(document.getElementById('vkNativeDone'),()=>{leaveNative();mode='code';field=null;label();});
   native.addEventListener('compositionstart',()=>composing=true);
-  function flush(){if(composing||native.value===dslText)return;pushHistory();dslText=native.value;cursorIndex=native.selectionEnd;selectionAnchor=native.selectionStart;onDslChange();}
-  native.addEventListener('input',flush);native.addEventListener('compositionend',()=>{composing=false;flush();});
+  native.addEventListener('input',e=>{if(!e.isComposing)flushNative();});
+  native.addEventListener('compositionend',()=>{composing=false;flushNative();});
+  native.addEventListener('select',()=>{if(!nativePanel.hidden&&!composing)nativeSelection();});
+  native.addEventListener('blur',()=>{if(!composing&&!nativePanel.hidden)flushNative();});
+  nativePanel.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();leaveNative();show(true);}});
   window.addEventListener('keydown',e=>{if(e.target.closest('#studioKeyboard,#studioKeyboardToggle')&&e.target.tagName==='BUTTON'&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopImmediatePropagation();e.target.click();}},true);
-  window.RetroKeyboard={show,isOpen:()=>box.classList.contains('open'),systemInput,focusEditor,size};
-  draw();show(matchMedia('(max-width:700px), (pointer:coarse) and (max-height:500px) and (max-width:1000px)').matches);new ResizeObserver(size).observe(box);window.addEventListener('resize',size);
+  const importField=document.getElementById('importTextarea');
+  const switches=document.createElement('div');switches.className='retro-input-modes';switches.innerHTML='<button type="button" id="retroImportCode">Code keys</button><button type="button" id="retroImportSystem">System keyboard / Paste</button><span>Textbox changes are imported only after confirmation.</span>';
+  importField.before(switches);
+  activate(document.getElementById('retroImportCode'),()=>{field=importField;fieldModes.set(field,'code');show(true);field.focus({preventScroll:true});});
+  activate(document.getElementById('retroImportSystem'),()=>{field=importField;systemInput();});
+  // Program replacement must never be overwritten later by an old native buffer.
+  const previousDslChange=onDslChange;
+  onDslChange=function(){
+    if(!fromNative&&!nativePanel.hidden&&dslText!==nativeSnapshot){native.value=dslText;nativeSnapshot=dslText;setRange(native,Math.min(cursorIndex,selectionAnchor),Math.max(cursorIndex,selectionAnchor));}
+    return previousDslChange.apply(this,arguments);
+  };
+  for(const name of ['openIo','openHelp','newProgram_','loadDemo','processImport']){
+    const previous=window[name];if(typeof previous!=='function')continue;
+    window[name]=function(){leaveNative();if(['newProgram_','loadDemo','processImport'].includes(name)){field=null;label();}return previous.apply(this,arguments);};
+  }
+  window.RetroKeyboard={show,isOpen:()=>box.classList.contains('open'),systemInput,focusEditor,size,getTarget:()=>field?.id||(!nativePanel.hidden?'vkNative':'dsl'),getMode:()=>mode};
+  draw();show(matchMedia('(max-width:700px), (pointer:coarse) and (max-height:500px) and (max-width:1000px)').matches||(touch()&&screen.width<=700));new ResizeObserver(size).observe(box);window.addEventListener('resize',size);
 }
 
 function setupStudioChrome(terminal){
@@ -6135,6 +6190,131 @@ function setup(){
  window.addEventListener('pagehide',flushOnExit);window.addEventListener('beforeunload',flushOnExit,true);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flushOnExit();});
  window.RetroLocalStorage=Object.freeze({keys:{...keys},flush:()=>flush(true),savePreferences:savePrefs,show:showPanel,clear:clearDraft,load:loadSaved,get state(){return state;},get pending(){return !!timer;}});
  if(disabled)label('unavailable',detail);else if(!knownRaw&&!damaged)label('ready','Autosave starts when you edit. Use Local drafts for manual save and recovery.');
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup);else setup();
+})();
+
+</script>
+
+<style>
+/* Retain application-defined field sizes, including desktop-site layouts. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
+/* Never trap a browser zoom behind canvas gestures. Only active when the visual
+   viewport is narrower than the layout viewport; normal canvas pinch stays intact. */
+html.page-zoom-recovery body,
+html.page-zoom-recovery #canvasViewport,
+html.page-zoom-recovery #canvasViewport.build-mode,
+html.page-zoom-recovery #canvasViewport *,
+html.page-zoom-recovery #editorScroll,
+html.page-zoom-recovery #dslRenderArea{touch-action:pan-x pan-y pinch-zoom!important;}
+html.page-zoom-recovery #cursorArrow{opacity:.35;}
+
+</style>
+<style>
+/* Keep the existing terminal palette and code-key style. */
+.retro-input-modes{display:flex;gap:6px;align-items:center;flex-wrap:wrap;}
+.retro-input-modes button,#retroNativeInputPanel button{font:12px/1.4 var(--editor-font,monospace);color:var(--green,var(--text));background:#12251b;border:1px solid var(--line);border-radius:5px;padding:7px 10px;min-height:36px;cursor:pointer;touch-action:manipulation;}
+.retro-input-modes span{font:11px/1.5 var(--editor-font,monospace);color:var(--text-dim);}
+body.retro-code-keys #ioModal{bottom:var(--vk-height,0px);padding:7px;}
+body.retro-code-keys #ioModal>.modal{max-height:calc(var(--app-height,100dvh) - var(--vk-height,0px) - 14px);}
+#retroNativeInputPanel[hidden]{display:none!important;}
+#retroNativeInputPanel{position:fixed;z-index:19100;top:calc(var(--native-visual-top,0px) + 8px);left:8px;right:8px;margin:0 auto;width:calc(100% - 16px);max-width:960px;max-height:calc(var(--native-visual-height,100dvh) - 16px);height:360px;display:flex;flex-direction:column;box-sizing:border-box;padding:10px;border:1px solid var(--green-dim);border-radius:8px;background:var(--bg-panel,#101d19);color:var(--text);box-shadow:0 8px 32px #0009;overflow:auto;}
+#retroNativeInputPanel header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;flex:none;}
+#retroNativeInputPanel header strong{font:700 12px/1.4 var(--editor-font,monospace);color:var(--green);}
+#retroNativeInputPanel header span{display:flex;gap:6px;}
+#retroNativeInputPanel p{font:12px/1.5 var(--editor-font,monospace);color:var(--text-dim);margin:7px 0;flex:none;}
+body.terminal-v2 #retroNativeInputPanel #vkNative{position:static!important;display:block;opacity:1;pointer-events:auto;width:100%;height:100%;min-height:70px;bottom:auto;left:auto;top:auto;flex:1;box-sizing:border-box;resize:none;white-space:pre;overflow:auto;touch-action:manipulation;user-select:text;-webkit-user-select:text;background:#040c08;color:var(--text);border:1px solid var(--line);border-radius:5px;padding:9px;font:16px/1.5 var(--editor-font,monospace);}
+body.terminal-v2.retro-native-open #retroFloat{z-index:19220;}
+body.terminal-v2.retro-native-open #retroFloatPanel.open{z-index:19210;}
+body.terminal-v2.retro-native-open #retroFloatBackdrop.open{z-index:19200;}
+/* Reserve the default floating-menu corner instead of covering Done. */
+@media(max-width:700px), (pointer:coarse) and (max-height:500px) and (max-width:1000px){
+ #retroNativeInputPanel header{padding-right:45px;}
+}
+
+</style>
+<script>
+/* UI-only mobile viewport policy. Never changes a program or forces page scale. */
+(function(){
+'use strict';
+const root=document.documentElement;
+let frame=0,touchSeen=false;
+const touch=()=>touchSeen||navigator.maxTouchPoints>0||matchMedia('(any-pointer:coarse)').matches||('ontouchstart'in window);
+function zoomed(){
+ const vv=window.visualViewport,layout=root.clientWidth||innerWidth;
+ // Compare visual/layout widths, not scale > 1: desktop-site mode may start below 1.
+ return !!(touch()&&vv&&layout>0&&vv.width<layout*.97);
+}
+function editable(el){return el?.matches?.('textarea,input:not([type=button]):not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=file]),[contenteditable="true"],[contenteditable=""]')&&!el.disabled&&!el.readOnly;}
+function refresh(){
+ frame=0;const mobile=touch();root.classList.toggle('touch-input-v75',mobile);
+ // Do not derive any field font size from screen/layout ratios. A desktop-site
+ // viewport is not a physical screen measurement; scaling every field breaks layout.
+ root.style.removeProperty('--touch-field-font');
+ const vv=window.visualViewport;for(const [name,value]of [['--native-visual-height',(vv?.height||innerHeight)+'px'],['--native-visual-top',(vv?.offsetTop||0)+'px']])if(root.style.getPropertyValue(name)!==value)root.style.setProperty(name,value);
+ root.classList.toggle('page-zoom-recovery',zoomed());
+ const active=document.activeElement;
+ if(editable(active)&&(!active.isConnected||!active.getClientRects().length))active.blur();
+ root.classList.toggle('native-field-active',!!editable(document.activeElement));
+}
+function schedule(){if(!frame)frame=requestAnimationFrame(refresh);}
+document.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'){touchSeen=true;refresh();}},{capture:true,passive:true});
+document.addEventListener('focusin',refresh,true);document.addEventListener('focusout',()=>{schedule();setTimeout(schedule,200);},true);
+window.addEventListener('resize',schedule);window.addEventListener('orientationchange',schedule);window.addEventListener('pageshow',schedule);
+window.visualViewport?.addEventListener('resize',schedule);window.visualViewport?.addEventListener('scroll',schedule);
+new MutationObserver(records=>{if(records.some(r=>r.target!==root))schedule();}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class','hidden','style']});
+window.VizzyMobileViewport=Object.freeze({isTouch:touch,isPageZoomed:zoomed,refresh,shouldYieldPageGesture:()=>zoomed()});
+refresh();
+})();
+
+</script>
+<style>
+/* Same terminal palette; no keyboard or workspace redesign. */
+#retroKeyboardRecall[hidden]{display:none!important;}
+#retroKeyboardRecall{position:fixed;z-index:19300;transform-origin:top left;left:8px;top:8px;display:block;box-sizing:border-box;min-width:94px;min-height:40px;max-width:calc(100vw - 16px);padding:8px 12px;border:1px solid var(--green-dim,#3d7650);border-radius:6px;background:var(--bg-panel,#10201c);color:var(--green,#7de59a);box-shadow:0 3px 12px #0007;font:13px/1.4 var(--editor-font,ui-monospace,monospace);letter-spacing:0;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;}
+#retroKeyboardRecall:focus-visible{outline:2px solid currentColor;outline-offset:2px;}
+
+</style>
+<script>
+/* A dedicated touch recall control, independent of toolbar, menus and field focus. */
+(function(){
+'use strict';
+function setup(){
+ if(!window.RetroKeyboard||document.getElementById('retroKeyboardRecall'))return;
+ const keyboard=document.getElementById('studioKeyboard');
+ const button=document.createElement('button');button.type='button';button.id='retroKeyboardRecall';
+ button.textContent='Code keys';button.setAttribute('aria-label','Show code keyboard');button.setAttribute('aria-controls','studioKeyboard');button.setAttribute('data-native-ui','1');button.hidden=true;document.body.append(button);
+ let frame=0;
+ function set(name,value){if(button.style[name]!==value)button.style[name]=value;}
+ function refresh(){
+  frame=0;
+  const touch=window.VizzyMobileViewport?.isTouch()||navigator.maxTouchPoints>0||matchMedia('(any-pointer:coarse)').matches;
+  const shown=RetroKeyboard.isOpen();button.hidden=!touch||shown;button.setAttribute('aria-expanded',String(shown));
+  if(button.hidden)return;
+  const vv=window.visualViewport,left=vv?.offsetLeft||0,top=vv?.offsetTop||0;
+  const width=vv?.width||document.documentElement.clientWidth||innerWidth,height=vv?.height||innerHeight;
+  // Measure against the visible viewport, so page zoom/pan and an OS keyboard
+  // cannot leave the recall control at an off-screen layout-viewport corner.
+  const scale=1/Math.max(.25,Math.min(8,Number(vv?.scale)||1));
+  set('transform','scale('+scale+')');
+  const rect=button.getBoundingClientRect(),gap=8;
+  set('left',(left+Math.max(gap,width-rect.width-gap))+'px');
+  set('top',(top+Math.max(gap,height-rect.height-gap))+'px');
+ }
+ function schedule(){if(!frame)frame=requestAnimationFrame(refresh);}
+ function open(){
+  // show(true) already commits the native buffer or retains the import field/caret.
+  // Do not call focusEditor here: that would throw away the current field target.
+  RetroKeyboard.show(true);refresh();
+ }
+ button.addEventListener('pointerdown',e=>{if(e.button>0)return;e.preventDefault();e.stopPropagation();open();});
+ button.addEventListener('click',e=>{if(e.detail===0)open();});
+ new MutationObserver(schedule).observe(keyboard,{attributes:true,attributeFilter:['class']});
+ window.addEventListener('studio-keyboard-resize',schedule);window.addEventListener('resize',schedule);
+ window.addEventListener('pageshow',schedule);document.addEventListener('visibilitychange',schedule);
+ window.visualViewport?.addEventListener('resize',schedule);window.visualViewport?.addEventListener('scroll',schedule);
+ document.addEventListener('pointerdown',schedule,{capture:true,passive:true});
+ refresh();
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup);else setup();
 })();

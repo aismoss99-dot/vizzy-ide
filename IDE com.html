@@ -2,9 +2,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta name="vizzy-ui-version" content="7.5.1">
 <meta charset="UTF-8">
 <meta id="viewportMeta" name="viewport" content="width=device-width, initial-scale=1.0">
-<title>code-IDE — Juno: New Origins Visual Programming</title>
+<title>Vizzy IDE — Juno Visual Programming</title>
 <style>
 /* ===================== VIZZY IDE — CORE LAYOUT CSS ===================== */
 *{box-sizing:border-box;}
@@ -790,6 +791,7 @@ body[data-theme="scifi"] #actionBar{border-top:1px solid #00d4ff; box-shadow:0 0
 body[data-theme="scifi"] .panel-tabs button.active{text-shadow:0 0 6px rgba(0,212,255,.8);}
 body[data-theme="scifi"] .chip.leaf, body[data-theme="scifi"] .chip.varref{background:#02121f; color:#00d4ff; border:1px solid #123a55;}
 body[data-theme="scifi"] .empty-slot,body[data-theme="scifi"] .empty-body{border-color:#00d4ff; color:#00d4ff;}
+
 </style>
 <style>
 /* Visible floating arrow cursor (reliable, works in sandbox/previews) */
@@ -844,6 +846,7 @@ body[data-theme="scifi"] .empty-slot,body[data-theme="scifi"] .empty-body{border
    passes straight through. */
 body.vc-idle #cursorArrow { opacity: .5; filter: grayscale(.4) drop-shadow(0 0 4px rgba(0,0,0,.4)); }
 body.vc-idle #cursorHalo { display: none !important; }
+
 </style>
 <style>
 /* Mobile-friendly build mode: larger selection glow, directional helper arrows */
@@ -881,6 +884,7 @@ body.vc-idle #cursorHalo { display: none !important; }
 .ab-btn { padding: 10px 14px; min-height: 42px; font-size: 14px; border-radius: 10px; }
 /* Canvas selection ring for mobile */
 #canvasViewport.build-mode { touch-action: pan-y pan-x; }
+
 </style>
 <style>
 /* Vertical floating build toolbar (left of canvas, always visible, easy touch) */
@@ -922,6 +926,7 @@ body.vc-idle #cursorHalo { display: none !important; }
 #cursorArrow.grabbing svg { transform: scale(1.12) rotate(-8deg); transition: transform .1s ease; transform-origin: 3px 2px; }
 /* Hide on very wide desktop if action bar exists? No, keep for mobile/build mode */
 @media (min-width: 861px) { #buildVerticalBar { left: 12px; } }
+
 </style>
 
 <style>
@@ -951,11 +956,13 @@ body.vc-idle #cursorHalo { display: none !important; }
 #settingsDropdown .km-reset { margin-top: 6px; }
 #settingsDropdown .hint { font-size: 11px; color: var(--fg-muted,#8090a0); margin-top: 2px; margin-bottom: 4px; }
 #settingsDropdown .sd-sep { height: 1px; background: var(--border,#d3dae3); margin: 8px 0; }
+
 </style>
 <style>
 /* Prevent double-tap zoom and auto-zoom on right panel code areas */
 .panel-body { touch-action: manipulation; }
 .side-panel { touch-action: manipulation; }
+
 </style>
 
 
@@ -966,6 +973,7 @@ body.vc-idle #cursorHalo { display: none !important; }
     font-size: 16px !important;
   }
 }
+
 </style>
 
 <!-- Theme polish: blueprint drafting board + accessible monochrome -->
@@ -1008,6 +1016,7 @@ body[data-theme="mono"] .palette-item:hover,body[data-theme="mono"] .struct-node
 body[data-theme="mono"] .cat-chip.active,body[data-theme="mono"] .inspector-title{background:#111 !important; color:#fff !important; border-color:#111 !important;}
 body[data-theme="mono"] .chip,body[data-theme="mono"] .chip.leaf,body[data-theme="mono"] .chip.varref{background:#fff; color:#111; border:1px solid #111; border-radius:0;}
 body[data-theme="mono"] .canvasArea,body[data-theme="mono"] #canvasArea{background:#f6f6f6;}
+
 </style>
 
 <style>
@@ -1318,6 +1327,7 @@ body[data-theme="mycraft"] #topbar{padding-bottom:2px;}
   color:#33ff55;
   text-shadow:0 0 4px rgba(51,255,85,.5);
 }
+
 </style>
 <style>
 /* ===== AI Config Panel — moved from Settings to AI tab ===== */
@@ -1352,6 +1362,7 @@ body[data-theme="mycraft"] #topbar{padding-bottom:2px;}
   .ai-config-panel{padding:12px;}
   .ai-log{height:28vh;}
 }
+
 </style>
 
 
@@ -1371,6 +1382,7 @@ pre,code,.code-area{
   -ms-user-select:text !important;
   user-select:text !important;
 }
+
 </style>
 </head>
 <body data-theme="blueprint">
@@ -1489,6 +1501,7 @@ pre,code,.code-area{
   </div>
 </div>
 <script>
+'use strict';
 /* Shared, read-only telemetry examples. No throttle, stage or activation-group commands. */
 const IDE_DEMOS = {
   flight: `!"FLIGHT_MONITOR_2026"
@@ -1551,7 +1564,9 @@ limit=5000
 `
 };
 
-
+</script>
+<script>
+'use strict';
 /* ============ FILE: data_core.js ============ */
 /* ===================== VIZZY IDE — CORE BLOCK DATA ===================== */
 /* Arg spec shorthand used throughout:
@@ -1757,6 +1772,9 @@ SETLIST_OPS.forEach(([op,style,key,argn])=>{
 
 if (typeof module!=='undefined') module.exports = {CAT, BLOCK_DEFS};
 
+</script>
+<script>
+'use strict';
 /* ============ FILE: data_control2.js ============ */
 /* ===================== VIZZY IDE — CONTROL/CRAFT BLOCK DATA (part 2) ===================== */
 
@@ -1836,7 +1854,9 @@ def({id:'sound.beep', tag:'SetCraftProperty', style:'play-beep', op:null, kind:'
   attrs:[{name:'property',type:'fixed',value:'Sound.Beep'}],
   slots:[{kind:'e',labelKey:'arg.frequency'},{kind:'e',labelKey:'arg.duration'},{kind:'e',labelKey:'arg.volume'}], labelKey:'blk.sound.beep'});
 
-
+</script>
+<script>
+'use strict';
 /* ============ FILE: data_telemetry.js ============ */
 /* ===================== VIZZY IDE — TELEMETRY (CraftProperty / Planet / Terrain) ===================== */
 /* Generic factory: simple no-arg CraftProperty reader (style fixed per table, property fixed) */
@@ -1968,6 +1988,9 @@ def({id:'terrain.raycast', tag:'CraftProperty', style:'raycast-query', op:null, 
 def({id:'op.random', tag:'BinaryOp', style:'op-random', op:'rand', kind:'expr', cat:'math', hasId:false,
   slots:[{kind:'e',labelKey:'arg.min'},{kind:'e',labelKey:'arg.max'}], labelKey:'blk.op.random'});
 
+</script>
+<script>
+'use strict';
 /* ============ FILE: data_mfd.js ============ */
 /* ===================== VIZZY IDE — MFD BLOCK DATA (section 9) ===================== */
 function mfdSet(key, property, style, args, labelKey){
@@ -2102,6 +2125,9 @@ def({id:'call.expr', tag:'CallCustomExpression', style:'call-custom-expression',
   attrs:[{name:'call',type:'text',default:''}],
   slots:[], variadicSlot:{kind:'e',labelKey:'arg.value',min:0}, labelKey:'blk.call.expr'});
 
+</script>
+<script>
+'use strict';
 /* ============ FILE: app_core.js ============ */
 /* ===================== VIZZY IDE — CORE ENGINE ===================== */
 'use strict';
@@ -2271,6 +2297,9 @@ const HistoryMgr = {
   }
 };
 
+</script>
+<script>
+'use strict';
 /* ============ FILE: app_xml.js ============ */
 /* ===================== VIZZY IDE — XML SERIALIZER ===================== */
 'use strict';
@@ -2464,6 +2493,9 @@ function serializeExpr(node, depth){
   return ind(depth)+head+'>\n'+kids.join('\n')+'\n'+ind(depth)+`</${def.tag}>`;
 }
 
+</script>
+<script>
+'use strict';
 /* ============ FILE: app_xml_parse.js ============ */
 /* ===================== VIZZY IDE — TOLERANT XML PARSER ===================== */
 /* Hand-rolled scanner (not relying on strict DOMParser) so that malformed XML
@@ -2797,6 +2829,9 @@ function parseLiteral(kind, cEl, parentEl, errors){
   return {};
 }
 
+</script>
+<script>
+'use strict';
 /* ============ FILE: app_dsl_tables.js ============ */
 /* ===================== VIZZY IDE — DSL V3 LOOKUP TABLES ===================== */
 'use strict';
@@ -2867,6 +2902,9 @@ const DSL_MFD_ALIGN_MAP = {L:'mfd.align.left',C:'mfd.align.center',R:'mfd.align.
 const DSL_MFD_CREATE_MAP = {R:'mfd.create.RadialGauge',G:'mfd.create.RadialGauge',L:'mfd.create.Label',N:'mfd.create.Navball',
  Rect:'mfd.create.Rectangle',Ell:'mfd.create.Ellipse',Line:'mfd.create.Line',Tex:'mfd.create.Texture',Map:'mfd.create.Map'};
 
+</script>
+<script>
+'use strict';
 /* ============ FILE: app_dsl_serialize.js ============ */
 /* ===================== VIZZY IDE — DSL SERIALIZER (Program -> V3 text) ===================== */
 'use strict';
@@ -3210,6 +3248,9 @@ function programToDsl(program){
   return lines.join('\n');
 }
 
+</script>
+<script>
+'use strict';
 /* ============ FILE: app_dsl_parse.js ============ */
 /* ===================== VIZZY IDE — DSL PARSER (V3 text -> Program, with error recovery) ===================== */
 'use strict';
@@ -4062,6 +4103,9 @@ function diagnoseProgram7(p){
 function assertExportable7(p){const errors=diagnoseProgram7(p).filter(e=>e.severity==='error');if(errors.length)throw new XmlCompatibilityError7(errors.map(e=>e.msg).join('\n'),'STRUCTURE_INVALID');return p;}
 window.addEventListener('error',e=>{if(e.error instanceof XmlCompatibilityError7){e.preventDefault();if(typeof IDEGuard!=='undefined')IDEGuard.notice(e.error);else if(typeof appAlert==='function')appAlert(e.error.message);}});
 
+</script>
+<script>
+'use strict';
 /* ============ FILE: app_ui_model.js ============ */
 /* ===================== VIZZY IDE — SELECTION PATH MODEL ===================== */
 'use strict';
@@ -4256,6 +4300,9 @@ function isEmptySlotPath(program, path){
 }
 function isListSelection(program, path){ const d=walkToContainer(program,path); return d.kind==='list'; }
 
+</script>
+<script>
+'use strict';
 /* ============ FILE: i18n_en.js ============ */
 /* ===================== VIZZY IDE — I18N: ENGLISH (base/fallback, complete) ===================== */
 'use strict';
@@ -4427,6 +4474,9 @@ I18N.en = {
   'ui.ai.panel.hint':'API settings are now in this AI panel. Supports DeepSeek, OpenAI, Anthropic, or any compatible API.'
 };
 
+</script>
+<script>
+'use strict';
 /* ============ FILE: i18n_zh.js ============ */
 /* ===================== VIZZY IDE — I18N: 简体中文（完整翻译）=====================
    翻译原则：
@@ -5200,7 +5250,9 @@ Object.assign(I18N.zh, {
   'blk.mfdq.pos.l2d':'本地坐标 → 显示坐标'
 });
 
-
+</script>
+<script>
+'use strict';
 /* ============ FILE: i18n_rest.js ============ */
 /* ===================== VIZZY IDE — I18N: JA / FR / DE / ES / AR (UI + core coverage, EN fallback for long tail) ===================== */
 'use strict';
@@ -5553,6 +5605,9 @@ I18N.ar = {
 const RTL_LANGS = new Set(['ar']);
 const LANG_NAMES = {en:'English', zh:'简体中文', ja:'日本語', fr:'Français', de:'Deutsch', es:'Español', ar:'العربية'};
 
+</script>
+<script>
+'use strict';
 /* ============ FILE: app_i18n.js ============ */
 /* ===================== VIZZY IDE — I18N RUNTIME ===================== */
 'use strict';
@@ -5600,6 +5655,9 @@ function prettifyTechName(s){
 
 function catLabel(catKey){ return t(CAT[catKey] ? CAT[catKey].key : catKey); }
 
+</script>
+<script>
+'use strict';
 /* ============ FILE: app_ui_render.js ============ */
 /* ===================== VIZZY IDE — CANVAS RENDERER ===================== */
 'use strict';
@@ -5993,6 +6051,9 @@ function renderStructNode(node, path, selectedPath, depth, flat){
   return html;
 }
 
+</script>
+<script>
+'use strict';
 /* ============ FILE: app_ui_interaction.js ============ */
 /* ===================== VIZZY IDE — INTERACTION / STATE ===================== */
 'use strict';
@@ -6586,14 +6647,16 @@ function wireZoomPan(){
   }, {passive:false});
 
   // pinch zoom & two-finger pan
-  let pinchDist=null, lastMidX=null, lastMidY=null;
-  function resetPinch(){ pinchDist=null; lastMidX=null; lastMidY=null; }
+  let pinchDist=null, lastMidX=null, lastMidY=null, nativePagePinch=false;
+  function resetPinch(){ pinchDist=null; lastMidX=null; lastMidY=null; nativePagePinch=false; }
 
   viewport.addEventListener('touchstart', e=>{
+    if(window.VizzyMobileViewport?.isPageZoomed()){nativePagePinch=true;return;}
     if(e.touches.length !== 2) resetPinch();
   });
 
   viewport.addEventListener('touchmove', e=>{
+    if(nativePagePinch||window.VizzyMobileViewport?.isPageZoomed()){nativePagePinch=true;return;}
     if(e.touches.length === 2){
       const vpRect = viewport.getBoundingClientRect();
       const t1 = e.touches[0], t2 = e.touches[1];
@@ -6638,6 +6701,9 @@ function wireUndoRedo(){
   });
 }
 
+</script>
+<script>
+'use strict';
 /* ============ FILE: app_ui_inspector.js ============ */
 /* ===================== VIZZY IDE — INSPECTOR & VARIABLES PANEL ===================== */
 'use strict';
@@ -6817,6 +6883,9 @@ function renderVariablesPanel(body){
   body.querySelectorAll('[data-vdel]').forEach(b=> b.addEventListener('click', ()=> mutate(()=>{ vars.splice(+b.dataset.vdel,1); })));
 }
 
+</script>
+<script>
+'use strict';
 /* ============ FILE: app_ui_panels.js ============ */
 /* ===================== VIZZY IDE — DSL/XML/AI PANELS, PERSISTENCE, THEME/LANG, KEYMAP ===================== */
 'use strict';
@@ -6890,210 +6959,9 @@ function openModal(title, html){
 }
 function closeModal(){ document.getElementById('modal').classList.remove('show'); }
 
-/* ---------------- AI panel ---------------- */
-function renderAiPanel(body){
-  const aiUrl = localStorage.getItem('vizzy.ai.url')||'https://api.deepseek.com/chat/completions';
-  const aiKey = localStorage.getItem('vizzy.ai.key')||'';
-  const aiModel = localStorage.getItem('vizzy.ai.model')||'deepseek-chat';
-  const aiHeaders = localStorage.getItem('vizzy.ai.headers')||'Authorization: Bearer {key}';
-  const aiBody = localStorage.getItem('vizzy.ai.body')||'';
-  const profiles = {
-    deepseek: {url:'https://api.deepseek.com/chat/completions', model:'deepseek-chat', headers:'Authorization: Bearer {key}', body:''},
-    openai: {url:'https://api.openai.com/v1/chat/completions', model:'gpt-4o-mini', headers:'Authorization: Bearer {key}', body:''},
-    anthropic: {url:'https://api.anthropic.com/v1/messages', model:'claude-sonnet-4-6', headers:'x-api-key: {key}\nanthropic-version: 2023-06-01\nanthropic-dangerous-direct-browser-access: true', body:''}
-  };
-  let currentProvider = 'custom';
-  for(const [k,v] of Object.entries(profiles)){ if(v.url===aiUrl){ currentProvider=k; break; } }
-  body.innerHTML = `
-    <div class="ai-config-panel">
-      <div class="ai-config-header">
-        <span class="ai-config-title">⚙ ${esc(t('ui.ai.title'))} · API</span>
-        <span class="ai-config-badge" id="aiKeyStatus">${aiKey ? '● '+esc((t('ui.ai.connected')!=='ui.ai.connected'?t('ui.ai.connected'):'已配置')) : '○ '+esc((t('ui.ai.notConnected')!=='ui.ai.notConnected'?t('ui.ai.notConnected'):'未配置'))}</span>
-      </div>
-      <div class="ai-field">
-        <label class="field-label">Provider / 服务商</label>
-        <select id="aiProvider" class="field-input">
-          <option value="deepseek">DeepSeek（推荐）</option>
-          <option value="openai">OpenAI Compatible</option>
-          <option value="anthropic">Anthropic</option>
-          <option value="custom">Custom / 自定义</option>
-        </select>
-      </div>
-      <div class="ai-field">
-        <label class="field-label">${esc(t('ui.ai.url'))}</label>
-        <input type="text" id="aiUrl" class="field-input" value="${esc(aiUrl)}" placeholder="https://api.example.com/v1/chat/completions">
-      </div>
-      <div class="ai-field">
-        <label class="field-label">${esc(t('ui.ai.apikey'))}</label>
-        <div style="display:flex;gap:6px;">
-          <input type="password" id="aiKey" class="field-input" style="flex:1" value="${esc(aiKey)}" placeholder="sk-...">
-          <button id="aiKeyToggle" class="mini-btn" type="button" title="Show/Hide">👁</button>
-        </div>
-        <div class="hint">${esc(t('ui.ai.keyhint'))}</div>
-      </div>
-      <div class="ai-field">
-        <label class="field-label">${esc(t('ui.ai.model'))}</label>
-        <input type="text" id="aiModel" class="field-input" list="aiModelList" value="${esc(aiModel)}" placeholder="deepseek-chat / gpt-4o-mini / claude-sonnet...">
-        <datalist id="aiModelList">
-          <option value="deepseek-chat"></option>
-          <option value="deepseek-reasoner"></option>
-          <option value="gpt-4o-mini"></option>
-          <option value="gpt-4o"></option>
-          <option value="gpt-4.1-mini"></option>
-          <option value="claude-sonnet-4-6"></option>
-          <option value="claude-3-5-sonnet-20241022"></option>
-          <option value="gemini-2.0-flash"></option>
-          <option value="qwen2.5-coder-32b-instruct"></option>
-        </datalist>
-      </div>
-      <details class="ai-advanced" id="aiAdvancedDetails">
-        <summary>${esc((t('ui.ai.advanced')!=='ui.ai.advanced'?t('ui.ai.advanced'):'高级设置 · Advanced'))}</summary>
-        <div class="ai-field">
-          <label class="field-label">${esc(t('ui.ai.headers'))}</label>
-          <textarea id="aiHeaders" rows="3" class="field-input" style="font-family:var(--font-mono,monospace);font-size:11.5px;resize:vertical">${esc(aiHeaders)}</textarea>
-          <div class="hint">${esc(t('ui.ai.headers.hint'))}</div>
-        </div>
-        <div class="ai-field">
-          <label class="field-label">${esc(t('ui.ai.bodytpl'))}</label>
-          <textarea id="aiBody" rows="3" class="field-input" style="font-family:var(--font-mono,monospace);font-size:11.5px;resize:vertical" placeholder="{ &quot;model&quot;: &quot;{model}&quot;, ... }">${esc(aiBody)}</textarea>
-          <div class="hint">${esc(t('ui.ai.bodytpl.hint'))}</div>
-        </div>
-      </details>
-    </div>
-    <div class="ai-log-wrap">
-      <div id="aiLog" class="ai-log"></div>
-    </div>
-    <div class="ai-input-row">
-      <textarea id="aiPrompt" class="field-input" rows="2" placeholder="${esc(t('ui.ai.placeholder'))}"></textarea>
-      <button id="aiSendBtn" class="mini-btn primary">${esc(t('ui.ai.send'))}</button>
-    </div>
-  `;
-  const selProv = document.getElementById('aiProvider');
-  if(selProv) selProv.value = currentProvider;
-  const elUrl = document.getElementById('aiUrl');
-  const elKey = document.getElementById('aiKey');
-  const elModel = document.getElementById('aiModel');
-  const elHeaders = document.getElementById('aiHeaders');
-  const elBody = document.getElementById('aiBody');
-  const elStatus = document.getElementById('aiKeyStatus');
-  function updateStatus(){
-    if(elKey && elStatus){
-      const has = !!elKey.value.trim();
-      try {
-        const yes = t('ui.ai.connected')!=='ui.ai.connected'?t('ui.ai.connected'):'已配置';
-        const no = t('ui.ai.notConnected')!=='ui.ai.notConnected'?t('ui.ai.notConnected'):'未配置';
-        elStatus.textContent = has ? '● '+yes : '○ '+no;
-      } catch(_){ elStatus.textContent = has ? '● 已配置' : '○ 未配置'; }
-      elStatus.style.color = has ? '#2ecc71' : 'var(--fg-muted,#8090a0)';
-    }
-  }
-  updateStatus();
-  if(selProv){
-    selProv.addEventListener('change', ()=>{
-      const p = profiles[selProv.value];
-      if(!p) return;
-      if(elUrl){ elUrl.value = p.url; localStorage.setItem('vizzy.ai.url', p.url); }
-      if(elModel){ elModel.value = p.model; localStorage.setItem('vizzy.ai.model', p.model); }
-      if(elHeaders){ elHeaders.value = p.headers; localStorage.setItem('vizzy.ai.headers', p.headers); }
-      if(elBody){ elBody.value = p.body; localStorage.setItem('vizzy.ai.body', p.body); }
-    });
-  }
-  if(elUrl) elUrl.addEventListener('input', ()=> localStorage.setItem('vizzy.ai.url', elUrl.value));
-  if(elKey) elKey.addEventListener('input', ()=>{ localStorage.setItem('vizzy.ai.key', elKey.value); updateStatus(); });
-  if(elModel) elModel.addEventListener('input', ()=> localStorage.setItem('vizzy.ai.model', elModel.value));
-  if(elHeaders) elHeaders.addEventListener('input', ()=> localStorage.setItem('vizzy.ai.headers', elHeaders.value));
-  if(elBody) elBody.addEventListener('input', ()=> localStorage.setItem('vizzy.ai.body', elBody.value));
-  document.getElementById('aiKeyToggle')?.addEventListener('click', ()=>{
-    if(!elKey) return; elKey.type = elKey.type==='password' ? 'text' : 'password';
-  });
-  document.getElementById('aiSendBtn').addEventListener('click', sendAiMessage);
-  document.getElementById('aiPrompt')?.addEventListener('keydown', (e)=>{
-    if(e.key==='Enter' && (e.ctrlKey||e.metaKey)){ e.preventDefault(); sendAiMessage(); }
-  });
-}
-
-async function sendAiMessage(){
-  const key = (localStorage.getItem('vizzy.ai.key')||'').trim();
-  const model = (localStorage.getItem('vizzy.ai.model')||'').trim() || 'deepseek-chat';
-  const baseUrl = (localStorage.getItem('vizzy.ai.url')||'').trim() || 'https://api.deepseek.com/chat/completions';
-  const headersTpl = localStorage.getItem('vizzy.ai.headers')||'Authorization: Bearer {key}';
-  const bodyTpl = localStorage.getItem('vizzy.ai.body')||'';
-  const prompt = document.getElementById('aiPrompt').value.trim();
-  const log = document.getElementById('aiLog');
-  if(!key){ log.innerHTML += `<div class="ai-msg system">${esc(t('ui.ai.noKey'))}</div>`; return; }
-  if(!prompt) return;
-  log.innerHTML += `<div class="ai-msg user">${esc(prompt)}</div>`;
-  const thinkingDiv = document.createElement('div');
-  thinkingDiv.className = 'ai-msg system';
-  thinkingDiv.textContent = t('ui.ai.thinking');
-  log.appendChild(thinkingDiv);
-  log.scrollTop = log.scrollHeight;
-  document.getElementById('aiPrompt').value = '';
-  const systemPrompt = 'You are an assistant embedded in a Vizzy (Juno: New Origins) visual-programming IDE. The user is editing a flight-control program. Help them understand or improve it. When you suggest code, prefer the compact Vizzy V3 DSL syntax and put it in a fenced code block so the user can paste it into the DSL panel and click Apply.';
-  const context = 'Current program as DSL:\n```\n'+programToDsl(cloneProgram(STATE.program))+'\n```\n\n'+
-    'Current program as XML:\n```xml\n'+serializeProgram(cloneProgram(STATE.program))+'\n```';
-  const userContent = context+'\n\nUser question:\n'+prompt;
-  try {
-    // Build headers from template
-    const headers = { 'Content-Type': 'application/json' };
-    headersTpl.split('\n').forEach(line=>{
-      const idx = line.indexOf(':');
-      if(idx>0){
-        const hk = line.slice(0,idx).trim();
-        let hv = line.slice(idx+1).trim();
-        hv = hv.replace(/\{key\}/g, key).replace(/\{model\}/g, model);
-        headers[hk] = hv;
-      }
-    });
-    // Build body: if user provided a template, use it; otherwise auto-detect
-    let reqBody;
-    if(bodyTpl.trim()){
-      let bodyStr = bodyTpl
-        .replace(/\{key\}/g, key.replace(/"/g,'\\"'))
-        .replace(/\{model\}/g, model.replace(/"/g,'\\"'))
-        .replace(/\{system\}/g, systemPrompt.replace(/"/g,'\\"').replace(/\n/g,'\\n'))
-        .replace(/\{content\}/g, userContent.replace(/"/g,'\\"').replace(/\n/g,'\\n'));
-      try { reqBody = JSON.parse(bodyStr); } catch(_){ reqBody = { model, max_tokens:1500, system:systemPrompt, messages:[{role:'user',content:userContent}] }; }
-    } else {
-      // Auto-detect API format based on URL
-      if(baseUrl.includes('/chat/completions')){
-        // OpenAI-compatible
-        reqBody = { model, max_tokens:1500, messages:[{role:'system',content:systemPrompt},{role:'user',content:userContent}] };
-      } else {
-        // Anthropic-compatible (default)
-        reqBody = { model, max_tokens:1500, system:systemPrompt, messages:[{role:'user',content:userContent}] };
-      }
-    }
-    const resp = await fetch(baseUrl, { method:'POST', headers, body: JSON.stringify(reqBody) });
-    const data = await resp.json();
-    thinkingDiv.remove();
-    if(!resp.ok || data.error){
-      const errMsg = data.error ? (typeof data.error === 'string' ? data.error : data.error.message || JSON.stringify(data.error)) : resp.status+' '+resp.statusText;
-      log.innerHTML += `<div class="ai-msg system">Error: ${esc(errMsg)}</div>`;
-    } else {
-      // Extract text: try Anthropic format, then OpenAI format, then generic
-      let text = '';
-      if(data.content && Array.isArray(data.content)){
-        text = data.content.map(c=>c.text||'').join('\n');
-      } else if(data.choices && data.choices[0]){
-        const choice = data.choices[0];
-        text = choice.message ? (choice.message.content||'') : (choice.text||'');
-      } else if(data.output){
-        text = Array.isArray(data.output) ? data.output.map(o=>o.text||o.content||'').join('\n') : String(data.output);
-      } else if(data.result){
-        text = String(data.result);
-      } else {
-        // Fallback: try to find any string content in the response
-        text = JSON.stringify(data, null, 2);
-      }
-      log.innerHTML += `<div class="ai-msg assistant">${esc(text).replace(/\n/g,'<br>')}</div>`;
-    }
-  } catch(e){
-    thinkingDiv.remove();
-    log.innerHTML += `<div class="ai-msg system">Error: ${esc(e.message)}</div>`;
-  }
-  log.scrollTop = log.scrollHeight;
-}
+/* AI UI is supplied by the explicit adapters loaded at the end of the page. */
+function renderAiPanel(body){body.textContent='Loading API panel…';}
+function sendAiMessage(){return window.VizzyAIUI?.send();}
 
 /* ---------------- Persistence ---------------- */
 function autosave(){
@@ -7231,6 +7099,9 @@ function renderKeymapEditor(){
   return html;
 }
 
+</script>
+<script>
+'use strict';
 /* ============ FILE: app_ui_spec.js ============ */
 /* ===================== VIZZY IDE — DSL SPEC & DICTIONARY (generated) ===================== */
 'use strict';
@@ -7490,6 +7361,9 @@ function dslDictHtml(){
   return html;
 }
 
+</script>
+<script>
+'use strict';
 /* ============ FILE: app_bootstrap.js ============ */
 /* ===================== VIZZY IDE — BOOTSTRAP ===================== */
 'use strict';
@@ -7889,6 +7763,7 @@ function flashSaved(){
     return !!getEditableInputTarget(el);
   }
   let nativeSettingsTextTouch = false;
+  let nativePageGesture = false;
 
   /* ---- interactive-target halo: a soft breathing glow (theme --accent) on the
           element the cursor is about to interact with ---- */
@@ -8065,6 +7940,11 @@ function flashSaved(){
   function touchStamp(){ lastTouchT = performance.now(); }
 
   document.addEventListener('touchstart', function(e){
+    if(window.VizzyMobileViewport?.shouldYieldPageGesture(e)||(e.touches.length>1&&!e.target.closest?.('#canvasViewport'))){
+      nativePageGesture=true;VC.tid=null;VC.multi=true;cancelLp();ghost={until:0,x:0,y:0};
+      if(VC.dragEl)endRouteDrag(VC.x,VC.y,false);return;
+    }
+    if(nativePageGesture)return;
     if(e.target.closest?.('[data-native-ui]'))return;
     if(e.target && (e.target.id === 'cursorClose' || (e.target.closest && e.target.closest('#cursorClose')))) return;
     if(document.body.classList.contains('vc-idle')){ idleFollow(e); return; }
@@ -8104,6 +7984,7 @@ function flashSaved(){
   }, {capture:true, passive:true});
 
   document.addEventListener('touchmove', function(e){
+    if(nativePageGesture||window.VizzyMobileViewport?.shouldYieldPageGesture(e))return;
     if(e.target.closest?.('[data-native-ui]'))return;
     if(e.target && (e.target.id === 'cursorClose' || (e.target.closest && e.target.closest('#cursorClose')))) return;
     if(document.body.classList.contains('vc-idle')){ idleFollow(e); return; }
@@ -8139,6 +8020,7 @@ function flashSaved(){
   }, {capture:true, passive:false});
 
   document.addEventListener('touchend', function(e){
+    if(nativePageGesture||window.VizzyMobileViewport?.shouldYieldPageGesture(e)){if(!e.touches.length){nativePageGesture=false;VC.tid=null;VC.multi=false;}return;}
     if(e.target.closest?.('[data-native-ui]'))return;
     if(e.target && (e.target.id === 'cursorClose' || (e.target.closest && e.target.closest('#cursorClose')))) return;
     if(document.body.classList.contains('vc-idle')){ if(e.touches.length === 0) VC.tid = null; return; }
@@ -8175,6 +8057,7 @@ function flashSaved(){
   }, {capture:true, passive:false});
 
   document.addEventListener('touchcancel', function(e){
+    if(nativePageGesture||window.VizzyMobileViewport?.shouldYieldPageGesture(e)){if(!e.touches.length){nativePageGesture=false;VC.tid=null;VC.multi=false;}return;}
     if(e.target.closest?.('[data-native-ui]'))return;
     if(document.body.classList.contains('vc-idle')) return;
     touchStamp();
@@ -8221,7 +8104,7 @@ function flashSaved(){
   window.__vcRecover=function(force){
     if(force)document.activeElement?.blur?.();
     cancelLp();if(VC.dragEl)endRouteDrag(VC.x,VC.y,false);
-    VC.tid=null;VC.multi=false;ghost={until:0,x:0,y:0};
+    nativePageGesture=false;VC.tid=null;VC.multi=false;ghost={until:0,x:0,y:0};
     if(force){document.body.classList.remove('vc-idle');try{localStorage.setItem('vizzy.cursor.interactive','1');}catch(_){} }
     resumeVirtualCursor();render();
   };
@@ -9138,8 +9021,10 @@ body[data-theme="mycraft"] .palette-item{ font-size:26px !important; }
 body[data-theme="mycraft"] .cat-chip,
 body[data-theme="mycraft"] .palette-group-title,
 body[data-theme="mycraft"] .panel-tabs button{ font-size:22px !important; }
+
 </style>
 <script id="ide-v3-adapters">
+;
 /* UI admission guard — applies structure checks outside the DSL/XML engines. */
 const IDEGuard = (() => {
   class SlotTypeError extends Error {
@@ -9331,6 +9216,7 @@ body.quick-palette-open #leftPanel{box-shadow:3px 0 16px #0003;}
 
 </style>
 <script id="usability-v4-script">
+;
 /* Non-blocking app feedback. Destructive edits already have native app undo history. */
 let appNoticeTimer=0;
 function appAlert(message,canUndo=false){
@@ -9433,6 +9319,7 @@ document.addEventListener('DOMContentLoaded',setupUsabilityV4);
 
 </script>
 <script id="visual-v6-script">
+;
 /* UI labels and post-delete navigation. Core deleteAt / XML / DSL are untouched. */
 const UI_V6_TEXT={
  en:['List Variable Reference','Local List Variable Reference','Blocks','Recover cursor','Restore the virtual cursor and leave the input field','Finish inserting','End continuous insertion and close the picker','Select a canvas block, empty slot or container before choosing a block.','Virtual cursor restored.','Done. Use Undo to restore the previous program.','Undo','Close notification'],
@@ -9496,6 +9383,7 @@ document.addEventListener('DOMContentLoaded',()=>{refreshVisualV6Labels();render
 
 </style>
 <script id="ui-v7-script">
+;
 /* XML draft previews stay editable; final file/copy actions must pass structural checks. */
 if(document.getElementById('app')){
   for(const name of ['exportXml','copyFullXml']){
@@ -9613,6 +9501,7 @@ if(document.getElementById('app')){
 
 </style>
 <script id="types-v72">
+;
 /* V7.2 semantic annotations only. Never change BLOCK_DEFS, stored nodes or XML/DSL rules. */
 (function(){
 'use strict';
@@ -9666,6 +9555,27 @@ const colorUses=['mfd.set.color','mfd.gauge.bg','mfd.gauge.fill','mfd.gauge.text
 for(const id of colorUses)input(id,1,'unknown','unverified',{usage:'color'});
 for(const id of ['mfdq.widget.color','mfdq.gauge.bg','mfdq.gauge.fill','mfdq.gauge.textcolor','mfdq.tex.getpixel'])add(id,'unknown','unverified',{usage:'color'});
 for(const [id,index]of [['mfd.tex.setpixel',3],['mfd.tex.drawline',5],['mfd.tex.drawbox',5],['mfd.tex.drawtri',3]])input(id,index,'vector',def,{usage:'color'});
+// V7.3: MFD RGB is user-confirmed. Other ordinary UI types are advisory semantic inference.
+const semantic='semantic-inference';
+const rgb={dimensions:3,usage:'color',channels:'RGB'};
+add('mfdq.widget.color mfdq.gauge.bg mfdq.gauge.fill mfdq.gauge.textcolor mfdq.tex.getpixel','vector','user-confirmed',rgb);
+for(const id of colorUses)input(id,1,'vector','user-confirmed',rgb);
+for(const [id,index]of [['mfd.tex.setpixel',3],['mfd.tex.drawline',5],['mfd.tex.drawbox',5],['mfd.tex.drawtri',3]])input(id,index,'vector','user-confirmed',rgb);
+const mfdPairs={
+ 'mfd.set.pos':'mfdq.widget.pos','mfd.set.ap':'mfdq.widget.ap','mfd.set.amn':'mfdq.widget.amn','mfd.set.amx':'mfdq.widget.amx','mfd.set.pivot':'mfdq.widget.pivot','mfd.set.scale':'mfdq.widget.scale','mfd.set.size':'mfdq.widget.size','mfd.set.parent':'mfdq.widget.parent','mfd.set.rotation':'mfdq.widget.rotation','mfd.set.visible':'mfdq.widget.visible',
+ 'mfd.label.text':'mfdq.label.text','mfd.label.fontsize':'mfdq.label.fontsize','mfd.label.autosize':'mfdq.label.autosize','mfd.sprite.fillamount':'mfdq.sprite.fillamount','mfd.sprite.fillmethod':'mfdq.sprite.fillmethod','mfd.sprite.icon':'mfdq.sprite.icon','mfd.gauge.text':'mfdq.gauge.text','mfd.gauge.value':'mfdq.gauge.value'
+};
+add('mfdq.widget.exists mfdq.widget.visible mfdq.label.autosize','bool',semantic);
+add('mfdq.widget.rotation mfdq.label.fontsize mfdq.sprite.fillamount mfdq.gauge.value','number',semantic);
+add('mfdq.widget.parent mfdq.label.text mfdq.gauge.text mfdq.event.drag mfdq.event.down mfdq.event.up mfdq.event.click','text',semantic);
+add('mfdq.widget.pos mfdq.widget.ap mfdq.widget.amn mfdq.widget.amx mfdq.widget.pivot mfdq.widget.scale mfdq.widget.size mfdq.pos.d2l mfdq.pos.l2d mfd.screensize','vector',semantic);
+// Enum encoding, sprite icon representation and serialized point lists are not guessed.
+for(const[setter,getter]of Object.entries(mfdPairs)){const hint=raw[getter];if(hint)input(setter,1,hint.type,hint.basis,{dimensions:hint.dimensions,usage:hint.usage,unit:hint.unit});}
+input('mfd.set.opacity mfd.line.length mfd.line.thickness',1,'number',semantic);
+input('mfd.tex.init',1,'number',semantic);input('mfd.tex.init',2,'number',semantic);
+for(const id of ['mfd.tex.setpixel','mfd.tex.drawline','mfd.tex.drawbox'])for(let i=1;i<(DEFS_BY_ID[id]?.slots.length||0)-1;i++)input(id,i,'number',semantic);
+for(const d of BLOCK_DEFS)if(d.id.startsWith('mfd.')||d.id.startsWith('mfdq.'))if(d.slots?.[0]?.labelKey==='arg.widgetname')input(d.id,0,'text',semantic);
+
 const TEXT={
  en:{number:'Number',text:'Text',bool:'Boolean',list:'List',vector:'Vector / Tuple',dynamic:'Dynamic',unknown:'Unverified type',none:'No result',any:'Any value',body:'Body',result:'Result',literal:'Literal',expected:'Expected',actual:'Actual',defaultShape:'Editor default',dimension:'dimensions',dimUnknown:'dimension unconfirmed',color:'Color use',pid:'PID parameters',operands:'Depends on operands','hex-color':'Hex color text',hint:'Hints only; no new placement restriction.',basis:'Evidence',screenshot:'Game screenshot','user-confirmed':'User confirmed',definition:'Existing definition / operation',unverified:'Not confirmed',inputs:'Parameters',selected:'Selected value',variants:'Property variants'},
  zh:{number:'数值',text:'文本',bool:'布尔',list:'列表',vector:'矢量／有序数对',dynamic:'动态类型',unknown:'类型待确认',none:'无返回值',any:'任意值',body:'语句体',result:'返回',literal:'常量',expected:'预期',actual:'实际',defaultShape:'编辑器默认',dimension:'元',dimUnknown:'维数未确认',color:'颜色用途',pid:'PID 参数',operands:'随操作数而定','hex-color':'十六进制颜色文本',hint:'仅作提示，不新增放置限制。',basis:'依据',screenshot:'游戏截图','user-confirmed':'用户明确确认',definition:'现有定义／运算含义',unverified:'尚未确认',inputs:'参数',selected:'选中值',variants:'属性变体'}
@@ -9680,9 +9590,10 @@ const L10N={
 };
 const keys=Object.keys(TEXT.en);for(const[l,values]of Object.entries(L10N))TEXT[l]=Object.fromEntries(keys.map((k,i)=>[k,values[i]||TEXT.en[k]]));
 for(const [l,obj]of Object.entries(TEXT)){obj['stored-value']=({en:'Stored literal',zh:'实际存储值',ja:'保存された値',fr:'Valeur stockée',de:'Gespeicherter Wert',es:'Valor almacenado',ar:'القيمة المخزنة'})[l]||TEXT.en['stored-value'];obj.structure=({en:'Instruction / event structure',zh:'指令／事件结构'})[l]||TEXT.en.structure||'Instruction / event structure';}
+for(const [l,obj]of Object.entries(TEXT))obj['semantic-inference']=({en:'UI semantic inference',zh:'UI 语义推定',ja:'UI の意味から推定',fr:'Inférence sémantique UI',de:'UI-Semantik abgeleitet',es:'Inferencia semántica de UI',ar:'استدلال دلالي للواجهة'})[l];
 const clone=x=>JSON.parse(JSON.stringify(x));
 function tr(key,language){const l=language||(typeof CURRENT_LANG!=='undefined'?CURRENT_LANG:'en');return TEXT[l]?.[key]||TEXT.en[key]||key;}
-function summary(d,language){if(!d)return '';let s=tr(d.type,language);if(d.type==='vector')s+=' · '+(d.dimensions?d.dimensions+' '+tr('dimension',language):tr('dimUnknown',language));if(d.unit)s+=' · '+d.unit;if(d.usage)s+=' · '+tr(d.usage,language);return s;}
+function summary(d,language){if(!d)return '';let s=tr(d.type,language);if(d.type==='vector')s+=' · '+(d.dimensions?d.dimensions+' '+tr('dimension',language):tr('dimUnknown',language));if(d.unit)s+=' · '+d.unit;if(d.usage)s+=' · '+tr(d.usage,language);if(d.channels)s+=' · '+d.channels;return s;}
 function literal(value){
  if(!value)return null;
  if(value.uid&&value.defId?.startsWith('const.')){const type=value.defId.slice(6),a=value.attrs||{};const d=descriptor(type,'stored-value');if(type==='vector')d.dimensions=vectorDimensions(a.vector);return d;}
@@ -9698,17 +9609,18 @@ function info(d,node){
  return {result:result(d,node),inputs,variants:clone(variant||null),advisoryOnly:true};
 }
 function nodeInfo(node){return info(DEFS_BY_ID[node.defId],node);}
-function preferred(d,node){const h=info(d,node);if(d.kind==='expr')return h.result;const found=h.inputs.filter(x=>x.expected);return found.length===1?found[0].expected:null;}
-window.TYPE_GUIDE72=Object.freeze({info,nodeInfo,literal,summary,tr,preferred,legend:()=>({version:'7.2',advisoryOnly:true,vectorDimensionPolicy:'Arrow means vector/tuple, not a fixed dimension. Dimensions stay null unless explicitly confirmed or read from the stored literal. PID pitch/roll are user-confirmed 3-component values.',typeVsUsage:'Color is a usage, not a new Constant XML attribute. Storage type, result type, expected input and editor default are separate.',sources:{screenshot:'User supplied game screenshots 2026-11-28','user-confirmed':'Explicit user clarification',definition:'Existing definition/operation, not screenshot confirmation',unverified:'Insufficient evidence','stored-value':'Actual stored literal, not inferred from its destination',structure:'Node is an instruction/event, not an expression'},labels:clone(TEXT)})});
+function preferred(d,node){const h=info(d,node);if(d.kind==='expr')return h.result;let found=h.inputs.filter(x=>x.expected);if(d.id.startsWith('mfd.')&&found.length>1)found=found.filter(x=>d.slots[x.slot]?.labelKey!=='arg.widgetname');return found.length===1?found[0].expected:null;}
+window.TYPE_GUIDE72=Object.freeze({info,nodeInfo,literal,summary,tr,preferred,legend:()=>({version:'7.3',advisoryOnly:true,vectorDimensionPolicy:'Arrow means vector/tuple, not a fixed dimension. Dimensions stay null unless explicitly confirmed or read from the stored literal. PID pitch/roll are user-confirmed 3-component values.',typeVsUsage:'MFD colors are user-confirmed RGB vectors with 3 channels; numeric range not asserted. Color is a usage, not a new Constant XML attribute. Storage type, result type, expected input and editor default are separate.',sources:{screenshot:'User supplied game screenshots 2026-11-28','user-confirmed':'Explicit user clarification',definition:'Existing definition/operation, not screenshot confirmation',unverified:'Insufficient evidence','semantic-inference':'Conventional UI meaning; advisory, not game-tested','stored-value':'Actual stored literal, not inferred from its destination',structure:'Node is an instruction/event, not an expression'},labels:clone(TEXT)})});
 })();
 
 </script>
 <script id="reference-v72">
-/* V7.2 offline reference only. No parser/model/export admission changes. */
+;
+/* V7.4 offline reference only. No parser/model/export admission changes. */
 (function(){
 'use strict';
 const LABELS={"en": {"blk.ev.flightstart": "On Flight Start", "blk.ev.receivemsg": "On Receive Message", "arg.channel": "Channel", "blk.ev.docked": "On Docked", "blk.ev.changesoi": "On SOI Change", "blk.ev.partexplode": "On Part Explode", "blk.ev.partcollision": "On Part Collision", "blk.ctl.waituntil": "Wait Until", "arg.condition": "Condition", "blk.ctl.if": "If", "arg.then": "Then", "blk.ctl.elseif": "Else If", "blk.ctl.else": "Else", "arg.always": "always", "blk.ctl.while": "While", "arg.loop": "Loop Body", "blk.ctl.break": "Break", "blk.ctl.activatestage": "Activate Stage", "blk.ctl.waitseconds": "Wait Seconds", "arg.seconds": "Seconds", "blk.ctl.repeat": "Repeat N Times", "arg.count": "Count", "blk.ctl.for": "For Loop", "arg.start": "Start", "arg.end": "End", "arg.step": "Step", "blk.misc.comment": "Comment", "arg.comment": "Comment", "blk.var.set": "Set Variable", "arg.variable": "Variable", "arg.value": "Value", "blk.var.change": "Change Variable", "arg.delta": "Delta", "blk.var.setlist": "Create List", "blk.var.ref": "Variable", "blk.var.ref.local": "Local Variable (For index)", "blk.op.eq": "Equals (=)", "arg.left": "Left", "arg.right": "Right", "blk.op.gt": "Greater Than (>)", "blk.op.lt": "Less Than (<)", "blk.op.gte": "Greater or Equal (≥)", "blk.op.lte": "Less or Equal (≤)", "blk.op.add": "Add (+)", "blk.op.sub": "Subtract (−)", "blk.op.mul": "Multiply (×)", "blk.op.div": "Divide (÷)", "blk.op.exp": "Power (^)", "blk.op.mod": "a % b", "blk.op.atan2": "Atan2", "arg.y": "Y", "arg.x": "X", "blk.op.min": "Min", "arg.a": "A", "arg.b": "B", "blk.op.max": "Max", "blk.op.rand": "Random", "arg.min": "Min", "arg.max": "Max", "blk.op.and": "And", "blk.op.or": "Or", "blk.op.not": "Not", "blk.op.abs": "abs(x)", "blk.op.sin": "sin(x)", "blk.op.cos": "cos(x)", "blk.op.tan": "tan(x)", "blk.op.asin": "asin(x)", "blk.op.acos": "acos(x)", "blk.op.atan": "atan(x)", "blk.op.sqrt": "sqrt(x)", "blk.op.floor": "floor(x)", "blk.op.ceil": "ceil(x)", "blk.op.round": "round(x)", "blk.op.ln": "ln(x)", "blk.op.log": "log(x)", "blk.op.deg2rad": "deg→rad", "blk.op.rad2deg": "rad→deg", "blk.const.bool": "Boolean", "val.true": "True", "val.false": "False", "blk.const.number": "Number", "blk.const.text": "Text", "blk.op.conditional": "Conditional (?:)", "arg.iftrue": "If True", "arg.iffalse": "If False", "blk.op.evaluate": "Evaluate Expression", "blk.str.join": "Join Text", "blk.str.format": "Format Text", "arg.formatstr": "Format", "blk.str.friendly": "Friendly Units", "suboo.acceleration": "Acceleration", "suboo.angularvelocity": "Angular Velocity", "suboo.coordinate": "Coordinate", "suboo.density": "Density", "suboo.distance": "Distance", "suboo.energy": "Energy", "suboo.force": "Force", "suboo.isp": "Isp", "suboo.mass": "Mass", "suboo.power": "Power", "suboo.pressure": "Pressure", "suboo.temperature": "Temperature", "suboo.time": "Time", "suboo.date": "Date", "suboo.velocity": "Velocity", "blk.str.substring": "Substring", "arg.length": "Length", "arg.text": "Text", "blk.str.contains": "Contains", "arg.search": "Search", "blk.str.letter": "Letter At", "arg.index": "Index", "blk.str.length": "Text Length", "blk.vec.literal": "Vector", "arg.z": "Z", "blk.vec.length": "Vector Length", "arg.vector": "Vector", "blk.vec.dot": "Vector Dot Product", "blk.vec.hex": "Hex to Vector", "arg.hex": "Hex Color", "blk.list.create": "Create List (CSV)", "arg.csv": "Items (comma-separated)", "blk.list.get": "Get List Item", "arg.list": "List", "blk.list.index": "Find Item Index", "arg.item": "Item", "blk.list.length": "List Length", "blk.sl.add": "Add to List", "blk.sl.insert": "Insert into List", "arg.item2": "Value", "blk.sl.remove": "Remove from List", "blk.sl.set": "Set List Item", "blk.sl.sort": "Sort List", "blk.sl.reverse": "Reverse List", "blk.sl.clear": "Clear List", "blk.input.set": "Set Control Input", "si.throttle": "Throttle", "si.pitch": "Pitch", "si.roll": "Roll", "si.yaw": "Yaw", "si.brake": "Brake", "si.slider1": "Slider 1", "si.slider2": "Slider 2", "si.slider3": "Slider 3", "si.slider4": "Slider 4", "si.tforward": "Translate Forward", "si.tright": "Translate Right", "si.tup": "Translate Up", "si.tmode": "Translation Mode", "blk.input.ag": "Set Activation Group", "arg.agnumber": "Group #", "arg.state": "State", "blk.input.locknav": "Lock Nav Sphere", "nl.prograde": "Prograde", "nl.retrograde": "Retrograde", "nl.normal": "Normal", "nl.antinormal": "Antinormal", "nl.radialin": "Radial In", "nl.radialout": "Radial Out", "nl.target": "Target", "nl.antitarget": "Anti-Target", "nl.none": "None (unlock)", "blk.input.heading": "Set Target Heading", "th.heading": "Heading", "th.pitch": "Pitch", "th.pidpitch": "Autopilot Pitch (PID)", "th.pidroll": "Autopilot Roll (PID)", "blk.input.timemode": "Set Time Mode", "tm.normal": "Normal", "tm.slow": "Slow Motion", "tm.fast": "Fast Forward", "tm.paused": "Paused", "tm.warp1": "Time Warp ×1", "tm.warp2": "Time Warp ×2", "tm.warp3": "Time Warp ×3", "tm.warp4": "Time Warp ×4", "tm.warp5": "Time Warp ×5", "tm.warp6": "Time Warp ×6", "tm.warp7": "Time Warp ×7", "tm.warp8": "Time Warp ×8", "tm.warp9": "Time Warp ×9", "tm.warp10": "Time Warp ×10", "blk.cam.zoom": "Camera Zoom", "blk.cam.mode": "Camera Mode", "blk.cam.modeindex": "Camera Mode Index", "blk.cam.tilt": "Camera Tilt", "blk.cam.rotx": "Camera Pitch (Rot X)", "blk.cam.roty": "Camera Yaw (Rot Y)", "blk.cam.toffset": "Camera Target Offset", "blk.msg.local": "Broadcast (Local)", "arg.payload": "Payload", "blk.msg.craft": "Broadcast (This Craft)", "blk.msg.all": "Broadcast (All Crafts)", "blk.msg.wait": "Broadcast and Wait", "blk.disp.message": "Display Message", "arg.message": "Message", "arg.duration": "Duration (s)", "blk.disp.log": "Log to Flight Log", "arg.newline": "Newline", "blk.craft.switch": "Switch Active Craft", "arg.target": "Target", "blk.ui.userinput": "Ask User for Input", "arg.title": "Title", "arg.prompt": "Prompt", "blk.pa.setact": "Set Part Activated", "arg.partid": "Part ID", "blk.pa.setfocus": "Set Part Focus", "blk.pa.setname": "Set Part Name", "blk.pa.explode": "Explode Part", "blk.pa.fueltransfer": "Part: Fuel Transfer", "blk.sound.freq": "Note Frequency", "arg.note": "Note", "arg.octave": "Octave", "blk.sound.beep": "Play Beep", "arg.frequency": "Frequency", "arg.volume": "Volume", "blk.cp.alt": "Altitude AGL (above ground)", "blk.cp.asl": "Altitude ASL (above sea)", "blk.cp.asf": "Altitude ASF (above surface feature)", "blk.cp.vel": "Surface velocity", "blk.cp.vorb": "Orbit velocity", "blk.cp.vvert": "Vertical surface velocity", "blk.cp.vlat": "Lateral surface velocity", "blk.cp.acc": "Acceleration", "blk.cp.angvel": "Angular velocity", "blk.cp.drag": "Drag", "blk.cp.grav": "Gravity vector", "blk.cp.mach": "Mach number", "blk.cp.twr": "Thrust-to-weight ratio", "blk.cp.mass": "Mass", "blk.cp.dmass": "Dry mass", "blk.cp.fmass": "Fuel mass", "blk.cp.thrust": "Current engine thrust", "blk.cp.maxthrust": "Max active engine thrust", "blk.cp.isp": "Current Isp", "blk.cp.dv": "Stage delta-V", "blk.cp.burnt": "Burn time", "blk.cp.hdg": "Craft heading", "blk.cp.pitch": "Pitch angle", "blk.cp.aoa": "Angle of attack", "blk.cp.slp": "Side slip angle", "blk.cp.apos": "Autopilot pitch", "blk.cp.ahdg": "Autopilot heading", "blk.cp.pos": "Position (PCI)", "blk.cp.dir": "Craft direction vector", "blk.cp.right": "Craft right vector", "blk.cp.up": "Craft up vector", "blk.cp.north": "North vector", "blk.cp.east": "East vector", "blk.cp.bank": "Bank Angle", "blk.cp.tpos": "Target position", "blk.cp.tvel": "Target velocity", "blk.cp.tname": "Target name", "blk.cp.tplnt": "Target planet", "blk.cp.fuel": "Fuel in stage", "blk.cp.bat": "Battery charge", "blk.cp.mono": "Monopropellant", "blk.cp.fall": "Fuel in all stages", "blk.cp.atmd": "Air density", "blk.cp.atmp": "Air pressure", "blk.cp.snd": "Speed of sound", "blk.cp.temp": "Temperature", "blk.cp.aelem": "Elements", "blk.cp.acom": "Composition", "blk.cp.incl": "Orbit inclination", "blk.cp.ecc": "Orbit eccentricity", "blk.cp.oapo": "Apoapsis", "blk.cp.operi": "Periapsis", "blk.cp.otta": "Time To Apoapsis", "blk.cp.ottp": "Time To Periapsis", "blk.cp.operiod": "Period", "blk.cp.fdt": "Frame delta time", "blk.cp.rt": "Real time", "blk.cp.tsl": "Time since launch", "blk.cp.tt": "Total time", "blk.cp.warp": "Time warp factor", "blk.cp.stage": "Current stage", "blk.cp.nstg": "Number of stages", "blk.cp.grnd": "Is grounded", "blk.cp.solar": "Solar radiation", "blk.cp.ppit": "Autopilot PID pitch", "blk.cp.prol": "Autopilot PID roll", "blk.cp.cpos": "Camera position", "blk.cp.cpnt": "Camera pointing", "blk.cp.cup": "Camera up vector", "blk.cp.cname": "Craft name", "blk.cp.pname": "Orbited planet name", "blk.cp.in.thr": "Throttle input", "blk.cp.in.pit": "Pitch input", "blk.cp.in.rol": "Roll input", "blk.cp.in.yaw": "Yaw input", "blk.cp.in.brk": "Brake input", "blk.cp.in.s1": "Slider 1 input", "blk.cp.in.s2": "Slider 2 input", "blk.cp.in.s3": "Slider 3 input", "blk.cp.in.s4": "Slider 4 input", "blk.cp.in.tx": "Translate forward input", "blk.cp.in.ty": "Translate right input", "blk.cp.in.tz": "Translate up input", "blk.cp.in.tm": "Translation mode", "blk.cp.craft.alt": "Craft: altitude", "arg.craftname": "Craft Name", "blk.cp.craft.apo": "Craft: apoapsis", "blk.cp.craft.apot": "Craft: time to apoapsis", "blk.cp.craft.ecc": "Craft: eccentricity", "blk.cp.craft.inc": "Craft: inclination", "blk.cp.craft.mass": "Craft: mass", "blk.cp.craft.peri": "Craft: periapsis", "blk.cp.craft.perit": "Craft: time to periapsis", "blk.cp.craft.period": "Craft: orbital period", "blk.cp.craft.sma": "Craft: semi-major axis", "blk.cp.craft.smm": "Craft: semi-minor axis", "blk.cp.craft.ta": "Craft: true anomaly", "blk.cp.craft.ma": "Craft: mean anomaly", "blk.cp.craft.mm": "Craft: mean motion", "blk.cp.craft.ra": "Craft: right ascension", "blk.cp.craft.pa": "Craft: argument of periapsis", "blk.cp.craft.vel": "Craft: velocity", "blk.cp.craft.pos": "Craft: position", "blk.cp.craft.planet": "Craft: planet", "blk.cp.craft.gnd": "Craft: is grounded", "blk.cp.craft.dest": "Craft: is destroyed", "blk.cp.craft.ispl": "Craft: is player controlled", "blk.cp.craft.pcnt": "Craft: part count", "blk.cp.craft.bmax": "Craft: bounds max", "blk.cp.craft.bmin": "Craft: bounds min", "blk.cp.craft.id2n": "Craft ID to name", "arg.craftid": "Craft ID", "blk.cp.craft.n2id": "Craft name to ID", "blk.cp.part.act": "Part: is activated", "blk.cp.part.drag": "Part: drag", "blk.cp.part.dmass": "Part: dry mass", "blk.cp.part.mass": "Part: mass", "blk.cp.part.wmass": "Part: wet mass", "blk.cp.part.temp": "Part: temperature", "blk.cp.part.under": "Part: Under Water", "blk.cp.part.type": "Part: type", "blk.cp.part.pos": "Part: position", "blk.cp.part.this": "This part ID", "blk.cp.part.maxid": "Max part ID", "blk.cp.part.minid": "Min part ID", "blk.cp.part.id2n": "Part ID to name", "blk.cp.part.n2id": "Part name to ID", "arg.partname": "Part Name", "blk.cp.part.l2p": "Part local to PCI vector", "arg.point": "Point", "blk.cp.part.p2l": "Part PCI to local vector", "blk.planet.apoapsis": "Planet Apoapsis", "arg.planetname": "Planet", "blk.planet.apoapsistime": "Planet Apoapsis Time", "blk.planet.periapsis": "Planet Periapsis", "blk.planet.periapsistime": "Planet Periapsis Time", "blk.planet.semimajoraxis": "Planet Semi-Major Axis", "blk.planet.semiminoraxis": "Planet Semi-Minor Axis", "blk.planet.eccentricity": "Planet Eccentricity", "blk.planet.inclination": "Planet Inclination", "blk.planet.meananomaly": "Planet Mean Anomaly", "blk.planet.meanmotion": "Planet Mean Motion", "blk.planet.trueanomaly": "Planet True Anomaly", "blk.planet.rightascension": "Planet Right Ascension", "blk.planet.periapsisargument": "Planet Argument of Periapsis", "blk.planet.period": "Planet Period", "blk.planet.mass": "Planet Mass", "blk.planet.day": "Planet Day Length", "blk.planet.year": "Planet Year Length", "blk.planet.radius": "Planet: radius", "blk.planet.atmosphereElements": "Planet: atmosphere elements", "blk.planet.atmosphereComposition": "Planet: atmosphere composition", "blk.planet.hydrosphereElement": "Planet: hydrosphere element", "blk.planet.hydrosphereDensity": "Planet: hydrosphere density", "blk.planet.atmosphereDensity": "Planet Atmosphere Density", "blk.planet.atmosphereHeight": "Planet Atmosphere Height", "blk.planet.atmosphereScale": "Planet Atmosphere Scale", "blk.planet.soiradius": "Planet SOI Radius", "blk.planet.hasTerrain": "Planet Has Terrain", "blk.planet.parent": "Planet Parent", "blk.planet.childPlanets": "Planet Children", "blk.planet.crafts": "Planet Crafts", "blk.planet.craftids": "Planet Craft IDs", "blk.planet.structures": "Planet Structures", "blk.planet.solarPosition": "Planet Solar Position", "blk.planet.velocity": "Planet Velocity", "blk.planet.pos": "Planet Position (World)", "blk.planet.posasl": "Planet Position (Over Sea)", "blk.planet.llagl": "Planet Lat/Long (AGL)", "blk.planet.llasl": "Planet Lat/Long (ASL)", "blk.terrain.color": "Terrain color at position", "blk.terrain.height": "Terrain height at position", "blk.terrain.raycast": "Raycast hit info", "arg.from": "From", "arg.to": "To", "blk.op.random": "Random", "blk.mfd.create.Ellipse": "Create ellipse widget", "arg.widgetname": "Widget Name", "blk.mfd.create.Label": "Create label widget", "blk.mfd.create.Line": "Create line widget", "blk.mfd.create.RadialGauge": "Create radial gauge widget", "blk.mfd.create.Rectangle": "Create rectangle widget", "blk.mfd.create.Texture": "Create texture widget", "blk.mfd.create.Navball": "Create navball widget", "blk.mfd.create.Map": "Create map widget", "blk.mfd.set.pos": "Set widget position", "blk.mfd.set.ap": "Set anchored position", "blk.mfd.set.amn": "Set anchor min", "blk.mfd.set.amx": "Set anchor max", "blk.mfd.set.color": "Set widget color", "blk.mfd.set.opacity": "Set widget opacity", "blk.mfd.set.parent": "Set widget parent", "blk.mfd.set.pivot": "Set widget pivot", "blk.mfd.set.rotation": "Set widget rotation", "blk.mfd.set.scale": "Set widget scale", "blk.mfd.set.size": "Set widget size", "blk.mfd.set.visible": "Set widget visible", "blk.mfd.anchor.left": "Set anchor: Left", "blk.mfd.anchor.center": "Set anchor: Center", "blk.mfd.anchor.right": "Set anchor: Right", "blk.mfd.anchor.topleft": "Set anchor: Top Left", "blk.mfd.anchor.topcenter": "Set anchor: Top Center", "blk.mfd.anchor.topright": "Set anchor: Top Right", "blk.mfd.anchor.bottomleft": "Set anchor: Bottom Left", "blk.mfd.anchor.bottomcenter": "Set anchor: Bottom Center", "blk.mfd.anchor.bottomright": "Set anchor: Bottom Right", "blk.mfd.label.fontsize": "Set label font size", "blk.mfd.label.autosize": "Set label auto-size", "blk.mfd.label.text": "Set label text", "blk.mfd.align.left": "Align label: Left", "blk.mfd.align.center": "Align label: Center", "blk.mfd.align.right": "Align label: Right", "blk.mfd.align.topleft": "Align label: Top Left", "blk.mfd.align.topcenter": "Align label: Top Center", "blk.mfd.align.topright": "Align label: Top Right", "blk.mfd.align.bottomleft": "Align label: Bottom Left", "blk.mfd.align.bottomcenter": "Align label: Bottom Center", "blk.mfd.align.bottomright": "Align label: Bottom Right", "blk.mfd.gauge.bg": "Set gauge background color", "blk.mfd.gauge.fill": "Set gauge fill color", "blk.mfd.gauge.text": "Set gauge text", "blk.mfd.gauge.textcolor": "Set gauge text color", "blk.mfd.gauge.value": "Set gauge value", "blk.mfd.sprite.fillamount": "Set sprite fill amount", "blk.mfd.sprite.fillmethod": "Set sprite fill method", "blk.mfd.sprite.icon": "Set sprite icon", "blk.mfd.line.length": "Set line length", "blk.mfd.line.thickness": "Set line thickness", "blk.mfd.line.points": "Set line points list", "arg.point1": "Point 1", "arg.point2": "Point 2", "blk.mfd.navball.top": "Set navball top color", "blk.mfd.navball.bottom": "Set navball bottom color", "blk.mfd.tex.init": "Initialize texture", "arg.width": "Width", "arg.height": "Height", "blk.mfd.tex.setpixel": "Set texture pixel", "arg.color": "Color", "blk.mfd.tex.drawline": "Texture: draw line", "arg.x1": "X1", "arg.y1": "Y1", "arg.x2": "X2", "arg.y2": "Y2", "blk.mfd.tex.drawbox": "Texture: draw box", "blk.mfd.tex.drawtri": "Texture: draw triangle", "arg.v1": "V1", "arg.v2": "V2", "blk.mfd.order.front": "Bring widget to front", "blk.mfd.order.back": "Send widget to back", "blk.mfd.event.drag": "On widget drag - send message", "arg.data": "Data", "blk.mfd.event.down": "On pointer down - send message", "blk.mfd.event.up": "On pointer up - send message", "blk.mfd.event.click": "On pointer click - send message", "blk.mfd.destroy": "Destroy widget", "blk.mfdq.widget.exists": "Widget exists?", "blk.mfdq.widget.pos": "Widget position", "blk.mfdq.widget.ap": "Widget anchored position", "blk.mfdq.widget.amn": "Widget anchor min", "blk.mfdq.widget.amx": "Widget anchor max", "blk.mfdq.widget.pivot": "Widget pivot", "blk.mfdq.widget.parent": "Widget parent", "blk.mfdq.widget.rotation": "Widget rotation", "blk.mfdq.widget.scale": "Widget scale", "blk.mfdq.widget.size": "Widget size", "blk.mfdq.widget.visible": "Widget is visible?", "blk.mfdq.widget.color": "Widget color", "blk.mfdq.label.text": "Label text", "blk.mfdq.label.fontsize": "Label font size", "blk.mfdq.label.autosize": "Label auto-size", "blk.mfdq.label.align": "Label alignment", "blk.mfdq.sprite.fillamount": "Sprite fill amount", "blk.mfdq.sprite.fillmethod": "Sprite fill method", "blk.mfdq.sprite.icon": "Sprite icon", "blk.mfdq.gauge.bg": "Gauge background color", "blk.mfdq.gauge.fill": "Gauge fill color", "blk.mfdq.gauge.text": "Gauge text", "blk.mfdq.gauge.textcolor": "Gauge text color", "blk.mfdq.gauge.value": "Gauge value", "blk.mfdq.tex.getpixel": "Get texture pixel color", "blk.mfdq.pos.d2l": "Display to local position", "arg.xy": "X,Y", "blk.mfdq.pos.l2d": "Local to display position", "blk.mfdq.event.drag": "Event message: widget drag", "blk.mfdq.event.down": "Event message: pointer down", "blk.mfdq.event.up": "Event message: pointer up", "blk.mfdq.event.click": "Event message: pointer click", "blk.mfd.screensize": "MFD Screen Size", "blk.const.vector": "Vector Constant", "blk.ag.query": "Activation Group State", "blk.msg.log": "Log Message", "blk.target.set": "Set Target", "blk.msg.speak": "Speak", "arg.pitch": "Pitch", "arg.rate": "Rate", "blk.input.locknavvec": "Lock Nav Sphere (Vector)", "blk.sound.playbeep": "Play Beep (Waveform)", "wf.sine": "Sine", "wf.square": "Square", "wf.saw": "Saw", "wf.triangle": "Triangle", "wf.noise": "Noise", "blk.custom.instr": "Custom Instruction (Definition)", "blk.custom.expr": "Custom Expression (Definition)", "blk.call.instr": "Call Custom Instruction", "blk.call.expr": "Call Custom Expression", "cat.event": "Events", "cat.control": "Control", "cat.variable": "Variables", "cat.input": "Craft Control", "cat.message": "Messages", "cat.display": "Display", "cat.math": "Math", "cat.logic": "Logic", "cat.string": "Text", "cat.vector": "Vector", "cat.list": "Lists", "cat.craft": "Telemetry", "cat.planet": "Planet", "cat.part": "Parts", "cat.sound": "Sound", "cat.mfd": "MFD", "cat.misc": "Misc", "cat.camera": "Camera", "cat.const": "Values"}, "zh": {"blk.ev.flightstart": "飞行开始时", "blk.ev.receivemsg": "收到消息时", "arg.channel": "通道", "blk.ev.docked": "完成对接时", "blk.ev.changesoi": "切换影响球时", "blk.ev.partexplode": "部件爆炸时", "blk.ev.partcollision": "部件碰撞时", "blk.ctl.waituntil": "等待直到", "arg.condition": "条件", "blk.ctl.if": "如果", "arg.then": "则执行", "blk.ctl.elseif": "否则如果", "blk.ctl.else": "否则", "arg.always": "始终", "blk.ctl.while": "当…时循环", "arg.loop": "循环体", "blk.ctl.break": "跳出循环", "blk.ctl.activatestage": "激活分级", "blk.ctl.waitseconds": "等待秒数", "arg.seconds": "秒数", "blk.ctl.repeat": "重复 N 次", "arg.count": "次数", "blk.ctl.for": "For 循环", "arg.start": "起始位置", "arg.end": "终止值", "arg.step": "步长", "blk.misc.comment": "注释", "arg.comment": "注释文本", "blk.var.set": "设置变量", "arg.variable": "变量", "arg.value": "数值", "blk.var.change": "变量自增", "arg.delta": "增量", "blk.var.setlist": "创建列表", "blk.var.ref": "变量", "blk.var.ref.local": "局部变量（循环索引）", "blk.op.eq": "等于 (=)", "arg.left": "左操作数", "arg.right": "右操作数", "blk.op.gt": "大于 (>)", "blk.op.lt": "小于 (<)", "blk.op.gte": "大于等于 (≥)", "blk.op.lte": "小于等于 (≤)", "blk.op.add": "加 (+)", "blk.op.sub": "减 (−)", "blk.op.mul": "乘 (×)", "blk.op.div": "除 (÷)", "blk.op.exp": "乘方 (^)", "blk.op.mod": "a % b（取余）", "blk.op.atan2": "反正切 Atan2", "arg.y": "Y 分量", "arg.x": "X 分量", "blk.op.min": "取最小值", "arg.a": "操作数 A", "arg.b": "操作数 B", "blk.op.max": "取最大值", "blk.op.rand": "随机数", "arg.min": "最小值", "arg.max": "最大值", "blk.op.and": "与 (AND)", "blk.op.or": "或 (OR)", "blk.op.not": "非 (NOT)", "blk.op.abs": "abs（绝对值）", "blk.op.sin": "sin（正弦）", "blk.op.cos": "cos（余弦）", "blk.op.tan": "tan（正切）", "blk.op.asin": "asin（反正弦）", "blk.op.acos": "acos（反余弦）", "blk.op.atan": "atan（反正切）", "blk.op.sqrt": "sqrt（平方根）", "blk.op.floor": "floor（向下取整）", "blk.op.ceil": "ceil（向上取整）", "blk.op.round": "round（四舍五入）", "blk.op.ln": "ln(x)", "blk.op.log": "log(x)", "blk.op.deg2rad": "角度→弧度", "blk.op.rad2deg": "弧度→角度", "blk.const.bool": "布尔值", "val.true": "真", "val.false": "假", "blk.const.number": "数字", "blk.const.text": "文本", "blk.op.conditional": "三目条件 (?:)", "arg.iftrue": "为真时", "arg.iffalse": "为假时", "blk.op.evaluate": "求值表达式", "blk.str.join": "拼接文本", "blk.str.format": "格式化文本", "arg.formatstr": "格式字符串", "blk.str.friendly": "友好单位显示", "suboo.acceleration": "加速度", "suboo.angularvelocity": "角速度", "suboo.coordinate": "坐标", "suboo.density": "密度", "suboo.distance": "距离", "suboo.energy": "能量", "suboo.force": "力", "suboo.isp": "比冲", "suboo.mass": "质量", "suboo.power": "功率", "suboo.pressure": "压强", "suboo.temperature": "温度", "suboo.time": "时间", "suboo.date": "日期", "suboo.velocity": "速度", "blk.str.substring": "子字符串", "arg.length": "长度", "arg.text": "文本", "blk.str.contains": "是否包含", "arg.search": "搜索关键字", "blk.str.letter": "取第 N 个字符", "arg.index": "索引", "blk.str.length": "文本长度", "blk.vec.literal": "向量字面量", "arg.z": "Z 分量", "blk.vec.length": "向量长度", "arg.vector": "向量", "blk.vec.dot": "向量点积", "blk.vec.hex": "十六进制转向量", "arg.hex": "十六进制颜色", "blk.list.create": "创建列表（CSV）", "arg.csv": "条目（用英文逗号分隔）", "blk.list.get": "读取列表元素", "arg.list": "列表", "blk.list.index": "查找元素索引", "arg.item": "元素", "blk.list.length": "列表长度", "blk.sl.add": "追加到列表", "blk.sl.insert": "插入到列表", "arg.item2": "新值", "blk.sl.remove": "从列表移除", "blk.sl.set": "设置列表元素", "blk.sl.sort": "排序列表", "blk.sl.reverse": "反转列表", "blk.sl.clear": "清空列表", "blk.input.set": "设置控制输入", "si.throttle": "油门", "si.pitch": "俯仰", "si.roll": "滚转", "si.yaw": "偏航", "si.brake": "刹车", "si.slider1": "滑块 1", "si.slider2": "滑块 2", "si.slider3": "滑块 3", "si.slider4": "滑块 4", "si.tforward": "平移 · 前", "si.tright": "平移 · 右", "si.tup": "平移 · 上", "si.tmode": "平移模式", "blk.input.ag": "设置动作组", "arg.agnumber": "动作组编号", "arg.state": "状态", "blk.input.locknav": "锁定导航球", "nl.prograde": "顺行", "nl.retrograde": "逆行", "nl.normal": "法向", "nl.antinormal": "反法向", "nl.radialin": "径向内", "nl.radialout": "径向外", "nl.target": "指向目标", "nl.antitarget": "背离目标", "nl.none": "无（解锁）", "blk.input.heading": "设置目标朝向", "th.heading": "目标航向", "th.pitch": "俯仰角", "th.pidpitch": "自动驾驶俯仰（PID）", "th.pidroll": "自动驾驶滚转（PID）", "blk.input.timemode": "设置时间模式", "tm.normal": "正常速度", "tm.slow": "慢动作", "tm.fast": "快进", "tm.paused": "暂停", "tm.warp1": "时间加速 ×1", "tm.warp2": "时间加速 ×2", "tm.warp3": "时间加速 ×3", "tm.warp4": "时间加速 ×4", "tm.warp5": "时间加速 ×5", "tm.warp6": "时间加速 ×6", "tm.warp7": "时间加速 ×7", "tm.warp8": "时间加速 ×8", "tm.warp9": "时间加速 ×9", "tm.warp10": "时间加速 ×10", "blk.cam.zoom": "相机缩放", "blk.cam.mode": "相机模式", "blk.cam.modeindex": "相机模式索引", "blk.cam.tilt": "相机侧倾", "blk.cam.rotx": "相机俯仰角", "blk.cam.roty": "相机偏航角", "blk.cam.toffset": "相机目标偏移", "blk.msg.local": "广播（本地）", "arg.payload": "附带数据", "blk.msg.craft": "广播（本载具）", "blk.msg.all": "广播（所有载具）", "blk.msg.wait": "广播并等待回执", "blk.disp.message": "显示消息", "arg.message": "消息内容", "arg.duration": "持续时间（秒）", "blk.disp.log": "写入飞行日志", "arg.newline": "换行", "blk.craft.switch": "切换当前载具", "arg.target": "目标", "blk.ui.userinput": "请求用户输入", "arg.title": "标题", "arg.prompt": "提示文本", "blk.pa.setact": "设置部件激活状态", "arg.partid": "部件 ID", "blk.pa.setfocus": "设置部件焦点", "blk.pa.setname": "设置部件名称", "blk.pa.explode": "引爆部件", "blk.pa.fueltransfer": "部件：燃料输送", "blk.sound.freq": "音符频率", "arg.note": "音符", "arg.octave": "八度音阶", "blk.sound.beep": "播放蜂鸣音", "arg.frequency": "频率", "arg.volume": "音量", "blk.cp.alt": "离地高度 AGL", "blk.cp.asl": "海拔高度 ASL", "blk.cp.asf": "地表特征高度 ASF", "blk.cp.vel": "地表速度", "blk.cp.vorb": "轨道速度", "blk.cp.vvert": "垂直地表速度", "blk.cp.vlat": "横向地表速度", "blk.cp.acc": "加速度", "blk.cp.angvel": "角速度", "blk.cp.drag": "阻力", "blk.cp.grav": "重力矢量", "blk.cp.mach": "马赫数", "blk.cp.twr": "推重比 TWR", "blk.cp.mass": "质量", "blk.cp.dmass": "干质量", "blk.cp.fmass": "燃料质量", "blk.cp.thrust": "当前引擎推力", "blk.cp.maxthrust": "激活引擎最大推力", "blk.cp.isp": "当前比冲 Isp", "blk.cp.dv": "本级 ΔV", "blk.cp.burnt": "剩余燃烧时间", "blk.cp.hdg": "载具航向", "blk.cp.pitch": "俯仰角", "blk.cp.aoa": "攻角 AoA", "blk.cp.slp": "侧滑角", "blk.cp.apos": "自动驾驶俯仰", "blk.cp.ahdg": "自动驾驶航向", "blk.cp.pos": "位置（PCI）", "blk.cp.dir": "载具朝向矢量", "blk.cp.right": "载具右向矢量", "blk.cp.up": "载具上向矢量", "blk.cp.north": "北方矢量", "blk.cp.east": "东方矢量", "blk.cp.bank": "Bank Angle", "blk.cp.tpos": "目标位置", "blk.cp.tvel": "目标速度", "blk.cp.tname": "目标名称", "blk.cp.tplnt": "目标所在行星", "blk.cp.fuel": "本级燃料", "blk.cp.bat": "电池电量", "blk.cp.mono": "单组元推进剂", "blk.cp.fall": "全部级燃料", "blk.cp.atmd": "大气密度", "blk.cp.atmp": "大气压强", "blk.cp.snd": "声速", "blk.cp.temp": "温度", "blk.cp.aelem": "Elements", "blk.cp.acom": "Composition", "blk.cp.incl": "轨道倾角", "blk.cp.ecc": "轨道离心率", "blk.cp.oapo": "Apoapsis", "blk.cp.operi": "Periapsis", "blk.cp.otta": "Time To Apoapsis", "blk.cp.ottp": "Time To Periapsis", "blk.cp.operiod": "Period", "blk.cp.fdt": "帧间隔时间", "blk.cp.rt": "真实时间", "blk.cp.tsl": "发射至今时间", "blk.cp.tt": "累计时间", "blk.cp.warp": "时间加速倍率", "blk.cp.stage": "当前级数", "blk.cp.nstg": "总级数", "blk.cp.grnd": "是否在地面", "blk.cp.solar": "太阳辐射", "blk.cp.ppit": "自动驾驶 PID 俯仰", "blk.cp.prol": "自动驾驶 PID 滚转", "blk.cp.cpos": "相机位置", "blk.cp.cpnt": "相机指向", "blk.cp.cup": "相机上向矢量", "blk.cp.cname": "载具名称", "blk.cp.pname": "环绕行星名称", "blk.cp.in.thr": "油门输入", "blk.cp.in.pit": "俯仰输入", "blk.cp.in.rol": "滚转输入", "blk.cp.in.yaw": "偏航输入", "blk.cp.in.brk": "刹车输入", "blk.cp.in.s1": "滑竿 1 输入", "blk.cp.in.s2": "滑竿 2 输入", "blk.cp.in.s3": "滑竿 3 输入", "blk.cp.in.s4": "滑竿 4 输入", "blk.cp.in.tx": "前后平移输入", "blk.cp.in.ty": "左右平移输入", "blk.cp.in.tz": "上下平移输入", "blk.cp.in.tm": "平移模式", "blk.cp.craft.alt": "载具：高度", "arg.craftname": "载具名称", "blk.cp.craft.apo": "载具：远拱点", "blk.cp.craft.apot": "载具：到远拱点时间", "blk.cp.craft.ecc": "载具：离心率", "blk.cp.craft.inc": "载具：倾角", "blk.cp.craft.mass": "载具：质量", "blk.cp.craft.peri": "载具：近拱点", "blk.cp.craft.perit": "载具：到近拱点时间", "blk.cp.craft.period": "载具：轨道周期", "blk.cp.craft.sma": "载具：半长轴", "blk.cp.craft.smm": "载具：半短轴", "blk.cp.craft.ta": "载具：真近点角", "blk.cp.craft.ma": "载具：平近点角", "blk.cp.craft.mm": "载具：平均角速度", "blk.cp.craft.ra": "载具：赤经", "blk.cp.craft.pa": "载具：近拱点幅角", "blk.cp.craft.vel": "载具：速度", "blk.cp.craft.pos": "载具：位置", "blk.cp.craft.planet": "载具：所在行星", "blk.cp.craft.gnd": "载具：是否在地面", "blk.cp.craft.dest": "载具：是否被摧毁", "blk.cp.craft.ispl": "载具：是否玩家控制", "blk.cp.craft.pcnt": "载具：部件数", "blk.cp.craft.bmax": "载具：包围盒最大点", "blk.cp.craft.bmin": "载具：包围盒最小点", "blk.cp.craft.id2n": "载具 ID → 名称", "arg.craftid": "载具 ID", "blk.cp.craft.n2id": "载具名称 → ID", "blk.cp.part.act": "部件：是否激活", "blk.cp.part.drag": "部件：阻力", "blk.cp.part.dmass": "部件：干质量", "blk.cp.part.mass": "部件：质量", "blk.cp.part.wmass": "部件：湿质量", "blk.cp.part.temp": "部件：温度", "blk.cp.part.under": "部件：水下值", "blk.cp.part.type": "部件：类型", "blk.cp.part.pos": "部件：位置", "blk.cp.part.this": "本部件 ID", "blk.cp.part.maxid": "最大部件 ID", "blk.cp.part.minid": "最小部件 ID", "blk.cp.part.id2n": "部件 ID → 名称", "blk.cp.part.n2id": "部件名称 → ID", "arg.partname": "部件名称", "blk.cp.part.l2p": "部件本地坐标 → PCI", "arg.point": "位置", "blk.cp.part.p2l": "部件 PCI → 本地坐标", "blk.planet.apoapsis": "星球远拱点", "arg.planetname": "星球", "blk.planet.apoapsistime": "星球远拱点时间", "blk.planet.periapsis": "星球近拱点", "blk.planet.periapsistime": "星球近拱点时间", "blk.planet.semimajoraxis": "星球半长轴", "blk.planet.semiminoraxis": "星球半短轴", "blk.planet.eccentricity": "星球离心率", "blk.planet.inclination": "星球轨道倾角", "blk.planet.meananomaly": "星球平近点角", "blk.planet.meanmotion": "星球平均角速度", "blk.planet.trueanomaly": "星球真近点角", "blk.planet.rightascension": "星球升交点赤经", "blk.planet.periapsisargument": "星球近拱点辐角", "blk.planet.period": "星球公转周期", "blk.planet.mass": "星球质量", "blk.planet.day": "星球自转周期（一日）", "blk.planet.year": "星球公转周期（一年）", "blk.planet.radius": "星球：半径", "blk.planet.atmosphereElements": "星球：大气成分元素", "blk.planet.atmosphereComposition": "星球：大气成分", "blk.planet.hydrosphereElement": "星球：水圈元素", "blk.planet.hydrosphereDensity": "星球：水圈密度", "blk.planet.atmosphereDensity": "星球大气密度", "blk.planet.atmosphereHeight": "星球大气高度", "blk.planet.atmosphereScale": "星球大气标高", "blk.planet.soiradius": "星球影响球半径（SOI）", "blk.planet.hasTerrain": "星球是否有地形", "blk.planet.parent": "星球的母星", "blk.planet.childPlanets": "星球的卫星列表", "blk.planet.crafts": "该星球上的载具", "blk.planet.craftids": "该星球上的载具 ID", "blk.planet.structures": "该星球上的建筑", "blk.planet.solarPosition": "星球的太阳位置", "blk.planet.velocity": "星球速度", "blk.planet.pos": "星球位置（世界坐标）", "blk.planet.posasl": "星球位置（海平面以上）", "blk.planet.llagl": "星球经纬度（地面以上 AGL）", "blk.planet.llasl": "星球经纬度（海平面 ASL）", "blk.terrain.color": "地形颜色", "blk.terrain.height": "地形高度", "blk.terrain.raycast": "射线检测结果", "arg.from": "起点", "arg.to": "终点", "blk.op.random": "随机数", "blk.mfd.create.Ellipse": "新建椭圆控件", "arg.widgetname": "组件名称", "blk.mfd.create.Label": "新建文本标签控件", "blk.mfd.create.Line": "新建线条控件", "blk.mfd.create.RadialGauge": "新建径向仪表控件", "blk.mfd.create.Rectangle": "新建矩形控件", "blk.mfd.create.Texture": "新建纹理控件", "blk.mfd.create.Navball": "新建导航球控件", "blk.mfd.create.Map": "新建地图控件", "blk.mfd.set.pos": "设置控件位置", "blk.mfd.set.ap": "设置锚定位置", "blk.mfd.set.amn": "设置锚点最小值", "blk.mfd.set.amx": "设置锚点最大值", "blk.mfd.set.color": "设置控件颜色", "blk.mfd.set.opacity": "设置不透明度", "blk.mfd.set.parent": "设置父控件", "blk.mfd.set.pivot": "设置轴心点", "blk.mfd.set.rotation": "设置旋转角", "blk.mfd.set.scale": "设置缩放", "blk.mfd.set.size": "设置尺寸", "blk.mfd.set.visible": "设置可见性", "blk.mfd.anchor.left": "锚点预设：左", "blk.mfd.anchor.center": "锚点预设：居中", "blk.mfd.anchor.right": "锚点预设：右", "blk.mfd.anchor.topleft": "锚点预设：左上", "blk.mfd.anchor.topcenter": "锚点预设：中上", "blk.mfd.anchor.topright": "锚点预设：右上", "blk.mfd.anchor.bottomleft": "锚点预设：左下", "blk.mfd.anchor.bottomcenter": "锚点预设：中下", "blk.mfd.anchor.bottomright": "锚点预设：右下", "blk.mfd.label.fontsize": "设置标签字号", "blk.mfd.label.autosize": "设置标签自动尺寸", "blk.mfd.label.text": "设置标签文本", "blk.mfd.align.left": "标签对齐：左", "blk.mfd.align.center": "标签对齐：居中", "blk.mfd.align.right": "标签对齐：右", "blk.mfd.align.topleft": "标签对齐：左上", "blk.mfd.align.topcenter": "标签对齐：中上", "blk.mfd.align.topright": "标签对齐：右上", "blk.mfd.align.bottomleft": "标签对齐：左下", "blk.mfd.align.bottomcenter": "标签对齐：中下", "blk.mfd.align.bottomright": "标签对齐：右下", "blk.mfd.gauge.bg": "设置仪表背景色", "blk.mfd.gauge.fill": "设置仪表填充色", "blk.mfd.gauge.text": "设置仪表文本", "blk.mfd.gauge.textcolor": "设置仪表文本颜色", "blk.mfd.gauge.value": "设置仪表数值", "blk.mfd.sprite.fillamount": "设置图标填充量", "blk.mfd.sprite.fillmethod": "设置图标填充方式", "blk.mfd.sprite.icon": "设置图标", "blk.mfd.line.length": "设置线长", "blk.mfd.line.thickness": "设置线宽", "blk.mfd.line.points": "设置线条折点列表", "arg.point1": "端点 1", "arg.point2": "端点 2", "blk.mfd.navball.top": "设置导航球顶部颜色", "blk.mfd.navball.bottom": "设置导航球底部颜色", "blk.mfd.tex.init": "初始化纹理", "arg.width": "宽度", "arg.height": "高度", "blk.mfd.tex.setpixel": "设置纹理像素", "arg.color": "颜色", "blk.mfd.tex.drawline": "纹理：画线", "arg.x1": "X 起点", "arg.y1": "Y 起点", "arg.x2": "X 终点", "arg.y2": "Y 终点", "blk.mfd.tex.drawbox": "纹理：画矩形", "blk.mfd.tex.drawtri": "纹理：画三角形", "arg.v1": "向量 1", "arg.v2": "向量 2", "blk.mfd.order.front": "控件移到最前", "blk.mfd.order.back": "控件移到最后", "blk.mfd.event.drag": "控件拖拽时 - 发消息", "arg.data": "数据", "blk.mfd.event.down": "指针按下时 - 发消息", "blk.mfd.event.up": "指针抬起时 - 发消息", "blk.mfd.event.click": "指针点击时 - 发消息", "blk.mfd.destroy": "销毁控件", "blk.mfdq.widget.exists": "控件是否存在", "blk.mfdq.widget.pos": "控件位置", "blk.mfdq.widget.ap": "控件锚定位置", "blk.mfdq.widget.amn": "控件锚点最小值", "blk.mfdq.widget.amx": "控件锚点最大值", "blk.mfdq.widget.pivot": "控件轴心点", "blk.mfdq.widget.parent": "控件父级", "blk.mfdq.widget.rotation": "控件旋转角", "blk.mfdq.widget.scale": "控件缩放", "blk.mfdq.widget.size": "控件尺寸", "blk.mfdq.widget.visible": "控件是否可见", "blk.mfdq.widget.color": "控件颜色", "blk.mfdq.label.text": "标签文本", "blk.mfdq.label.fontsize": "标签字号", "blk.mfdq.label.autosize": "标签自动尺寸", "blk.mfdq.label.align": "标签对齐", "blk.mfdq.sprite.fillamount": "图标填充量", "blk.mfdq.sprite.fillmethod": "图标填充方式", "blk.mfdq.sprite.icon": "图标", "blk.mfdq.gauge.bg": "仪表背景色", "blk.mfdq.gauge.fill": "仪表填充色", "blk.mfdq.gauge.text": "仪表文本", "blk.mfdq.gauge.textcolor": "仪表文本颜色", "blk.mfdq.gauge.value": "仪表数值", "blk.mfdq.tex.getpixel": "取纹理像素颜色", "blk.mfdq.pos.d2l": "显示坐标 → 本地坐标", "arg.xy": "X、Y 坐标", "blk.mfdq.pos.l2d": "本地坐标 → 显示坐标", "blk.mfdq.event.drag": "事件消息：控件拖拽", "blk.mfdq.event.down": "事件消息：指针按下", "blk.mfdq.event.up": "事件消息：指针抬起", "blk.mfdq.event.click": "事件消息：指针点击", "blk.mfd.screensize": "MFD 屏幕尺寸", "blk.const.vector": "向量常量", "blk.ag.query": "激活组状态", "blk.msg.log": "日志消息", "blk.target.set": "设置目标", "blk.msg.speak": "语音播报", "arg.pitch": "音调", "arg.rate": "语速", "blk.input.locknavvec": "锁定导航球（向量）", "blk.sound.playbeep": "播放蜂鸣（波形）", "wf.sine": "正弦", "wf.square": "方波", "wf.saw": "锯齿", "wf.triangle": "三角", "wf.noise": "噪声", "blk.custom.instr": "自定义指令（定义）", "blk.custom.expr": "自定义表达式（定义）", "blk.call.instr": "调用自定义指令", "blk.call.expr": "调用自定义表达式", "cat.event": "事件", "cat.control": "流程控制", "cat.variable": "变量", "cat.input": "飞行器控制", "cat.message": "消息", "cat.display": "显示", "cat.math": "数学", "cat.logic": "逻辑", "cat.string": "文本", "cat.vector": "向量", "cat.list": "列表", "cat.craft": "遥测", "cat.planet": "星球", "cat.part": "部件", "cat.sound": "声音", "cat.mfd": "MFD 显示器", "cat.misc": "其他", "cat.camera": "相机", "cat.const": "常量"}};
-const SYNTAX="# Vizzy DSL V7.2 — 完整语法 / Complete syntax\n\n这份参考适用于随附的积木 IDE 和 Retro 文本 IDE。V7.2 更新类型提示、帮助和文档导出；DSL/XML 核心沿用 V7。\nApplies to both bundled IDEs. V7.2 updates advisory type labels, documentation and reference export only; the DSL/XML core remains V7.\n\n## 1. 范围与约定 / Scope and notation\n\n- 稳定的 `%block.id` 是功能身份；显示名称、简称和 XML style 不是同一回事。\n  Stable `%block.id` identifies semantics. Labels, aliases and XML style are not interchangeable identities.\n- 支持的已知节点按语义及属性往返保留，不承诺 XML 字节一致：id 可重编号，空白、实体写法及普通数字字面格式可能规范化。\n  Supported known nodes round-trip at semantic/attribute level, not byte for byte: IDs, whitespace, entities and ordinary numeric lexical forms may normalize.\n- 语法中的 `expr`、`body`、`ID`、`…` 是说明占位符，不是照抄的 DSL。只有标记为「可运行示例 / Runnable example」的代码块是完整程序。\n  Grammar placeholders are not literal DSL. Only fences marked Runnable example are complete programs.\n- 语句推荐逐行写或用分号分隔。前缀函数参数只紧绑定一元/原子表达式；复合参数加括号。跨行表达式也用括号。\n  Prefer newlines or semicolons. Prefix function arguments bind unary/primary expressions; parenthesize compound or multiline arguments.\n- 字符串用双引号，支持 `\\\"`、`\\\\`、`\\n`、`\\r`、`\\t`。`// comment` 是注释积木；保留的程序元数据注释见第 7 节。\n  Double-quoted strings support those escapes. Ordinary `// comment` represents a comment block; the reserved metadata comment is described below.\n\n## 2. 程序与变量 / Program and variables\n\n```text\n!\"Program name\"\n# requiresMfd=true\nx=0\nmessage=\"hello\"\nready=T\nhistory=[]\n@S{ … }\n%const.number{number:42}()\n```\n\n标题和 MFD 标志可省略。变量声明放在所有线程之前，仅接受数字（可负数）、文本、布尔和空列表 `[]`；不能在声明处写计算表达式或非空列表。`T/F` 和 `true/false` 为保留布尔名。\nThe title and MFD flag are optional. Before threads, declarations accept literal numbers (including negatives), strings, booleans and empty lists only; not computed initializers or nonempty lists. Boolean names are reserved.\n\n`history=[1,2]` 不支持作为顶层声明。可在事件中逐项 `history += 1`、`history += 2`；线程内 `history=[1,2]` 是现有 CSV/list.create 便捷写法，不是任意嵌套值的保真格式。复杂或带元数据的内容使用完整节点形式；导入 XML 的 Items 树由程序元数据保留。\nA nonempty list declaration at top level is unsupported. Append items in an event. In-thread list assignment is a CSV/list.create convenience, not a lossless arbitrary nested-value format. Imported XML Items trees use preservation metadata.\n\n顶层 `%ID(...)` 放入 Expressions；这里必须是表达式，不能放指令或 Event。指令放在线程中。\nTop-level generic nodes go into Expressions and must be expressions, not instructions or Events.\n\n## 3. 线程与事件 / Threads and events\n\n```text\n@S{ … }              // FlightStart\n@M\"channel\"{ … }     // ReceiveMessage\n@D{ … }              // Docked\n@O{ … }              // ChangeSoi\n@X{ … }              // PartExplode\n@Y{ … }              // PartCollision\n@N{ … }              // no implicit Event\n@S[pos=\"10,20\"]{ … }\n@M\"ch\"[pos=\"10,20\",_thread=\"{\\\"pos\\\":\\\"30,40\\\"}\"]{ … }\n@N[_thread=\"{\\\"pos\\\":\\\"30,40\\\"}\"]{ %ev.flightstart{pos:\"10,20\"}() }\n```\n\n每个线程对应一个顶层 Instructions。`pos` 头参数属于隐式 Event；`_thread` 是 JSON 字符串，内容直接是 Instructions 属性对象，不是 `{attrs:…}`。`@N` 没有隐式 Event，因此不接受头部 `pos`；用 `_thread` 保存容器位置，用显式 `%ev.…{pos:…}()` 保存 Event 位置。\nEach thread is a top-level Instructions. Header `pos` belongs to the implicit Event; `_thread` is a JSON string of Instructions attributes directly. `@N` has no implicit Event and cannot take header `pos`.\n\nEvent 有额外属性、通道常量有元数据等情况会自动改用 `@N` 加完整 Event 节点，不会丢掉事件。一条 Instructions 可以有多个 Event；非空、无 Event 的线程也允许。顶层空 Instructions 是导出硬错误；嵌套空 body 允许。`@S{}` 本身包含 Event，并非空 Instructions。\nExtended Event metadata triggers explicit generic Event emission inside `@N`. Multiple Events per Instructions and nonempty eventless threads are allowed. An empty top-level Instructions container blocks export; empty nested bodies are allowed. `@S{}` already contains an Event.\n\n## 4. 语句 / Statements\n\n```text\nx = expr                  // set variable\nx += expr                 // change scalar; append when declared list\nx -= expr                 // scalar change by negative value\nhistory[index] = expr\nhistory << expr, index    // insert; omitted index uses default 0\nhistory - index           // remove (history must be a known list)\nhistory.sort\nhistory.rev\nhistory.clr\n? condition { … } e? other { … } e { … }\n# condition { … }         // while; # T { … } = forever\nrepeat count { … }\nfor i start end step { … }\nw condition               // wait until\n~ seconds                 // wait seconds\n!                         // break\nstage\nthr=expr                  // flight axis: see inputAxes dictionary\nag1=T                     // activation group; literal T/F, true/false or t/f\nl P                       // nav lock: see navLocks dictionary\nhead heading=expr         // also pitch, pid-pitch, etc.\ntime Normal               // mode token; see input.timemode definition options\ncam zoom=expr             // camera properties: see dictionary\nswitch expr               // switch craft\ninput \"Title\" \"Prompt\"\nd \"Message\" 3             // message and duration\nlog \"Message\" t           // optional literal flight-log flag\nbc \"channel\" expr         // local broadcast, payload defaults to 0\nbcg \"channel\" expr        // craft broadcast\nbca \"channel\" expr        // all crafts broadcast\nbcw \"channel\"             // broadcast and wait\n```\n\nelse-if 的确切写法是 `e? condition {…}`，不是 `e condition`。Else/ElseIf 必须紧跟同层的 If/ElseIf，且 Else 后不得再跟 ElseIf/Else。普通变量不要使用保留的命令名或简称；有歧义时使用字典中的完整 `%ID`。\nThe exact else-if spelling is `e? condition {…}`. Else/ElseIf must follow an If/ElseIf at the same level and cannot follow Else. Avoid command/alias names as variable names; use generic IDs for ambiguous cases.\n\n## 5. 表达式 / Expressions\n\n```text\n42   -2.5   \"text\"   T   F\nx\nhistory[index]\n#history                  // length in expression context\nhistory ~ item            // index of item\n(a + b) * c\n!condition\ncondition ? a : b\nsin x                     // unary math map\nmin a b                   // binary math map\nrand a b                  // bin.rand; not op.random\nvec x y z\nvlen vectorExpr\nvdot vectorA vectorB\nhex \"#ff8800\"\neval expression\nj \"a\" x \"\"                // join, trailing empty-string sentinel\nf \"{0}\" x \"\"              // format, trailing empty-string sentinel\nu value \"distance\"        // friendly units / subOp string\nsub text start length\ncnt text needle\nlet text index\nlen text\nFreq \"A\" octave\n_Screen\ncp.alt                    // zero-argument telemetry; bare alt is also accepted\nIn.thr                    // current input state\nCraft.alt \"craftName\"     // also accepts a craft expression\nCraft.n2id \"craftName\"\nCraft.id2n craftId\nPart.mass partId\nPart.n2id \"partName\"\nPart.l2p expression\nPart.p2l expression\nPlanet.mass \"planetName\"\nPlanet.pos expression\nPlanet.posasl expression\nPlanet.llagl expression\nPlanet.llasl expression\n```\n\n运算符由弱到强：`|`，`&`，`== = != > >= < <=`，`+ -`，`* /`，`^`（右结合）；三元条件在最外层绑定。`=` 在表达式中是兼容比较，在语句左值后是赋值。取模用 `%bin.%(a,b)`，不是中缀 `%`。\nOperator precedence is listed low to high; exponentiation is right-associative. Ternary binds outside binary operators. `=` is legacy equality in expressions and assignment after a statement lvalue. Modulo uses `%bin.%(a,b)`.\n\n`j`/`f` 简写用空字符串结束；需要把空字符串当作实际参数时，用 `%str.join(...)` / `%str.format(...)`。`vec` 是向量构造运算；`%const.vector{vector:\"(1, 2, 3)\"}()` 是 XML 向量常量，身份不同。矢量／有序数对不一律为三元；详见下文类型提示。\nJoin/format shorthand uses an empty-string terminator; use generic form for actual empty-string arguments. Vector construction and vector constants are different nodes.\n\n`op.random`、`var.ref.local`、`var.ref.list`、`var.ref.list.local` 会输出完整形式，避免与 `bin.rand`、普通变量引用或隐式局部引用混淆。`for` 的局部作用域在简写和完整 body 写法中均保留。\nThose IDs are emitted generically to preserve distinct identities. For-loop local scope is retained in both forms.\n\n所有 telemetry、Craft、Part、Planet、数学、输入、相机和 MFD 映射见后附字典；未提供简写的定义一律使用 `%ID`。\nAll lookup maps follow in the dictionary; definitions without aliases use `%ID`.\n\n## 6. MFD 便捷写法 / MFD convenience forms\n\n```text\ng=\"widgetName\" R           // create; R/G = RadialGauge, L = Label, N = Navball\n                           // Rect, Ell, Line, Tex, Map; exact type names also accepted\ng.p=expr                   // setter suffixes: mfdMembers map\ng.sz=expr\ng.t=\"label\"\ng.an=TL                    // anchors map\ng.al=C                     // text alignment map\ng.ev.click=\"channel\" \"data\"  // drag/down/up/click; data string optional\ng.lp=\"point1\" \"point2\"\ng!                         // visible\ng?                         // hidden\ng.del\nwidgetName.pos             // exact query suffixes: mfdQueries map\n```\n\n创建时 `g` 是当前 DSL 解析中的别名，实际写入的是 widgetName；重新输出时可能直接用真实名称。字典的 MFD 查询键必须精确匹配；不要假设赋值简写也能用作查询。部分成员没有普通值槽，完整定义才是权威；有疑问使用完整形式。\nCreation aliases resolve to widget names and may serialize as the actual names. Query suffixes must match exactly; setter abbreviations do not imply matching query names. Full definitions are authoritative, especially for members without ordinary value slots.\n\n## 7. V7 完整节点与属性保留 / Full nodes and preservation metadata\n\n```text\n%ID{attribute:value,pos:\"x,y\",_xml7:\"JSON object string\"}(arg0,arg1,…) { body0 } { body1 }\n%const.number{number:5,pos:\"1,2\"}()\n%ctl.repeat{pos:\"10,20\"}(3) { ~ 1 }\n%ctl.if{pos:\"1,2\"}(T) { ~ 1 }\n%ctl.elseif{pos:\"3,4\"}(F) { ~ 2 }\n%ctl.else{pos:\"5,6\"}(F) { ~ 3 }\n```\n\n- `%ID` 使用后附字典中的稳定 ID，包含标点的 ID 也要原样保留。属性花括号可省略，参数圆括号必需，即使零参数也写 `()`。\n  Use exact stable IDs, including punctuation. Attribute braces are optional; argument parentheses are mandatory, even for zero arguments.\n- 属性名仅接受此定义声明的属性以及 `pos`、`_xml7`。固定属性不能直接改成其他功能值，未知普通属性会报错；已导入的额外 XML 属性放在保留元数据里。\n  Only declared attributes plus `pos` and `_xml7` are accepted. Fixed attributes cannot be changed to redefine semantics. Imported extra XML attributes live in preservation metadata.\n- 参数按 slots 顺序排除 body 后排列；可变参数紧随固定参数。body 在圆括号之后，按 body 槽顺序逐个写花括号。这里的花括号是语句体，不能塞进表达式槽。\n  Arguments follow non-body slots in order; variadic arguments follow fixed arguments. Each body follows parentheses in body-slot order. Bodies are statements, not expression arguments.\n- 槽类型：`e` 表达式；`t/n/b/v` 文本/数字/布尔/向量常量槽（部分允许表达式替换，见 xmlAttrs）；`varref` 变量引用；`craftid` craft 引用；`body` 嵌套 Instructions。字典保留 optional/fixed/xmlAttrs/isList 等原始标志。\n  Slot kinds and original flags are included in the dictionary. Instruction/Event nodes are never valid in expression slots.\n- `%ctl.else` 的原始定义仍有一个非 body 槽；保留来源时不要凭常规语言习惯省掉它。示例 `(F)` 只是演示完整槽顺序，不宣称游戏执行该槽为条件。\n  The raw else definition has a non-body slot. Do not erase source content based on conventional language assumptions; `(F)` only illustrates slot order.\n- `pos` 是原样保存的属性字符串；不要求特定坐标格式，缺失与空串不同。所有已表示的节点、字面常量及 XML 容器都有对应的保留路径，不只线程头 Event。\n  Position is an opaque string, not a newly validated coordinate format. Missing and empty values differ. Preservation covers represented nodes, literals and XML containers, not just leading Events.\n- 有元数据时自动选完整形式；不要手工删掉看似冗余的 `_xml7`、元数据注释、显式常量或 body，否则会主动丢失来源信息。\n  Metadata forces generic emission. Deleting apparently redundant metadata or explicit nodes discards source information.\n\n### 7.1 `_xml7`：节点保留对象 / Node preservation object\n\n`_xml7` 的值是 JSON 对象的 DSL 字符串：先 JSON.stringify 对象，再按 DSL 字符串转义。程序自动生成，通常无需手写。\nThe value is a JSON object serialized inside a DSL string; normally generated automatically.\n\n- `attrs`: 附加/覆盖的来源 XML 属性，如未知属性、与默认不同或明确为空的 style。\n  Additional/source override XML attributes.\n- `drop`: 来源缺失的属性名数组，避免导出时补上默认/固定属性。\n  Attribute names absent in the source, suppressing synthesized defaults/fixed values.\n- `omitted`: 缺失的非固定属性与当时默认值映射。当前属性仍等于该值时省略；之后主动修改则输出。\n  Absent nonfixed attributes mapped to their default snapshots; retained omission applies only while the value is unchanged.\n- `body`: 按原始 slot 下标索引（含非 body 槽），值为 `{attrs:{…},present:true}`，保存嵌套 Instructions 属性及显式空容器。\n  Original slot-index map for nested Instructions attributes/presence, including empty containers.\n- `sentinel`: StringOp 末尾空文本 Constant 的 XML 树，保留其额外属性。树结构为 `{tag,attrs,children}`；可能附有解析器行号，行号不写回 XML。\n  The trailing empty-string Constant tree, including extra attributes. Tree nodes contain tag, attrs and children; parser line numbers do not serialize.\n\n这只是来源兼容保留机制，没有任意 style 编辑器/模式。导入 style 不改变节点的功能 ID；新建节点继续使用默认样式。\nThis is source compatibility, not an arbitrary-style editing feature. Imported style does not change semantic identity; new nodes retain defaults.\n\n### 7.2 程序与变量容器元数据 / Program and variable containers\n\n```text\n// @program-xml-v7 {\"root\":{\"pos\":\"1,2\"},\"variablesContainer\":{\"pos\":\"3,4\"},\"expressionsContainer\":{},\"explicitFalseMfd\":true}\n```\n\n该保留注释最多一行，前缀必须原样保留，后面直接跟 JSON 对象，不是外层带引号的 JSON 字符串。\nAt most one reserved metadata comment; its payload is a direct JSON object, unlike `_xml7`.\n\n- `root`: Program 的额外 XML 属性（含 pos）。\n- `variablesContainer` / `expressionsContainer`: 容器属性对象；`null` 表示来源不存在，且仍为空时不补容器。\n- `explicitFalseMfd`: 来源明确写了 requiresMfd=\"false\"，区别于未写。\n- `omittedName`: 来源未写 name 时的默认名称快照；名称未改动则不补 name。\n- `variableMetadata`: `[{name,kind,meta:{attrs:{…},items:{tag:\"Items\",attrs:{…},children:[…]}}}]`，按名称和类型匹配变量；items 是导入列表的原始树，手改列表值前应了解该树仍会覆盖导出 Items。\n\nThe fields preserve Program attributes, container absence, explicit false MFD, omitted-name snapshots and variable/Items metadata. Variable entries match by name and kind. Preserved Items trees remain authoritative during export; do not assume editing only the displayed initializer rewrites the tree.\n\n顶层线程容器属性放在 `[_thread=\"JSON\"]` 中，不要自行往程序注释复制 threads 数组；正常输出会分开存放。\nTop-level Instructions attributes belong in thread headers, not a manually maintained threads array in this comment.\n\n## 8. 诊断与边界 / Diagnostics and limits\n\n- 硬错误：语法或保留 JSON 不合法、未知 ID/普通属性、固定属性冲突、参数过多、表达式槽出现指令/Event、孤立或错误排列的 ElseIf/Else、空顶层 Instructions 等。最终 XML 复制/导出会阻止这些错误。\n  Hard errors include invalid syntax/metadata JSON, unknown IDs/attributes, fixed-attribute conflicts, excess arguments, slot-kind violations, invalid branch order and empty top-level Instructions. Final XML copy/export is blocked.\n- 警告不等于硬错误：来源非默认 style、Instructions 中保留的表达式等不会静默删除；仍可导出。多个 Event 和非空无线程 Event 的指令栈不是错误。\n  Nondefault source style and expressions preserved inside Instructions can warn without being dropped or blocking export. Multiple Events and nonempty eventless stacks are allowed.\n- 未知/不完整/无法安全表示的 XML 会明确拒绝，而不是静默跳过或替换成 0。没有宣称能保留任意未知元素、DOCTYPE 或全部 XML 文本/注释/排列形式。\n  Unknown, incomplete or unrepresentable XML is rejected instead of silently skipped/defaulted. Arbitrary unknown elements, DOCTYPE and all XML lexical details are not promised.\n- 编辑草稿预览可以暂时不完整；最终导出规则更严格。这里只验证编辑器表达能力和往返行为，不保证游戏接受每种属性组合。\n  Draft previews can be incomplete; final export is stricter. Editor round-trip support is not a guarantee of game acceptance.\n- 本页复制/导出的是完整参考和全部定义，与当前程序内容、是否有语法错误无关。不上传、不联网。\n  Reference export includes all definitions independently of the active program and its errors. Fully offline; no upload.\n\n## 类型标记补充 / Advisory type annotations (V7.2)\n\n本版只增加类型说明，不增加新的 DSL 关键字、类型转换或放置限制。别把界面提示写成 `x:number`、`color(...)`、`%const.list` 或 `%const.color`；这些都不是本版新增语法。\nThis release adds annotations, not new grammar, casts or placement rules. No new `x:number`, `color(...)`, `%const.list` or `%const.color` syntax is introduced.\n\n### 四个不同层次 / Four distinct layers\n\n1. **实际 Constant 类型 / Stored literal**：依据实际 `number`、`text`、`bool`、`vector` 属性判断。`text=\"123\"` 仍是文本；`text=\"#ff8800\"` 不自动变成颜色。\n2. **表达式返回类型 / Result**：数值、文本、布尔、列表、矢量／有序数对、动态类型或待确认。`list.get`、变量、条件选择和自定义表达式不能一概标成 number。\n3. **参数预期 / Expected input**：只对有明确依据的参数标注。例如相机 Camera Mode 预期文本；部件 Activated/Focused 预期布尔；槽中现有 `0` 的实际类型仍然是数值。\n4. **编辑器默认形状 / Editor default**：原始定义的 `t/n/b/v/e` 等标记，描述默认编辑形态，不等同于游戏允许类型集合，也不是强类型约束。\n\n### 图标证据、单位和维数 / Evidence, units and dimensions\n\n- 游戏截图 `123` → number；`Aa` → text；`T/F` → bool；紫色列表图标 → list；斜箭头 → vector/tuple。新增界面采用文字标签，不使用这些表情式图标。\n- 斜箭头**不代表固定三元**：可能是二元或三元。未确认时 `dimensions:null`，界面明确写“维数未确认”。\n- Pitch/Roll PIDs 经用户明确确认是三元；`vec x y z` 是现有三参数构造。Constant 的维数只从实际存储值读取，不从目标属性猜测。\n- `DEG` / `RAD` 是数值的单位提示，不是新增 XML Constant 类型。保留截图实际提示：`asin/acos/atan` 标 RAD；`deg2rad/rad2deg` 截图只有 123，不擅自补游戏未显示的单位标记。\n- 二元 Constant 可以在完整原始节点的 vector 字符串中描述并显示维数，但本次不改既有三分量快捷编辑/折叠路径；不能据此宣称所有二元 XML 在所有槽中的往返已验证。保留源属性的完整节点形式与 UI 默认三元编辑器要分开看待。\n\n### 颜色、列表和同名项 / Color, lists and same-name queries\n\n- Color 单独记为 `usage:\"color\"`，不替代底层 type。截图 terrain Color 为 `type:\"vector\", dimensions:null, usage:\"color\"`；没有假定 RGB/RGBA 分量数或值域。\n- 没有截图依据的 MFD 颜色返回类型保留 unknown，只注明颜色用途；现有定义显式 v 槽的颜色参数另标 definition 依据，而非冒充截图确认。\n- Elements/Composition、Child Planets/Crafts/Craft IDs/Structures 是列表返回值。列表表达式不等同于独立的列表 Constant XML 属性。\n- `cp.part.drag` 为 number，`cp.drag` 为 vector；`cp.part.under` 为 number，不按 Under Water 名称猜成 bool。\n- `cp.oapo/cp.operi` 为 number；跨 craft 的 `cp.craft.apo/peri` 和 `planet.apoapsis/periapsis` 为 vector。不得因名称相似而合并。\n- 三个层次的 type 为 unknown/dynamic 时明确展示，不用默认 number 填空。MFD、坐标转换、raycast 等未直接确认的返回类型保留待确认。\n\n### 字典字段 / Dictionary fields\n\n每个定义新增独立 `typeHints`，原始 `definition` 不变：\n\n```json\n{\n  \"result\": {\"type\":\"vector\",\"dimensions\":null,\"unit\":null,\"usage\":\"color\",\"basis\":\"screenshot\"},\n  \"inputs\": [{\"slot\":0,\"labelKey\":\"arg.point\",\"defaultShape\":\"vector\",\"expected\":null}],\n  \"variants\": null,\n  \"advisoryOnly\": true\n}\n```\n\n- `result` 是返回提示；指令/Event 为 none；动态结果为 dynamic；无充分依据为 unknown。\n- `inputs[*].expected` 是有依据的预期类型；null 表示未单独确认。`defaultShape` 只是原始槽形态。\n- `variants` 记录属性下拉值对应的提示，例如 input.heading 的 heading/pitch 是数值 DEG，而 pid-pitch/pid-roll 是三元 PID 参数。实际节点显示其当前选项。\n- `basis` 区分 screenshot（用户截图）、user-confirmed（用户明确说明）、definition（现有定义／运算含义，不是截图实证）、unverified（未确认）。实例常量显示 stored-value。\n- 导出顶层 `typeGuide` 含完整图例、来源说明和本地化名称；字典搜索也支持类型和用途。\n\n这些字段只用于显示和导出参考，不参与 XML 序列化，也不会因“预期 text，实际 number”就拒绝程序。原有指令/表达式位置保护继续有效。\nThese fields are display/reference metadata, not serialized XML or new value-type rejection rules. Existing instruction-versus-expression placement protection remains unchanged.\n\n## 9. 可运行示例 / Runnable example\n\n```dsl\n!\"V7 positions\"\nx=0\nhistory=[]\n@S[pos=\"10,20\",_thread=\"{\\\"pos\\\":\\\"30,40\\\"}\"]{\n  %ctl.repeat{pos:\"50,60\",_xml7:\"{\\\"body\\\":{\\\"1\\\":{\\\"attrs\\\":{\\\"pos\\\":\\\"70,80\\\"},\\\"present\\\":true}}}\"}(2) {\n    history += %const.number{number:1,pos:\"90,100\"}()\n    ~ 0.1\n  }\n  ? x == 0 { d \"ready\" 1 } e? x > 0 { ~ 1 } e { ~ 2 }\n}\n```\n\n下面字典由本文件内真实 BLOCK_DEFS 与 DSL 映射实时生成，不是当前程序的积木清单。每项含稳定 ID、中英名称、XML 标签、默认通用 DSL、原始属性/槽/选项等定义；代码模板用于说明默认形态，独立分支等模板不是完整可导出的程序。\nThe dictionary below is generated from the actual BLOCK_DEFS and DSL maps, not the active program. Each entry includes stable ID, bilingual label, XML tag, default generic template and raw attributes/slots/options. Templates are not standalone complete programs.\n";
+const SYNTAX="# Vizzy DSL V7.4 — 完整语法 / Complete syntax\n\n这份参考适用于随附的积木 IDE 和 Retro 文本 IDE。V7.4 更新类型提示、帮助和文档导出；DSL/XML 核心沿用 V7。\nApplies to both bundled IDEs. V7.4 updates advisory type labels, documentation and reference export only; the DSL/XML core remains V7.\n\n## 1. 范围与约定 / Scope and notation\n\n- 稳定的 `%block.id` 是功能身份；显示名称、简称和 XML style 不是同一回事。\n  Stable `%block.id` identifies semantics. Labels, aliases and XML style are not interchangeable identities.\n- 支持的已知节点按语义及属性往返保留，不承诺 XML 字节一致：id 可重编号，空白、实体写法及普通数字字面格式可能规范化。\n  Supported known nodes round-trip at semantic/attribute level, not byte for byte: IDs, whitespace, entities and ordinary numeric lexical forms may normalize.\n- 语法中的 `expr`、`body`、`ID`、`…` 是说明占位符，不是照抄的 DSL。只有标记为「可运行示例 / Runnable example」的代码块是完整程序。\n  Grammar placeholders are not literal DSL. Only fences marked Runnable example are complete programs.\n- 语句推荐逐行写或用分号分隔。前缀函数参数只紧绑定一元/原子表达式；复合参数加括号。跨行表达式也用括号。\n  Prefer newlines or semicolons. Prefix function arguments bind unary/primary expressions; parenthesize compound or multiline arguments.\n- 字符串用双引号，支持 `\\\"`、`\\\\`、`\\n`、`\\r`、`\\t`。`// comment` 是注释积木；保留的程序元数据注释见第 7 节。\n  Double-quoted strings support those escapes. Ordinary `// comment` represents a comment block; the reserved metadata comment is described below.\n\n## 2. 程序与变量 / Program and variables\n\n```text\n!\"Program name\"\n# requiresMfd=true\nx=0\nmessage=\"hello\"\nready=T\nhistory=[]\n@S{ … }\n%const.number{number:42}()\n```\n\n标题和 MFD 标志可省略。变量声明放在所有线程之前，仅接受数字（可负数）、文本、布尔和空列表 `[]`；不能在声明处写计算表达式或非空列表。`T/F` 和 `true/false` 为保留布尔名。\nThe title and MFD flag are optional. Before threads, declarations accept literal numbers (including negatives), strings, booleans and empty lists only; not computed initializers or nonempty lists. Boolean names are reserved.\n\n`history=[1,2]` 不支持作为顶层声明。可在事件中逐项 `history += 1`、`history += 2`；线程内 `history=[1,2]` 是现有 CSV/list.create 便捷写法，不是任意嵌套值的保真格式。复杂或带元数据的内容使用完整节点形式；导入 XML 的 Items 树由程序元数据保留。\nA nonempty list declaration at top level is unsupported. Append items in an event. In-thread list assignment is a CSV/list.create convenience, not a lossless arbitrary nested-value format. Imported XML Items trees use preservation metadata.\n\n顶层 `%ID(...)` 放入 Expressions；这里必须是表达式，不能放指令或 Event。指令放在线程中。\nTop-level generic nodes go into Expressions and must be expressions, not instructions or Events.\n\n## 3. 线程与事件 / Threads and events\n\n```text\n@S{ … }              // FlightStart\n@M\"channel\"{ … }     // ReceiveMessage\n@D{ … }              // Docked\n@O{ … }              // ChangeSoi\n@X{ … }              // PartExplode\n@Y{ … }              // PartCollision\n@N{ … }              // no implicit Event\n@S[pos=\"10,20\"]{ … }\n@M\"ch\"[pos=\"10,20\",_thread=\"{\\\"pos\\\":\\\"30,40\\\"}\"]{ … }\n@N[_thread=\"{\\\"pos\\\":\\\"30,40\\\"}\"]{ %ev.flightstart{pos:\"10,20\"}() }\n```\n\n每个线程对应一个顶层 Instructions。`pos` 头参数属于隐式 Event；`_thread` 是 JSON 字符串，内容直接是 Instructions 属性对象，不是 `{attrs:…}`。`@N` 没有隐式 Event，因此不接受头部 `pos`；用 `_thread` 保存容器位置，用显式 `%ev.…{pos:…}()` 保存 Event 位置。\nEach thread is a top-level Instructions. Header `pos` belongs to the implicit Event; `_thread` is a JSON string of Instructions attributes directly. `@N` has no implicit Event and cannot take header `pos`.\n\nEvent 有额外属性、通道常量有元数据等情况会自动改用 `@N` 加完整 Event 节点，不会丢掉事件。一条 Instructions 可以有多个 Event；非空、无 Event 的线程也允许。顶层空 Instructions 是导出硬错误；嵌套空 body 允许。`@S{}` 本身包含 Event，并非空 Instructions。\nExtended Event metadata triggers explicit generic Event emission inside `@N`. Multiple Events per Instructions and nonempty eventless threads are allowed. An empty top-level Instructions container blocks export; empty nested bodies are allowed. `@S{}` already contains an Event.\n\n## 4. 语句 / Statements\n\n```text\nx = expr                  // set variable\nx += expr                 // change scalar; append when declared list\nx -= expr                 // scalar change by negative value\nhistory[index] = expr\nhistory << expr, index    // insert; omitted index uses default 0\nhistory - index           // remove (history must be a known list)\nhistory.sort\nhistory.rev\nhistory.clr\n? condition { … } e? other { … } e { … }\n# condition { … }         // while; # T { … } = forever\nrepeat count { … }\nfor i start end step { … }\nw condition               // wait until\n~ seconds                 // wait seconds\n!                         // break\nstage\nthr=expr                  // flight axis: see inputAxes dictionary\nag1=T                     // activation group; literal T/F, true/false or t/f\nl P                       // nav lock: see navLocks dictionary\nhead heading=expr         // also pitch, pid-pitch, etc.\ntime Normal               // mode token; see input.timemode definition options\ncam zoom=expr             // camera properties: see dictionary\nswitch expr               // switch craft\ninput \"Title\" \"Prompt\"\nd \"Message\" 3             // message and duration\nlog \"Message\" t           // optional literal flight-log flag\nbc \"channel\" expr         // local broadcast, payload defaults to 0\nbcg \"channel\" expr        // craft broadcast\nbca \"channel\" expr        // all crafts broadcast\nbcw \"channel\"             // broadcast and wait\n```\n\nelse-if 的确切写法是 `e? condition {…}`，不是 `e condition`。Else/ElseIf 必须紧跟同层的 If/ElseIf，且 Else 后不得再跟 ElseIf/Else。普通变量不要使用保留的命令名或简称；有歧义时使用字典中的完整 `%ID`。\nThe exact else-if spelling is `e? condition {…}`. Else/ElseIf must follow an If/ElseIf at the same level and cannot follow Else. Avoid command/alias names as variable names; use generic IDs for ambiguous cases.\n\n## 5. 表达式 / Expressions\n\n```text\n42   -2.5   \"text\"   T   F\nx\nhistory[index]\n#history                  // length in expression context\nhistory ~ item            // index of item\n(a + b) * c\n!condition\ncondition ? a : b\nsin x                     // unary math map\nmin a b                   // binary math map\nrand a b                  // bin.rand; not op.random\nvec x y z\nvlen vectorExpr\nvdot vectorA vectorB\nhex \"#ff8800\"\neval expression\nj \"a\" x \"\"                // join, trailing empty-string sentinel\nf \"{0}\" x \"\"              // format, trailing empty-string sentinel\nu value \"distance\"        // friendly units / subOp string\nsub text start length\ncnt text needle\nlet text index\nlen text\nFreq \"A\" octave\n_Screen\ncp.alt                    // zero-argument telemetry; bare alt is also accepted\nIn.thr                    // current input state\nCraft.alt \"craftName\"     // also accepts a craft expression\nCraft.n2id \"craftName\"\nCraft.id2n craftId\nPart.mass partId\nPart.n2id \"partName\"\nPart.l2p expression\nPart.p2l expression\nPlanet.mass \"planetName\"\nPlanet.pos expression\nPlanet.posasl expression\nPlanet.llagl expression\nPlanet.llasl expression\n```\n\n运算符由弱到强：`|`，`&`，`== = != > >= < <=`，`+ -`，`* /`，`^`（右结合）；三元条件在最外层绑定。`=` 在表达式中是兼容比较，在语句左值后是赋值。取模用 `%bin.%(a,b)`，不是中缀 `%`。\nOperator precedence is listed low to high; exponentiation is right-associative. Ternary binds outside binary operators. `=` is legacy equality in expressions and assignment after a statement lvalue. Modulo uses `%bin.%(a,b)`.\n\n`j`/`f` 简写用空字符串结束；需要把空字符串当作实际参数时，用 `%str.join(...)` / `%str.format(...)`。`vec` 是向量构造运算；`%const.vector{vector:\"(1, 2, 3)\"}()` 是 XML 向量常量，身份不同。矢量／有序数对不一律为三元；详见下文类型提示。\nJoin/format shorthand uses an empty-string terminator; use generic form for actual empty-string arguments. Vector construction and vector constants are different nodes.\n\n`op.random`、`var.ref.local`、`var.ref.list`、`var.ref.list.local` 会输出完整形式，避免与 `bin.rand`、普通变量引用或隐式局部引用混淆。`for` 的局部作用域在简写和完整 body 写法中均保留。\nThose IDs are emitted generically to preserve distinct identities. For-loop local scope is retained in both forms.\n\n所有 telemetry、Craft、Part、Planet、数学、输入、相机和 MFD 映射见后附字典；未提供简写的定义一律使用 `%ID`。\nAll lookup maps follow in the dictionary; definitions without aliases use `%ID`.\n\n## 6. MFD 便捷写法 / MFD convenience forms\n\n```text\ng=\"widgetName\" R           // create; R/G = RadialGauge, L = Label, N = Navball\n                           // Rect, Ell, Line, Tex, Map; exact type names also accepted\ng.p=expr                   // setter suffixes: mfdMembers map\ng.sz=expr\ng.t=\"label\"\ng.an=TL                    // anchors map\ng.al=C                     // text alignment map\ng.ev.click=\"channel\" \"data\"  // drag/down/up/click; data string optional\ng.lp=\"point1\" \"point2\"\ng!                         // visible\ng?                         // hidden\ng.del\nwidgetName.pos             // exact query suffixes: mfdQueries map\n```\n\n创建时 `g` 是当前 DSL 解析中的别名，实际写入的是 widgetName；重新输出时可能直接用真实名称。字典的 MFD 查询键必须精确匹配；不要假设赋值简写也能用作查询。部分成员没有普通值槽，完整定义才是权威；有疑问使用完整形式。\nCreation aliases resolve to widget names and may serialize as the actual names. Query suffixes must match exactly; setter abbreviations do not imply matching query names. Full definitions are authoritative, especially for members without ordinary value slots.\n\n## 7. V7 完整节点与属性保留 / Full nodes and preservation metadata\n\n```text\n%ID{attribute:value,pos:\"x,y\",_xml7:\"JSON object string\"}(arg0,arg1,…) { body0 } { body1 }\n%const.number{number:5,pos:\"1,2\"}()\n%ctl.repeat{pos:\"10,20\"}(3) { ~ 1 }\n%ctl.if{pos:\"1,2\"}(T) { ~ 1 }\n%ctl.elseif{pos:\"3,4\"}(F) { ~ 2 }\n%ctl.else{pos:\"5,6\"}(F) { ~ 3 }\n```\n\n- `%ID` 使用后附字典中的稳定 ID，包含标点的 ID 也要原样保留。属性花括号可省略，参数圆括号必需，即使零参数也写 `()`。\n  Use exact stable IDs, including punctuation. Attribute braces are optional; argument parentheses are mandatory, even for zero arguments.\n- 属性名仅接受此定义声明的属性以及 `pos`、`_xml7`。固定属性不能直接改成其他功能值，未知普通属性会报错；已导入的额外 XML 属性放在保留元数据里。\n  Only declared attributes plus `pos` and `_xml7` are accepted. Fixed attributes cannot be changed to redefine semantics. Imported extra XML attributes live in preservation metadata.\n- 参数按 slots 顺序排除 body 后排列；可变参数紧随固定参数。body 在圆括号之后，按 body 槽顺序逐个写花括号。这里的花括号是语句体，不能塞进表达式槽。\n  Arguments follow non-body slots in order; variadic arguments follow fixed arguments. Each body follows parentheses in body-slot order. Bodies are statements, not expression arguments.\n- 槽类型：`e` 表达式；`t/n/b/v` 文本/数字/布尔/向量常量槽（部分允许表达式替换，见 xmlAttrs）；`varref` 变量引用；`craftid` craft 引用；`body` 嵌套 Instructions。字典保留 optional/fixed/xmlAttrs/isList 等原始标志。\n  Slot kinds and original flags are included in the dictionary. Instruction/Event nodes are never valid in expression slots.\n- `%ctl.else` 的原始定义仍有一个非 body 槽；保留来源时不要凭常规语言习惯省掉它。示例 `(F)` 只是演示完整槽顺序，不宣称游戏执行该槽为条件。\n  The raw else definition has a non-body slot. Do not erase source content based on conventional language assumptions; `(F)` only illustrates slot order.\n- `pos` 是原样保存的属性字符串；不要求特定坐标格式，缺失与空串不同。所有已表示的节点、字面常量及 XML 容器都有对应的保留路径，不只线程头 Event。\n  Position is an opaque string, not a newly validated coordinate format. Missing and empty values differ. Preservation covers represented nodes, literals and XML containers, not just leading Events.\n- 有元数据时自动选完整形式；不要手工删掉看似冗余的 `_xml7`、元数据注释、显式常量或 body，否则会主动丢失来源信息。\n  Metadata forces generic emission. Deleting apparently redundant metadata or explicit nodes discards source information.\n\n### 7.1 `_xml7`：节点保留对象 / Node preservation object\n\n`_xml7` 的值是 JSON 对象的 DSL 字符串：先 JSON.stringify 对象，再按 DSL 字符串转义。程序自动生成，通常无需手写。\nThe value is a JSON object serialized inside a DSL string; normally generated automatically.\n\n- `attrs`: 附加/覆盖的来源 XML 属性，如未知属性、与默认不同或明确为空的 style。\n  Additional/source override XML attributes.\n- `drop`: 来源缺失的属性名数组，避免导出时补上默认/固定属性。\n  Attribute names absent in the source, suppressing synthesized defaults/fixed values.\n- `omitted`: 缺失的非固定属性与当时默认值映射。当前属性仍等于该值时省略；之后主动修改则输出。\n  Absent nonfixed attributes mapped to their default snapshots; retained omission applies only while the value is unchanged.\n- `body`: 按原始 slot 下标索引（含非 body 槽），值为 `{attrs:{…},present:true}`，保存嵌套 Instructions 属性及显式空容器。\n  Original slot-index map for nested Instructions attributes/presence, including empty containers.\n- `sentinel`: StringOp 末尾空文本 Constant 的 XML 树，保留其额外属性。树结构为 `{tag,attrs,children}`；可能附有解析器行号，行号不写回 XML。\n  The trailing empty-string Constant tree, including extra attributes. Tree nodes contain tag, attrs and children; parser line numbers do not serialize.\n\n这只是来源兼容保留机制，没有任意 style 编辑器/模式。导入 style 不改变节点的功能 ID；新建节点继续使用默认样式。\nThis is source compatibility, not an arbitrary-style editing feature. Imported style does not change semantic identity; new nodes retain defaults.\n\n### 7.2 程序与变量容器元数据 / Program and variable containers\n\n```text\n// @program-xml-v7 {\"root\":{\"pos\":\"1,2\"},\"variablesContainer\":{\"pos\":\"3,4\"},\"expressionsContainer\":{},\"explicitFalseMfd\":true}\n```\n\n该保留注释最多一行，前缀必须原样保留，后面直接跟 JSON 对象，不是外层带引号的 JSON 字符串。\nAt most one reserved metadata comment; its payload is a direct JSON object, unlike `_xml7`.\n\n- `root`: Program 的额外 XML 属性（含 pos）。\n- `variablesContainer` / `expressionsContainer`: 容器属性对象；`null` 表示来源不存在，且仍为空时不补容器。\n- `explicitFalseMfd`: 来源明确写了 requiresMfd=\"false\"，区别于未写。\n- `omittedName`: 来源未写 name 时的默认名称快照；名称未改动则不补 name。\n- `variableMetadata`: `[{name,kind,meta:{attrs:{…},items:{tag:\"Items\",attrs:{…},children:[…]}}}]`，按名称和类型匹配变量；items 是导入列表的原始树，手改列表值前应了解该树仍会覆盖导出 Items。\n\nThe fields preserve Program attributes, container absence, explicit false MFD, omitted-name snapshots and variable/Items metadata. Variable entries match by name and kind. Preserved Items trees remain authoritative during export; do not assume editing only the displayed initializer rewrites the tree.\n\n顶层线程容器属性放在 `[_thread=\"JSON\"]` 中，不要自行往程序注释复制 threads 数组；正常输出会分开存放。\nTop-level Instructions attributes belong in thread headers, not a manually maintained threads array in this comment.\n\n## 8. 诊断与边界 / Diagnostics and limits\n\n- 硬错误：语法或保留 JSON 不合法、未知 ID/普通属性、固定属性冲突、参数过多、表达式槽出现指令/Event、孤立或错误排列的 ElseIf/Else、空顶层 Instructions 等。最终 XML 复制/导出会阻止这些错误。\n  Hard errors include invalid syntax/metadata JSON, unknown IDs/attributes, fixed-attribute conflicts, excess arguments, slot-kind violations, invalid branch order and empty top-level Instructions. Final XML copy/export is blocked.\n- 警告不等于硬错误：来源非默认 style、Instructions 中保留的表达式等不会静默删除；仍可导出。多个 Event 和非空无线程 Event 的指令栈不是错误。\n  Nondefault source style and expressions preserved inside Instructions can warn without being dropped or blocking export. Multiple Events and nonempty eventless stacks are allowed.\n- 未知/不完整/无法安全表示的 XML 会明确拒绝，而不是静默跳过或替换成 0。没有宣称能保留任意未知元素、DOCTYPE 或全部 XML 文本/注释/排列形式。\n  Unknown, incomplete or unrepresentable XML is rejected instead of silently skipped/defaulted. Arbitrary unknown elements, DOCTYPE and all XML lexical details are not promised.\n- 编辑草稿预览可以暂时不完整；最终导出规则更严格。这里只验证编辑器表达能力和往返行为，不保证游戏接受每种属性组合。\n  Draft previews can be incomplete; final export is stricter. Editor round-trip support is not a guarantee of game acceptance.\n- 本页复制/导出的是完整参考和全部定义，与当前程序内容、是否有语法错误无关。不上传、不联网。\n  Reference export includes all definitions independently of the active program and its errors. Fully offline; no upload.\n\n## 类型标记补充 / Advisory type annotations (V7.4)\n\n本版只增加类型说明，不增加新的 DSL 关键字、类型转换或放置限制。别把界面提示写成 `x:number`、`color(...)`、`%const.list` 或 `%const.color`；这些都不是本版新增语法。\nThis release adds annotations, not new grammar, casts or placement rules. No new `x:number`, `color(...)`, `%const.list` or `%const.color` syntax is introduced.\n\n### 四个不同层次 / Four distinct layers\n\n1. **实际 Constant 类型 / Stored literal**：依据实际 `number`、`text`、`bool`、`vector` 属性判断。`text=\"123\"` 仍是文本；`text=\"#ff8800\"` 不自动变成颜色。\n2. **表达式返回类型 / Result**：数值、文本、布尔、列表、矢量／有序数对、动态类型或待确认。`list.get`、变量、条件选择和自定义表达式不能一概标成 number。\n3. **参数预期 / Expected input**：只对有明确依据的参数标注。例如相机 Camera Mode 预期文本；部件 Activated/Focused 预期布尔；槽中现有 `0` 的实际类型仍然是数值。\n4. **编辑器默认形状 / Editor default**：原始定义的 `t/n/b/v/e` 等标记，描述默认编辑形态，不等同于游戏允许类型集合，也不是强类型约束。\n\n### 图标证据、单位和维数 / Evidence, units and dimensions\n\n- 游戏截图 `123` → number；`Aa` → text；`T/F` → bool；紫色列表图标 → list；斜箭头 → vector/tuple。新增界面采用文字标签，不使用这些表情式图标。\n- 斜箭头**不代表固定三元**：可能是二元或三元。未确认时 `dimensions:null`，界面明确写“维数未确认”。\n- Pitch/Roll PIDs 经用户明确确认是三元；`vec x y z` 是现有三参数构造。Constant 的维数只从实际存储值读取，不从目标属性猜测。\n- `DEG` / `RAD` 是数值的单位提示，不是新增 XML Constant 类型。保留截图实际提示：`asin/acos/atan` 标 RAD；`deg2rad/rad2deg` 截图只有 123，不擅自补游戏未显示的单位标记。\n- 二元 Constant 可以在完整原始节点的 vector 字符串中描述并显示维数，但本次不改既有三分量快捷编辑/折叠路径；不能据此宣称所有二元 XML 在所有槽中的往返已验证。保留源属性的完整节点形式与 UI 默认三元编辑器要分开看待。\n\n### 颜色、列表和同名项 / Color, lists and same-name queries\n\n- Color 单独记为 `usage:\"color\"`，不替代底层 type。截图 terrain Color 为 `type:\"vector\", dimensions:null, usage:\"color\"`；没有假定 RGB/RGBA 分量数或值域。\n- MFD 的 Color 经用户实际使用确认是 RGB 三分量：相关读写颜色项标 vector、dimensions:3、channels:\"RGB\"、usage:\"color\"、basis:\"user-confirmed\"。不擅自规定 0–1 或 0–255 值域；terrain 的截图结论仍独立保留，不扩展成已确认 RGB。\n- 常规 MFD 文本/开关/数值/几何属性按 UI 语义推定标注，依据为 semantic-inference，不冒充游戏实测。赋值/查询成对对应；几何矢量维数仍未确认，不一律填三元。枚举编码、图标值和特殊点集继续待确认。\n- Elements/Composition、Child Planets/Crafts/Craft IDs/Structures 是列表返回值。列表表达式不等同于独立的列表 Constant XML 属性。\n- `cp.part.drag` 为 number，`cp.drag` 为 vector；`cp.part.under` 为 number，不按 Under Water 名称猜成 bool。\n- `cp.oapo/cp.operi` 为 number；跨 craft 的 `cp.craft.apo/peri` 和 `planet.apoapsis/periapsis` 为 vector。不得因名称相似而合并。\n- 三个层次的 type 为 unknown/dynamic 时明确展示，不用默认 number 填空。MFD 中仍不明确的枚举/图标、坐标转换、raycast 等返回类型不默认填 number；常规 UI 属性可以标明语义推定。\n\n### 字典字段 / Dictionary fields\n\n每个定义新增独立 `typeHints`，原始 `definition` 不变：\n\n```json\n{\n  \"result\": {\"type\":\"vector\",\"dimensions\":null,\"unit\":null,\"usage\":\"color\",\"basis\":\"screenshot\"},\n  \"inputs\": [{\"slot\":0,\"labelKey\":\"arg.point\",\"defaultShape\":\"vector\",\"expected\":null}],\n  \"variants\": null,\n  \"advisoryOnly\": true\n}\n```\n\n- `result` 是返回提示；指令/Event 为 none；动态结果为 dynamic；无充分依据为 unknown。\n- `inputs[*].expected` 是有依据的预期类型；null 表示未单独确认。`defaultShape` 只是原始槽形态。\n- `variants` 记录属性下拉值对应的提示，例如 input.heading 的 heading/pitch 是数值 DEG，而 pid-pitch/pid-roll 是三元 PID 参数。实际节点显示其当前选项。\n- `basis` 区分 screenshot（用户截图）、user-confirmed（用户明确说明）、definition（现有定义／运算含义，不是截图实证）、unverified（未确认）、semantic-inference（常规 UI 语义推定）。实例常量显示 stored-value。\n- 导出顶层 `typeGuide` 含完整图例、来源说明和本地化名称；字典搜索也支持类型和用途。\n\n这些字段只用于显示和导出参考，不参与 XML 序列化，也不会因“预期 text，实际 number”就拒绝程序。原有指令/表达式位置保护继续有效。\nThese fields are display/reference metadata, not serialized XML or new value-type rejection rules. Existing instruction-versus-expression placement protection remains unchanged.\n\n## 9. 可运行示例 / Runnable example\n\n```dsl\n!\"V7 positions\"\nx=0\nhistory=[]\n@S[pos=\"10,20\",_thread=\"{\\\"pos\\\":\\\"30,40\\\"}\"]{\n  %ctl.repeat{pos:\"50,60\",_xml7:\"{\\\"body\\\":{\\\"1\\\":{\\\"attrs\\\":{\\\"pos\\\":\\\"70,80\\\"},\\\"present\\\":true}}}\"}(2) {\n    history += %const.number{number:1,pos:\"90,100\"}()\n    ~ 0.1\n  }\n  ? x == 0 { d \"ready\" 1 } e? x > 0 { ~ 1 } e { ~ 2 }\n}\n```\n\n下面字典由本文件内真实 BLOCK_DEFS 与 DSL 映射实时生成，不是当前程序的积木清单。每项含稳定 ID、中英名称、XML 标签、默认通用 DSL、原始属性/槽/选项等定义；代码模板用于说明默认形态，独立分支等模板不是完整可导出的程序。\nThe dictionary below is generated from the actual BLOCK_DEFS and DSL maps, not the active program. Each entry includes stable ID, bilingual label, XML tag, default generic template and raw attributes/slots/options. Templates are not standalone complete programs.\n\n## 公开多文件版与 Retro 本地草稿 / Public multi-file edition and Retro local drafts\n\n- 多文件版入口 index.html（积木）和 retro.html（Retro），必须保留 assets 目录；另附 standalone/ 中两份自包含 HTML，与多文件版同源生成。\n- Retro 自动保存原始 DSL 草稿到 localStorage，语法未完成也保存；刷新恢复原文，不用上次成功编译的 XML 替代。\n- 编辑停顿约 650ms 后自动保存；页面隐藏/离开时尝试补存。Local drafts 入口可立即保存、恢复上次/前一份草稿、下载当前 DSL、删除已存草稿。\n- 自动保存不是下载备份或云同步；仅对同浏览器、同源、同站点目录有效。隐私模式、配额、浏览器清理会影响保存。\n- 不同标签页不会静默覆盖：检测到另一页修改后暂停本页自动保存，保留当前文本，让用户选择版本。\n- 只保存当前 DSL 和必要界面偏好，不保存 API 密钥，不上传草稿。积木 IDE 的 AI 面板向用户配置的端点直发请求；密钥默认仅在内存，记住密钥须主动勾选。Retro 不新增 AI 面板。字体若由 Google Fonts 提供，会有相应网络请求。\n\nNo DSL grammar or XML type conversion is added. Local drafts preserve raw source, including incomplete text, and are not a substitute for downloaded backups.\n";
 const UI={
  en:['Complete DSL syntax & dictionary','Copy complete reference','Export Markdown','Export dictionary JSON','Search ID / name / XML tag','Copied complete reference.','Saved.','Clipboard unavailable. Select and copy the complete text below.','Select all','Download unavailable. Copy the complete text below.'],
  zh:['完整 DSL 语法与字典','复制完整文档','导出 Markdown','导出字典 JSON','搜索 ID / 名称 / XML 标签','已复制完整语法和字典。','已导出。','剪贴板不可用，请选中下方完整文本复制。','全选','下载不可用，请复制下方完整文本。'],
@@ -9738,7 +9650,7 @@ let cached;
 function data(){
  if(cached)return cached;
  const definitions=BLOCK_DEFS.map(d=>({id:d.id,labels:ID_LABELS[d.id]||{en:label(d.labelKey,'en'),zh:label(d.labelKey,'zh')},categoryLabels:{en:label(CAT[d.cat]?.key,'en'),zh:label(CAT[d.cat]?.key,'zh')},genericTemplate:genericEscapeDsl(makeBlock(d.id)),typeHints:TYPE_GUIDE72.info(d),definition:clone(d)}));
- cached={format:'vizzy-dsl-reference',version:'7.2',coreVersion:'7',ideFlavor:typeof CURRENT_LANG!=='undefined'?'Block IDE':'Retro',definitionCount:definitions.length,scope:'Complete reference, not the current program. Semantic/attribute preservation, not byte-identical XML. Source style compatibility only; no arbitrary-style feature.',syntaxMarkdown:SYNTAX,typeGuide:TYPE_GUIDE72.legend(),slotKinds:{e:'expression',t:'text literal / replaceable expression',n:'number literal / replaceable expression',b:'boolean literal / replaceable expression',v:'vector literal / replaceable expression',varref:'variable reference',craftid:'craft reference',body:'nested Instructions'},labels:LABELS,maps:maps(),definitions};
+ cached={format:'vizzy-dsl-reference',version:'7.4',coreVersion:'7',ideFlavor:typeof CURRENT_LANG!=='undefined'?'Block IDE':'Retro',definitionCount:definitions.length,scope:'Complete reference, not the current program. Semantic/attribute preservation, not byte-identical XML. Source style compatibility only; no arbitrary-style feature.',syntaxMarkdown:SYNTAX,typeGuide:TYPE_GUIDE72.legend(),slotKinds:{e:'expression',t:'text literal / replaceable expression',n:'number literal / replaceable expression',b:'boolean literal / replaceable expression',v:'vector literal / replaceable expression',varref:'variable reference',craftid:'craft reference',body:'nested Instructions'},labels:LABELS,maps:maps(),definitions};
  return cached;
 }
 let mdCache;
@@ -9754,10 +9666,10 @@ function markdown(){
 function render(mode){
  const w=words(),d=data();
  const actions='<div class="ref71-actions"><button type="button" data-ref71="copy">'+escape(w[1])+'</button><button type="button" data-ref71="md">'+escape(w[2])+'</button><button type="button" data-ref71="json">'+escape(w[3])+'</button></div><div class="ref71-status" role="status" aria-live="polite"></div><div class="ref71-fallback" hidden></div>';
- const syntax='<details class="ref71-section" '+(mode==='syntax'?'open':'')+'><summary>DSL V7.2 · Syntax / 完整语法</summary><pre class="ref71-prose">'+escape(SYNTAX)+'</pre></details>';
+ const syntax='<details class="ref71-section" '+(mode==='syntax'?'open':'')+'><summary>DSL V7.4 · Syntax / 完整语法</summary><pre class="ref71-prose">'+escape(SYNTAX)+'</pre></details>';
  const mapping='<details class="ref71-section"><summary>Lookup maps / 全部简称映射</summary><pre>'+escape(JSON.stringify(d.maps,null,2))+'</pre></details>';
  const defs='<details class="ref71-section" '+(mode==='dictionary'?'open':'')+'><summary>'+d.definitionCount+' definitions / 全部定义</summary><input class="ref71-search" type="search" placeholder="'+escape(w[4])+'" aria-label="'+escape(w[4])+'"><div class="ref71-count">'+d.definitionCount+' / '+d.definitionCount+'</div>'+d.definitions.map(e=>'<details class="ref71-entry" data-ref71-search="'+escape((e.id+' '+e.labels.en+' '+e.labels.zh+' '+e.definition.tag+' '+e.definition.cat+' '+JSON.stringify(e.typeHints)+' '+TYPE_GUIDE72.summary(e.typeHints.result,'en')+' '+TYPE_GUIDE72.summary(e.typeHints.result,'zh')).toLowerCase())+'"><summary><code>%'+escape(e.id)+'</code> · '+escape(e.labels.en)+' / '+escape(e.labels.zh)+' · '+escape(TYPE_GUIDE72.summary(e.typeHints.result))+'</summary><pre class="ref72-types">'+escape(JSON.stringify(e.typeHints,null,2))+'</pre><pre>'+escape(e.genericTemplate)+'\n\n'+escape(JSON.stringify(e.definition,null,2))+'</pre></details>').join('')+'</details>';
- return '<div class="ref71"><h3>'+escape(w[0])+'</h3><p>V7.2 · '+d.definitionCount+' definitions · Offline / 离线 · '+(lang()==='zh'?'完整参考，不是当前程序':'Complete reference, not the current program')+'</p>'+actions+syntax+mapping+defs+'</div>';
+ return '<div class="ref71"><h3>'+escape(w[0])+'</h3><p>V7.4 · '+d.definitionCount+' definitions · Offline / 离线 · '+(lang()==='zh'?'完整参考，不是当前程序':'Complete reference, not the current program')+'</p>'+actions+syntax+mapping+defs+'</div>';
 }
 function fallback(root,text,message){
  const host=root.querySelector('.ref71-fallback');host.hidden=false;host.replaceChildren();
@@ -9772,7 +9684,7 @@ async function action(root,act){
   }
   status.textContent=ok?w[5]:w[7];if(!ok)fallback(root,text,w[7]);return;
  }
- const isJson=act==='json',text=isJson?JSON.stringify(data(),null,2):markdown(),type=isJson?'application/json;charset=utf-8':'text/markdown;charset=utf-8',name=isJson?'Vizzy-DSL-V7.2-dictionary.json':'Vizzy-DSL-V7.2-complete.md';
+ const isJson=act==='json',text=isJson?JSON.stringify(data(),null,2):markdown(),type=isJson?'application/json;charset=utf-8':'text/markdown;charset=utf-8',name=isJson?'Vizzy-DSL-V7.4-dictionary.json':'Vizzy-DSL-V7.4-complete.md';
  let url;try{url=URL.createObjectURL(new Blob([text],{type}));const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();status.textContent=w[6];}catch(_){status.textContent=w[9];fallback(root,text,w[9]);}finally{if(url)setTimeout(()=>URL.revokeObjectURL(url),10000);}
 }
 document.addEventListener('click',event=>{const button=event.target.closest('[data-ref71]');if(!button)return;event.preventDefault();event.stopPropagation();const root=button.closest('.ref71');if(root)action(root,button.dataset.ref71).catch(error=>{root.querySelector('.ref71-status').textContent=String(error.message||error);});});
@@ -9783,11 +9695,12 @@ if(typeof dslDictHtml==='function')dslDictHtml=()=>render('dictionary');
 if(typeof openHelp==='function'){
  const previous=openHelp;openHelp=function(kind){if(kind!=='dslref')return previous(kind);document.getElementById('helpTitle').textContent=words()[0];document.getElementById('helpBody').innerHTML=render('syntax');document.getElementById('helpModal').classList.add('open');};
 }
-window.DSL_REFERENCE_V72=Object.freeze({data:()=>clone(data()),markdown,render});
+window.DSL_REFERENCE_V74=Object.freeze({data:()=>clone(data()),markdown,render});
 })();
 
 </script>
 <script id="type-ui-v72">
+;
 /* V7.2 UI-only labels. The original colors, shapes and editor boundaries remain intact. */
 (function(){
 'use strict';
@@ -9849,6 +9762,226 @@ if(typeof paletteItemHtml==='function'){
  const old=renderPalette;renderPalette=function(){const r=old.apply(this,arguments);document.querySelectorAll('#palList .snip[data-code]').forEach(el=>{const n=identify(el.dataset.code),d=n&&DEFS_BY_ID[n.defId];if(!d)return;el.insertAdjacentHTML('beforeend',annotation(d,n)+'<code class="type72-id">'+escape(d.id)+'</code>');el.title=d.id+' · '+G.summary(G.preferred(d,n))+'\n'+detail(d,n);});return r;};
  renderPalette(document.getElementById('palSearch')?.value||'');
 }
+})();
+
+</script>
+<style>
+#ai74{font:12px/1.6 inherit;min-width:0;overflow-wrap:anywhere}
+#ai74 h3{font-size:15px;margin:0 0 7px}
+#ai74 label{display:block;margin:9px 0;font-size:12px}
+#ai74 input:not([type=checkbox]),#ai74 select,#ai74 textarea{display:block;box-sizing:border-box;width:100%;font:12px/1.5 ui-monospace,monospace;background:var(--input-bg,var(--code-bg,#10283b));color:var(--fg,inherit);border:1px solid var(--border,#567);border-radius:4px;padding:7px;margin-top:4px}
+#ai74 textarea{resize:vertical}#ai74 .ai74-check{display:flex;gap:6px;align-items:flex-start}
+#ai74 input[type=checkbox]{margin-top:4px;flex:none}
+#ai74 button{font:inherit;color:inherit;background:transparent;border:1px solid currentColor;border-radius:4px;padding:6px 9px;cursor:pointer}
+#ai74 button:disabled{opacity:.45;cursor:default}#ai74 button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+#ai74 .ai74-actions{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+#ai74 .ai-log{height:230px;min-height:100px;overflow:auto;border:1px solid var(--border,#567);padding:6px;margin:8px 0}
+#ai74 .ai-msg{white-space:pre-wrap;overflow-wrap:anywhere;user-select:text}
+#ai74 [data-state=error]{border-inline-start:2px solid var(--danger,#e77);padding-inline-start:6px}
+#ai74 [data-state=success]{font-weight:600}
+#ai74 details{margin:10px 0;padding:8px 0;border-top:1px solid var(--border,#567)}
+@media(max-width:700px){#ai74 button{min-height:40px}}
+
+</style>
+<script>
+/* Explicit non-streaming API adapters. Pure transport: no DOM, storage or editor mutation. */
+(function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory();else root.VizzyAI=factory();})(typeof globalThis!=='undefined'?globalThis:this,function(){
+'use strict';
+const PROTOCOLS=['openai-chat','openai-responses','anthropic','gemini'];
+class ApiError extends Error{constructor(code,message,extra={}){super(message);this.name='ApiError';this.code=code;Object.assign(this,extra);}}
+function plain(x){return x&&typeof x==='object'&&!Array.isArray(x);}
+function jsonObject(text,label){if(!text?.trim())return {};let value;try{value=JSON.parse(text);}catch(_){throw new ApiError('CONFIG',label+' must be valid JSON; nothing was sent.');}if(!plain(value))throw new ApiError('CONFIG',label+' must be a JSON object.');return value;}
+function redact(value,key){let s=String(value??'');if(key)s=s.split(key).join('[REDACTED]');return s.replace(/([?&](?:key|api_key|api-key|token)=)[^&\s]+/gi,'$1[REDACTED]');}
+function template(value,vars){
+ if(typeof value==='string'){
+  const exact=/^\{\{([a-z_]+)\}\}$/.exec(value);if(exact){if(!(exact[1]in vars))throw new ApiError('CONFIG','Unknown template variable '+exact[1]);return JSON.parse(JSON.stringify(vars[exact[1]]));}
+  return value.replace(/\{\{([a-z_]+)\}\}/g,(_,name)=>{if(!(name in vars))throw new ApiError('CONFIG','Unknown template variable '+name);const x=vars[name];if(typeof x!=='string')throw new ApiError('CONFIG','Non-string {{'+name+'}} must occupy the whole JSON string value.');return x;});
+ }
+ if(Array.isArray(value))return value.map(x=>template(x,vars));
+ if(plain(value)){const out=Object.create(null);for(const[k,v]of Object.entries(value)){if(['__proto__','constructor','prototype'].includes(k))throw new ApiError('CONFIG','Unsafe template property.');out[k]=template(v,vars);}return out;}
+ return value;
+}
+function build(config,content){
+ if(!PROTOCOLS.includes(config.protocol))throw new ApiError('CONFIG','Select an explicit API protocol.');
+ const model=String(config.model||'').trim();if(!model)throw new ApiError('CONFIG','Model ID is required; use an ID available to your account.');
+ let endpoint=String(config.endpoint||'').trim().replace(/\{model\}/g,encodeURIComponent(model));
+ if(/\{(?:key|api_key)\}/i.test(endpoint))throw new ApiError('CONFIG','Do not put API-key placeholders in the URL; use headers.');
+ let url;try{url=new URL(endpoint);}catch(_){throw new ApiError('CONFIG','Endpoint must be a complete http(s) URL.');}
+ if(!['https:','http:'].includes(url.protocol)||url.username||url.password)throw new ApiError('CONFIG','Endpoint must be http(s), without URL username/password.');
+ if(url.protocol==='http:'&&!['localhost','127.0.0.1','[::1]'].includes(url.hostname))throw new ApiError('CONFIG','Use HTTPS for a remote API endpoint.');
+ if(!String(content.user??'').trim())throw new ApiError('CONFIG','Message is empty.');
+ const key=String(config.key||'').trim(),system=String(content.system||''),user=String(content.user),headers={'Content-Type':'application/json'};
+ if(config.protocol==='anthropic'){if(key)headers['x-api-key']=key;headers['anthropic-version']='2023-06-01';if(config.directBrowser===true)headers['anthropic-dangerous-direct-browser-access']='true';}
+ else if(config.protocol==='gemini'){if(key)headers['x-goog-api-key']=key;}
+ else if(key)headers.Authorization='Bearer '+key;
+ const custom=jsonObject(config.headersJson||'','Additional headers');
+ for(const[name,raw]of Object.entries(custom)){if(!/^[!#$%&'*+.^_`|~0-9A-Za-z-]+$/.test(name)||typeof raw!=='string'||/[\r\n]/.test(raw))throw new ApiError('CONFIG','Invalid header name/value.');const existing=Object.keys(headers).find(x=>x.toLowerCase()===name.toLowerCase());if(existing)delete headers[existing];const value=raw.replace(/\{key\}/g,()=>key).replace(/\{model\}/g,()=>model);if(value)headers[name]=value;}
+ for(const value of Object.values(headers))if(/[\r\n]/.test(value))throw new ApiError('CONFIG','Header values cannot contain line breaks.');
+ const role=config.systemRole||'system';if(!['system','developer','user'].includes(role))throw new ApiError('CONFIG','Invalid Chat system role.');
+ const messages=role==='user'?[{role:'user',content:(system?system+'\n\n':'')+user}]:[...(system?[{role,content:system}]:[]),{role:'user',content:user}];
+ const n=config.maxOutputTokens===''||config.maxOutputTokens==null?null:Number(config.maxOutputTokens);if(n!==null&&(!Number.isInteger(n)||n<1||n>1000000))throw new ApiError('CONFIG','Output token limit must be a positive integer, or empty.');
+ let body;
+ if(config.protocol==='openai-chat'){
+  body={model,messages,stream:false};const field=config.chatTokenField||'omit';if(!['omit','max_tokens','max_completion_tokens'].includes(field))throw new ApiError('CONFIG','Invalid Chat token field.');if(n!==null&&field!=='omit')body[field]=n;
+ }else if(config.protocol==='openai-responses'){body={model,instructions:system,input:[{role:'user',content:[{type:'input_text',text:user}]}],stream:false};if(n!==null)body.max_output_tokens=n;}
+ else if(config.protocol==='anthropic')body={model,max_tokens:n??1024,...(system?{system}:{}),messages:[{role:'user',content:user}],stream:false};
+ else{body={...(system?{systemInstruction:{parts:[{text:system}]}}:{}),contents:[{role:'user',parts:[{text:user}]}]};if(n!==null)body.generationConfig={maxOutputTokens:n};}
+ if(config.bodyTemplate?.trim()){
+  const vars={model,system,content:user,prompt:String(content.prompt??user),messages,input:[{role:'user',content:[{type:'input_text',text:user}]}],contents:[{role:'user',parts:[{text:user}]}]};
+  body=template(jsonObject(config.bodyTemplate,'Request template'),vars);
+ }
+ const patch=jsonObject(config.bodyPatch||'','Extra body fields');for(const k of Object.keys(patch))if(['__proto__','constructor','prototype'].includes(k))throw new ApiError('CONFIG','Unsafe body property.');
+ body={...body,...patch};if(body.stream===true)throw new ApiError('CONFIG','Streaming is not supported by this adapter; use a non-streaming endpoint.');
+ if(config.protocol==='gemini'&&/:streamGenerateContent\b/.test(url.pathname))throw new ApiError('CONFIG','Use :generateContent, not :streamGenerateContent.');
+ return {url:url.toString(),headers,body,protocol:config.protocol};
+}
+function blocks(value){if(typeof value==='string')return value;if(!Array.isArray(value))return '';return value.filter(x=>x&&!x.thought).map(x=>typeof x==='string'?x:typeof x.text==='string'?x.text:typeof x.refusal==='string'?'Refusal: '+x.refusal:'').filter(Boolean).join('\n');}
+function atPath(value,path){for(const part of path.split('.')){if(!part||['__proto__','constructor','prototype'].includes(part))throw new ApiError('CONFIG','Invalid custom response path.');value=value?.[part];}return value;}
+function extract(protocol,data,path=''){
+ let text='',warning='';
+ if(path.trim()){const value=atPath(data,path.trim());text=blocks(value);}
+ else if(protocol==='openai-chat'){const choice=data.choices?.[0];text=blocks(choice?.message?.content)||choice?.message?.refusal||'';if(choice?.finish_reason==='length')warning='Output reached the token limit.';}
+ else if(protocol==='openai-responses'){
+  text=typeof data.output_text==='string'?data.output_text:(Array.isArray(data.output)?data.output:[]).filter(x=>x.type==='message').map(x=>blocks(x.content)).filter(Boolean).join('\n');
+  if(data.status==='incomplete')warning='Response incomplete: '+(data.incomplete_details?.reason||'unknown reason');
+  if(data.status==='failed')throw new ApiError('PROVIDER',data.error?.message||'Provider reported a failed response.');
+ }else if(protocol==='anthropic'){text=blocks(data.content);if(data.stop_reason==='max_tokens')warning='Output reached the token limit.';}
+ else if(protocol==='gemini'){
+  if(data.promptFeedback?.blockReason)throw new ApiError('BLOCKED','Prompt blocked: '+data.promptFeedback.blockReason);
+  const c=data.candidates?.[0];text=blocks(c?.content?.parts);if(c?.finishReason&&c.finishReason!=='STOP')warning='Finish reason: '+c.finishReason;
+ }
+ if(typeof text!=='string'||!text.trim())throw new ApiError('RESPONSE','No assistant text found for the selected protocol. Check protocol, response path and model capabilities.');
+ return {text,warning};
+}
+async function request(config,content,options={}){
+ const req=build(config,content),controller=new AbortController(),external=options.signal;let timedOut=false;
+ const timeout=Number(config.timeoutMs??60000);if(!Number.isFinite(timeout)||timeout<1||timeout>300000)throw new ApiError('CONFIG','Timeout must be between 1 and 300000 ms.');
+ const abort=()=>controller.abort();if(external?.aborted)abort();else external?.addEventListener('abort',abort,{once:true});
+ const timer=setTimeout(()=>{timedOut=true;controller.abort();},timeout);
+ try{
+  if(controller.signal.aborted)throw new ApiError('CANCELLED','Request cancelled.');
+  const response=await(options.fetchImpl||globalThis.fetch)(req.url,{method:'POST',headers:req.headers,body:JSON.stringify(req.body),signal:controller.signal,credentials:'omit',redirect:'error',referrerPolicy:'no-referrer'});
+  const kind=response.headers?.get('content-type')||'';if(/text\/event-stream/i.test(kind))throw new ApiError('STREAM','Server returned a stream; choose a non-streaming endpoint.');
+  const raw=await response.text();let data;try{data=JSON.parse(raw);}catch(_){throw new ApiError(response.ok?'RESPONSE':'HTTP','HTTP '+response.status+': server did not return JSON. '+raw.slice(0,240),{status:response.status});}
+  if(!plain(data))throw new ApiError('RESPONSE','Expected a JSON object response for the selected protocol.');
+  if(!response.ok||data.error){const message=typeof data.error==='string'?data.error:data.error?.message||'API request failed';throw new ApiError('HTTP','HTTP '+response.status+': '+message,{status:response.status,retryAfter:response.headers?.get('retry-after')||null});}
+  const result=extract(req.protocol,data,config.responsePath||'');return {...result,protocol:req.protocol,status:response.status};
+ }catch(error){
+  if(timedOut)throw new ApiError('TIMEOUT','Request timed out; no automatic retry was made.');
+  if(external?.aborted)throw new ApiError('CANCELLED','Request cancelled.');
+  if(error instanceof ApiError){error.message=redact(error.message,config.key);throw error;}
+  throw new ApiError('NETWORK',redact('Network/CORS/TLS/redirect failure. A static page cannot bypass provider CORS; use a compatible endpoint or your own trusted server proxy. '+(error.message||error),config.key));
+ }finally{clearTimeout(timer);external?.removeEventListener('abort',abort);}
+}
+return Object.freeze({PROTOCOLS,ApiError,build,extract,request,redact,template});
+});
+
+</script>
+<script>
+/* AI panel only: explicit protocols, safe JSON templates and opt-in key persistence. */
+(function(){
+'use strict';
+const A=VizzyAI,CONFIG='vizzy.ai.v74.config',SECRETS='vizzy.ai.v74.keys',memory=new Map();
+const en={title:'AI / API',protocol:'API protocol',preset:'Endpoint preset',custom:'Custom endpoint',endpoint:'Full endpoint URL',model:'Model ID (must be available to your account)',key:'API key',remember:'Remember this endpoint’s key on this browser',clear:'Clear saved keys',advanced:'Advanced request settings',headers:'Additional headers (JSON object; {key}, {model} supported)',template:'Full request template (optional JSON; {{model}}, {{system}}, {{content}}, {{messages}})',patch:'Extra body fields (JSON object; replaces same-name fields)',path:'Custom response text path (optional, e.g. data.result)',timeout:'Timeout (seconds)',tokens:'Output token limit (empty = protocol default)',tokenField:'Chat token field',role:'Chat system role',direct:'Allow Anthropic direct-browser header (exposes this key to this browser)',context:'Include the current program’s DSL and XML with this message',send:'Send',test:'Test API (may incur usage charges)',cancel:'Cancel request',copy:'Copy last reply',prompt:'Ask about this program…',untested:'Configured / not tested',success:'API request succeeded',busy:'Request in progress',error:'Request failed',cancelled:'Cancelled',privacy:'Requests go directly to the endpoint you enter. Test sends a small prompt, not your program. Browsers cannot bypass CORS. Only use a trusted endpoint/proxy. No automatic retries. Response success does not verify generated DSL.',templateHint:'Templates are parsed as JSON before substitution. Whole-value {{messages}} inserts an array; embedded non-string placeholders are rejected. Invalid JSON never falls back to another protocol. Non-streaming only.',keyHint:'Keys are kept in memory unless Remember is enabled. Changing endpoint clears the visible key unless a key was saved for that exact protocol/endpoint.',storage:'Browser storage unavailable; settings stay in this session only.',migration:'Previous API settings imported. Verify the explicit protocol, endpoint and model before sending.',omitted:'Omit field',needed:'Enter a model and valid endpoint first.',empty:'Enter a message first.',contextLarge:'Program context exceeds 200000 characters. Disable context or reduce the program.',promptKept:'Your prompt was kept for retry.',unavailable:'No reply to copy.'};
+const zh={title:'AI / API',protocol:'API 协议',preset:'端点预设',custom:'自定义端点',endpoint:'完整端点 URL',model:'模型 ID（须为你的账号可用模型）',key:'API 密钥',remember:'在此浏览器记住此端点的密钥',clear:'清除已存密钥',advanced:'高级请求设置',headers:'附加请求头（JSON 对象，支持 {key}、{model}）',template:'完整请求模板（可选 JSON；支持 {{model}}、{{system}}、{{content}}、{{messages}}）',patch:'附加请求体字段（JSON 对象，同名字段替换）',path:'自定义响应文本路径（可选，如 data.result）',timeout:'超时（秒）',tokens:'输出 token 上限（留空使用协议默认）',tokenField:'Chat token 参数字段',role:'Chat 系统提示角色',direct:'启用 Anthropic 浏览器直连头（密钥会暴露给本浏览器）',context:'本次消息附带当前程序的 DSL 与 XML',send:'发送',test:'测试 API（可能计费）',cancel:'取消请求',copy:'复制上次回复',prompt:'询问当前程序…',untested:'已配置／尚未测试',success:'API 请求成功',busy:'正在请求',error:'请求失败',cancelled:'已取消',privacy:'请求直接发往填写的端点。连接测试仅发短提示，不发送程序。浏览器无法绕过 CORS；只使用可信端点或自建代理。不自动重试。请求成功不代表生成的 DSL 已验证。',templateHint:'先解析 JSON，再替换模板。完整值 {{messages}} 会插入数组；数组等占位符不能嵌入普通字符串。JSON 错误不会静默改用其他协议。仅支持非流式请求。',keyHint:'默认仅在内存保留密钥；勾选后才保存。更换端点会清空当前密钥，除非曾为该协议和完整端点单独保存。',storage:'浏览器存储不可用，配置仅保留在本次会话。',migration:'已导入旧版 API 配置，请先核对明确的协议、端点和模型。',omitted:'不发送此字段',needed:'请先填写有效端点和可用模型。',empty:'请先输入消息。',contextLarge:'程序上下文超过 200000 字符，请关闭附带上下文或缩小程序。',promptKept:'已保留问题，方便重试。',unavailable:'暂无可复制回复。'};
+function tr(k){return (typeof CURRENT_LANG!=='undefined'&&CURRENT_LANG==='zh'?zh:en)[k]||en[k]||k;}
+function read(k,fallback){try{const raw=localStorage.getItem(k);return raw===null?fallback:JSON.parse(raw);}catch(_){return fallback;}}
+let saved=read(SECRETS,{});if(!saved||typeof saved!=='object'||Array.isArray(saved))saved={};
+const defaults={protocol:'openai-chat',endpoint:'https://api.deepseek.com/chat/completions',model:'deepseek-chat',headersJson:'',bodyTemplate:'',bodyPatch:'',responsePath:'',timeoutMs:60000,maxOutputTokens:'',chatTokenField:'omit',systemRole:'system',directBrowser:false,includeContext:true};
+let cfg={...defaults,...read(CONFIG,{})},key='',remember=false,busy=false,controller=null,lastReply='',prompt='',messages=[],status='untested',warning='',storageWarning=false,migration=false;
+function scope(){return cfg.protocol+'|'+cfg.endpoint.trim();}
+function legacy(name){try{return localStorage.getItem('vizzy.ai.'+name)||'';}catch(_){return '';}}
+if(!read(CONFIG,null)&&(legacy('url')||legacy('key'))){
+ cfg.endpoint=legacy('url')||defaults.endpoint;cfg.model=legacy('model')||defaults.model;cfg.protocol=cfg.endpoint.includes('/messages')?'anthropic':cfg.endpoint.includes(':generateContent')?'gemini':cfg.endpoint.includes('/responses')?'openai-responses':'openai-chat';
+ const lines=legacy('headers').split('\n'),h={};for(const line of lines){const i=line.indexOf(':');if(i>0)h[line.slice(0,i).trim()]=line.slice(i+1).trim();}cfg.headersJson=Object.keys(h).length?JSON.stringify(h,null,2):'';
+ cfg.bodyTemplate=legacy('body').replace(/\{(model|system|content)\}/g,'{{$1}}');key=legacy('key');remember=!!key;if(key)saved[scope()]=key;migration=true;
+}else{key=typeof saved[scope()]==='string'?saved[scope()]:'';remember=!!key;}
+if(key)memory.set(scope(),key);
+function persist(){try{localStorage.setItem(CONFIG,JSON.stringify(cfg));if(remember&&key)saved[scope()]=key;else delete saved[scope()];if(Object.keys(saved).length)localStorage.setItem(SECRETS,JSON.stringify(saved));else localStorage.removeItem(SECRETS);if(!remember||!key)localStorage.removeItem('vizzy.ai.key');storageWarning=false;}catch(_){storageWarning=true;}}
+function moveEndpoint(protocol,endpoint){if(key)memory.set(scope(),key);cfg.protocol=protocol;cfg.endpoint=endpoint;key=memory.get(scope())||saved[scope()]||'';remember=!!saved[scope()];status='untested';persist();}
+function fieldChange(name,value){cfg[name]=value;status='untested';persist();update();}
+function root(){return document.getElementById('ai74');}
+function update(){const box=root();if(!box)return;const s=box.querySelector('[data-ai74-status]');s.textContent=tr(status)+(warning?' · '+warning:'');s.dataset.state=status;box.querySelectorAll('[data-ai74-config], [data-ai74-send], [data-ai74-test]').forEach(e=>e.disabled=busy);box.querySelector('[data-ai74-cancel]').disabled=!busy;box.querySelector('[data-ai74-note]').textContent=[storageWarning?tr('storage'):'',migration?tr('migration'):''].filter(Boolean).join(' ');const log=box.querySelector('[data-ai74-log]');log.replaceChildren();for(const message of messages){const el=document.createElement('div');el.className='ai-msg '+message.role;el.textContent=message.text;log.append(el);}log.scrollTop=log.scrollHeight;}
+const presets={deepseek:{protocol:'openai-chat',endpoint:'https://api.deepseek.com/chat/completions',model:'deepseek-chat'},openai:{protocol:'openai-chat',endpoint:'https://api.openai.com/v1/chat/completions',model:''},responses:{protocol:'openai-responses',endpoint:'https://api.openai.com/v1/responses',model:''},anthropic:{protocol:'anthropic',endpoint:'https://api.anthropic.com/v1/messages',model:''},gemini:{protocol:'gemini',endpoint:'https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent',model:''}};
+function contextText(){const p=cloneProgram(STATE.program),dsl=programToDsl(p),xml=serializeProgram(p);const result='Current program DSL:\n```\n'+dsl+'\n```\nCurrent program XML:\n```xml\n'+xml+'\n```';if(result.length>200000)throw new A.ApiError('CONTEXT',tr('contextLarge'));return result;}
+const SYSTEM='You help edit Vizzy programs for Juno: New Origins. Use the bundled V7 DSL semantics, not invented syntax. Title !"Name"; declarations before threads; top-level lists use [] only. @S{...} adds FlightStart, @N{...} adds no implicit Event. if syntax: ? condition {...} e? condition {...} e {...}. Generic node: %stable.id{attrs}(nonBodyArgs) {body}. Preserve pos, _xml7 and // @program-xml-v7 metadata; do not discard source attributes. Number/text/bool/vector storage and expression result types are distinct. Color is a usage, MFD RGB has three components; other vector dimensions may be unconfirmed. Do not put instructions in expression slots. Return proposed code in fences for manual review, never claim game validation. Do not invent stable IDs you do not know.';
+async function run(test=false){
+ if(busy)return;const box=root();if(!test&&!prompt.trim()){messages.push({role:'system',text:tr('empty')});update();return;}
+ const captured=prompt,config={...cfg,key},content={system:test?'Reply briefly.':SYSTEM,user:test?'Reply with OK.':(cfg.includeContext?contextText()+'\n\n':'')+'User question:\n'+captured,prompt:captured};
+ // Configuration errors are local; they must not start a request or clear the input.
+ try{A.build(config,content);}catch(e){status='error';warning=A.redact(e.message,key);messages.push({role:'system',text:warning});update();return;}
+ controller=new AbortController();busy=true;status='busy';warning='';messages.push({role:'user',text:test?'[API connection test — no program context]':captured});update();
+ try{const result=await A.request(config,content,{signal:controller.signal});lastReply=result.text;messages.push({role:'assistant',text:result.text});status='success';warning=result.warning||'';if(!test&&prompt===captured){prompt='';if(root())root().querySelector('[data-ai74-prompt]').value='';}}
+ catch(e){status=e.code==='CANCELLED'?'cancelled':'error';warning=A.redact((e.code||'ERROR')+': '+e.message,config.key);messages.push({role:'system',text:warning+(e.retryAfter?' · Retry-After: '+e.retryAfter:'')});}
+ finally{busy=false;controller=null;update();}
+}
+function safeRun(test){run(test).catch(e=>{busy=false;controller=null;status='error';warning=A.redact(e.message,key);messages.push({role:'system',text:warning});update();});}
+renderAiPanel=function(body){
+ const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const input=(name,label,type='text')=>'<label>'+escape(label)+'<input data-ai74-config data-field="'+name+'" type="'+type+'" value="'+escape(cfg[name])+'"></label>';
+ const area=(name,label)=>'<label>'+escape(label)+'<textarea data-ai74-config data-field="'+name+'" rows="3" spellcheck="false">'+escape(cfg[name])+'</textarea></label>';
+ body.innerHTML='<section id="ai74"><h3>'+escape(tr('title'))+'</h3><p class="hint">'+escape(tr('privacy'))+'</p><label>'+escape(tr('preset'))+'<select data-ai74-config data-ai74-preset><option value="">'+escape(tr('custom'))+'</option>'+Object.keys(presets).map(k=>'<option value="'+k+'">'+k+'</option>').join('')+'</select></label><label>'+escape(tr('protocol'))+'<select data-ai74-config data-field="protocol">'+A.PROTOCOLS.map(p=>'<option '+(cfg.protocol===p?'selected':'')+'>'+p+'</option>').join('')+'</select></label>'+input('endpoint',tr('endpoint'))+input('model',tr('model'))+'<label>'+escape(tr('key'))+'<input data-ai74-config data-ai74-key type="password" autocomplete="off" value="'+escape(key)+'"></label><label class="ai74-check"><input data-ai74-config data-ai74-remember type="checkbox" '+(remember?'checked':'')+'>'+escape(tr('remember'))+'</label><p class="hint">'+escape(tr('keyHint'))+'</p><button type="button" data-ai74-config data-ai74-clear>'+escape(tr('clear'))+'</button><details><summary>'+escape(tr('advanced'))+'</summary>'+input('timeoutMs',tr('timeout'),'number')+input('maxOutputTokens',tr('tokens'),'number')+'<label>'+escape(tr('tokenField'))+'<select data-ai74-config data-field="chatTokenField">'+['omit','max_tokens','max_completion_tokens'].map(k=>'<option value="'+k+'" '+(cfg.chatTokenField===k?'selected':'')+'>'+escape(k==='omit'?tr('omitted'):k)+'</option>').join('')+'</select></label><label>'+escape(tr('role'))+'<select data-ai74-config data-field="systemRole">'+['system','developer','user'].map(k=>'<option '+(cfg.systemRole===k?'selected':'')+'>'+k+'</option>').join('')+'</select></label><label class="ai74-check"><input data-ai74-config data-field="directBrowser" type="checkbox" '+(cfg.directBrowser?'checked':'')+'>'+escape(tr('direct'))+'</label>'+area('headersJson',tr('headers'))+area('bodyTemplate',tr('template'))+area('bodyPatch',tr('patch'))+input('responsePath',tr('path'))+'<p class="hint">'+escape(tr('templateHint'))+'</p></details><label class="ai74-check"><input data-ai74-config data-field="includeContext" type="checkbox" '+(cfg.includeContext?'checked':'')+'>'+escape(tr('context'))+'</label><p data-ai74-note class="hint"></p><p data-ai74-status role="status" aria-live="polite"></p><div class="ai74-actions"><button type="button" data-ai74-test>'+escape(tr('test'))+'</button><button type="button" data-ai74-cancel>'+escape(tr('cancel'))+'</button><button type="button" data-ai74-copy>'+escape(tr('copy'))+'</button></div><div data-ai74-log class="ai-log"></div><textarea data-ai74-prompt rows="3" placeholder="'+escape(tr('prompt'))+'">'+escape(prompt)+'</textarea><button type="button" data-ai74-send>'+escape(tr('send'))+'</button></section>';
+ const panel=root(),timeout=panel.querySelector('[data-field="timeoutMs"]');timeout.value=Number(cfg.timeoutMs)/1000;timeout.min='1';timeout.max='300';timeout.step='1';
+ panel.querySelectorAll('[data-field]').forEach(el=>el.addEventListener(el.tagName==='SELECT'||el.type==='checkbox'?'change':'input',()=>{const n=el.dataset.field,v=el.type==='checkbox'?el.checked:n==='timeoutMs'?Number(el.value)*1000:el.value;if(n==='endpoint'||n==='protocol'){moveEndpoint(n==='protocol'?v:cfg.protocol,n==='endpoint'?v:cfg.endpoint);panel.querySelector('[data-ai74-key]').value=key;panel.querySelector('[data-ai74-remember]').checked=remember;update();}else fieldChange(n,v);}));
+ panel.querySelector('[data-ai74-preset]').onchange=e=>{const preset=presets[e.target.value];if(!preset)return;moveEndpoint(preset.protocol,preset.endpoint);cfg.model=preset.model;cfg.headersJson=cfg.bodyTemplate=cfg.bodyPatch=cfg.responsePath='';cfg.directBrowser=false;persist();renderAiPanel(body);};
+ panel.querySelector('[data-ai74-key]').oninput=e=>{key=e.target.value;memory.set(scope(),key);status='untested';persist();update();};
+ panel.querySelector('[data-ai74-remember]').onchange=e=>{remember=e.target.checked;persist();update();};
+ panel.querySelector('[data-ai74-clear]').onclick=()=>{saved={};memory.clear();key='';remember=false;try{localStorage.removeItem(SECRETS);localStorage.removeItem('vizzy.ai.key');}catch(_){storageWarning=true;}status='untested';renderAiPanel(body);};
+ panel.querySelector('[data-ai74-prompt]').oninput=e=>{prompt=e.target.value;};panel.querySelector('[data-ai74-prompt]').onkeydown=e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();safeRun(false);}};
+ panel.querySelector('[data-ai74-test]').onclick=()=>safeRun(true);panel.querySelector('[data-ai74-send]').onclick=()=>safeRun(false);panel.querySelector('[data-ai74-cancel]').onclick=()=>controller?.abort();panel.querySelector('[data-ai74-copy]').onclick=()=>{if(lastReply)copyToClipboard(lastReply);else{warning=tr('unavailable');update();}};update();
+};
+sendAiMessage=()=>safeRun(false);
+window.VizzyAIUI=Object.freeze({send:()=>safeRun(false),test:()=>safeRun(true),cancel:()=>controller?.abort(),getState:()=>({busy,status,protocol:cfg.protocol,endpoint:cfg.endpoint,model:cfg.model})});
+})();
+
+</script>
+
+<style>
+/* Retain application-defined field sizes, including desktop-site layouts. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
+/* Never trap a browser zoom behind canvas gestures. Only active when the visual
+   viewport is narrower than the layout viewport; normal canvas pinch stays intact. */
+html.page-zoom-recovery body,
+html.page-zoom-recovery #canvasViewport,
+html.page-zoom-recovery #canvasViewport.build-mode,
+html.page-zoom-recovery #canvasViewport *,
+html.page-zoom-recovery #editorScroll,
+html.page-zoom-recovery #dslRenderArea{touch-action:pan-x pan-y pinch-zoom!important;}
+html.page-zoom-recovery #cursorArrow{opacity:.35;}
+
+</style>
+<script>
+/* UI-only mobile viewport policy. Never changes a program or forces page scale. */
+(function(){
+'use strict';
+const root=document.documentElement;
+let frame=0,touchSeen=false;
+const touch=()=>touchSeen||navigator.maxTouchPoints>0||matchMedia('(any-pointer:coarse)').matches||('ontouchstart'in window);
+function zoomed(){
+ const vv=window.visualViewport,layout=root.clientWidth||innerWidth;
+ // Compare visual/layout widths, not scale > 1: desktop-site mode may start below 1.
+ return !!(touch()&&vv&&layout>0&&vv.width<layout*.97);
+}
+function editable(el){return el?.matches?.('textarea,input:not([type=button]):not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=file]),[contenteditable="true"],[contenteditable=""]')&&!el.disabled&&!el.readOnly;}
+function refresh(){
+ frame=0;const mobile=touch();root.classList.toggle('touch-input-v75',mobile);
+ // Do not derive any field font size from screen/layout ratios. A desktop-site
+ // viewport is not a physical screen measurement; scaling every field breaks layout.
+ root.style.removeProperty('--touch-field-font');
+ const vv=window.visualViewport;for(const [name,value]of [['--native-visual-height',(vv?.height||innerHeight)+'px'],['--native-visual-top',(vv?.offsetTop||0)+'px']])if(root.style.getPropertyValue(name)!==value)root.style.setProperty(name,value);
+ root.classList.toggle('page-zoom-recovery',zoomed());
+ const active=document.activeElement;
+ if(editable(active)&&(!active.isConnected||!active.getClientRects().length))active.blur();
+ root.classList.toggle('native-field-active',!!editable(document.activeElement));
+}
+function schedule(){if(!frame)frame=requestAnimationFrame(refresh);}
+document.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'){touchSeen=true;refresh();}},{capture:true,passive:true});
+document.addEventListener('focusin',refresh,true);document.addEventListener('focusout',()=>{schedule();setTimeout(schedule,200);},true);
+window.addEventListener('resize',schedule);window.addEventListener('orientationchange',schedule);window.addEventListener('pageshow',schedule);
+window.visualViewport?.addEventListener('resize',schedule);window.visualViewport?.addEventListener('scroll',schedule);
+new MutationObserver(records=>{if(records.some(r=>r.target!==root))schedule();}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class','hidden','style']});
+window.VizzyMobileViewport=Object.freeze({isTouch:touch,isPageZoomed:zoomed,refresh,shouldYieldPageGesture:()=>zoomed()});
+refresh();
 })();
 
 </script>
