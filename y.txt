@@ -1,0 +1,2839 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Program name="Precision Landing Guidance v2">
+  <Variables>
+    <Variable name="PosV" number="0" />
+    <Variable name="TgtV" number="0" />
+    <Variable name="DirV" number="0" />
+    <Variable name="EV" number="0" />
+    <Variable name="NV" number="0" />
+    <Variable name="UV" number="0" />
+    <Variable name="VelV" number="0" />
+    <Variable name="RelV" number="0" />
+    <Variable name="Dx" number="0" />
+    <Variable name="Dy" number="0" />
+    <Variable name="Dz" number="0" />
+    <Variable name="DxP" number="0" />
+    <Variable name="DyP" number="0" />
+    <Variable name="DzP" number="0" />
+    <Variable name="TLast" number="0" />
+    <Variable name="dtv" number="0" />
+    <Variable name="dDxF" number="0" />
+    <Variable name="dDyF" number="0" />
+    <Variable name="dDzF" number="0" />
+    <Variable name="rxP" number="0" />
+    <Variable name="ryP" number="0" />
+    <Variable name="L" number="0" />
+    <Variable name="rx" number="0" />
+    <Variable name="ry" number="0" />
+    <Variable name="AGLv" number="0" />
+    <Variable name="hbA" number="0" />
+    <Variable name="rzR" number="0" />
+    <Variable name="hd" number="0" />
+    <Variable name="rz" number="0" />
+    <Variable name="LvK" number="0" />
+    <Variable name="vx" number="0" />
+    <Variable name="vy" number="0" />
+    <Variable name="vz" number="0" />
+    <Variable name="Mu" number="0" />
+    <Variable name="Gl" number="0" />
+    <Variable name="mass" number="0" />
+    <Variable name="Tact" number="0" />
+    <Variable name="pTmaxManual" number="0" />
+    <Variable name="Tm" number="0" />
+    <Variable name="Amax" number="0" />
+    <Variable name="ampl" number="0" />
+    <Variable name="hq" number="0" />
+    <Variable name="W" number="0" />
+    <Variable name="vImp" number="0" />
+    <Variable name="wEff" number="0" />
+    <Variable name="tb" number="0" />
+    <Variable name="alat" number="0" />
+    <Variable name="Dlat" number="0" />
+    <Variable name="tImp" number="0" />
+    <Variable name="Zx" number="0" />
+    <Variable name="Zy" number="0" />
+    <Variable name="Zm" number="0" />
+    <Variable name="DvAvail" number="0" />
+    <Variable name="DvLand" number="0" />
+    <Variable name="BBdv" number="0" />
+    <Variable name="BBcap" number="0" />
+    <Variable name="BBok" number="0" />
+    <Variable name="BBDone" number="0" />
+    <Variable name="NearK" number="0" />
+    <Variable name="BBActive" number="0" />
+    <Variable name="Phase" number="0" />
+    <Variable name="Spd" number="0" />
+    <Variable name="EntryLatch" number="0" />
+    <Variable name="pEntry" number="0" />
+    <Variable name="hqL" number="0" />
+    <Variable name="Fv" number="0" />
+    <Variable name="Mode" number="0" />
+    <Variable name="hqp" number="0" />
+    <Variable name="Wp" number="0" />
+    <Variable name="disc" number="0" />
+    <Variable name="xv" number="0" />
+    <Variable name="Tau" number="0" />
+    <Variable name="uz" number="0" />
+    <Variable name="ux" number="0" />
+    <Variable name="uy" number="0" />
+    <Variable name="Term" number="0" />
+    <Variable name="vzDes" number="0" />
+    <Variable name="az" number="0" />
+    <Variable name="uzC" number="0" />
+    <Variable name="uh" number="0" />
+    <Variable name="tiltK" number="0" />
+    <Variable name="uhMax" number="0" />
+    <Variable name="sc" number="0" />
+    <Variable name="PCx" number="0" />
+    <Variable name="PCy" number="0" />
+    <Variable name="PCz" number="0" />
+    <Variable name="Cx" number="0" />
+    <Variable name="Cy" number="0" />
+    <Variable name="Cz" number="0" />
+    <Variable name="ThrCmd" number="0" />
+    <Variable name="Cm" number="0" />
+    <Variable name="cosE" number="0" />
+    <Variable name="pThrMin" number="0" />
+    <Variable name="StageTries" number="0" />
+    <Variable name="wake" number="0" />
+    <Variable name="Landed" number="0" />
+    <Variable name="Hh" number="0" />
+    <Variable name="PitchCmd" number="0" />
+    <Variable name="hd0" number="0" />
+    <Variable name="HdgCmd" number="0" />
+    <Variable name="Dz0" number="0" />
+    <Variable name="pAG" number="0" />
+    <Variable name="Wd" number="0" />
+    <Variable name="aProf" number="0" />
+    <Variable name="vG" number="0" />
+    <Variable name="teff" number="0" />
+    <Variable name="Z2x" number="0" />
+    <Variable name="Z2y" number="0" />
+    <Variable name="Z2m" number="0" />
+    <Variable name="vh" number="0" />
+    <Variable name="vhCap" number="0" />
+    <Variable name="exc" number="0" />
+    <Variable name="dvx" number="0" />
+    <Variable name="dvy" number="0" />
+    <Variable name="dvm" number="0" />
+    <Variable name="rdy" number="0" />
+    <Variable name="bl" number="0" />
+    <Variable name="wR" number="0" />
+    <Variable name="Sv" number="0" />
+    <Variable name="PCm" number="0" />
+    <Variable name="rzE" number="0" />
+    <Variable name="tgo" number="0" />
+    <Variable name="pTgtOffset" number="67" />
+    <Variable name="pUseAGL" number="1" />
+    <Variable name="pAglRadius" number="150" />
+    <Variable name="pAglMax" number="400" />
+    <Variable name="pVertCap" number="0.8" />
+    <Variable name="pHF" number="66" />
+    <Variable name="pVTD" number="0.8" />
+    <Variable name="pVLandCap" number="600" />
+    <Variable name="pTiltTan" number="0.55" />
+    <Variable name="pDvReserve" number="60" />
+    <Variable name="pBB" number="1" />
+    <Variable name="pBBMinT" number="25" />
+    <Variable name="pBBMinAgl" number="2500" />
+    <Variable name="pNearFrac" number="0.55" />
+    <Variable name="pBBStop" number="0.8" />
+    <Variable name="pEntrySpeed" number="900" />
+    <Variable name="pEntryHi" number="45000" />
+    <Variable name="pEntryLo" number="12000" />
+    <Variable name="pEngLag" number="2" />
+    <Variable name="pTermH" number="30" />
+    <Variable name="pBBUp" number="0.15" />
+    <Variable name="pAutoStage" number="1" />
+    <Variable name="lastStage" number="-10" />
+    <Variable name="pFallbackStage" number="80000" />
+    <Variable name="pCutH" number="0.25" />
+    <Variable name="A2D" number="57.29578" />
+    <Variable name="lastMsg" number="-10" />
+    <Variable name="pEngageMinAgl" number="120" />
+    <Variable name="pBottomManual" number="66" />
+    <Variable name="pLcgRatio" number="0.5" />
+    <Variable name="pTermFrac" number="0.4" />
+    <Variable name="pTermLead" number="0.3" />
+    <Variable name="pTermTmin" number="3" />
+    <Variable name="pTiltRamp" number="40" />
+    <Variable name="pTiltLow" number="0.06" />
+    <Variable name="pTiltHigh" number="0.18" />
+    <Variable name="pKvTerm" number="2.2" />
+    <Variable name="pCutLead" number="0.15" />
+    <Variable name="pGateProf" number="1" />
+    <Variable name="pCoastSpd" number="120" />
+    <Variable name="pIgnK" number="0.75" />
+    <Variable name="pBBVhFrac" number="0.35" />
+  </Variables>
+  <Instructions>
+    <Event id="0" event="FlightStart" style="flight-start" pos="-10,-20" />
+    <SetVariable id="1" style="set-variable">
+      <Variable list="false" local="false" variableName="A2D" />
+      <BinaryOp op="/" style="op-div">
+        <Constant number="45" />
+        <BinaryOp op="atan2" style="op-atan-2">
+          <Constant number="1" />
+          <Constant number="1" />
+        </BinaryOp>
+      </BinaryOp>
+    </SetVariable>
+    <SetVariable id="2" style="set-variable">
+      <Variable list="false" local="false" variableName="Mu" />
+      <BinaryOp op="*" style="op-mul">
+        <Constant number="6.6743e-11" />
+        <Planet op="mass" style="planet">
+          <CraftProperty property="Orbit.Planet" style="prop-name" />
+        </Planet>
+      </BinaryOp>
+    </SetVariable>
+    <DisplayMessage id="3" style="display">
+      <Constant text="Precision lander armed. Set a target to begin." />
+      <Constant number="6" />
+    </DisplayMessage>
+    <WaitSeconds id="4" style="wait-seconds">
+      <Constant number="0.6" />
+    </WaitSeconds>
+    <SetVariable id="5" style="set-variable">
+      <Variable list="false" local="false" variableName="Dz0" />
+      <VectorOp op="dot" style="vec-op-2">
+        <VectorOp op="norm" style="vec-op-1">
+          <CraftProperty property="Nav.CraftDirection" style="prop-nav" />
+        </VectorOp>
+        <VectorOp op="norm" style="vec-op-1">
+          <CraftProperty property="Nav.Position" style="prop-nav" />
+        </VectorOp>
+      </VectorOp>
+    </SetVariable>
+    <SetVariable id="6" style="set-variable">
+      <Variable list="false" local="false" variableName="L" />
+      <Variable list="false" local="false" variableName="pBottomManual" />
+    </SetVariable>
+    <If id="7" style="if">
+      <BoolOp op="and" style="op-and">
+        <Comparison op="le" style="op-lte">
+          <Variable list="false" local="false" variableName="pBottomManual" />
+          <Constant number="0" />
+        </Comparison>
+        <CraftProperty property="Misc.Grounded" style="prop-misc" />
+      </BoolOp>
+      <Instructions>
+        <SetVariable id="8" style="set-variable">
+          <Variable list="false" local="false" variableName="L" />
+          <BinaryOp op="/" style="op-div">
+            <CraftProperty property="Altitude.AGL" style="prop-altitude" />
+            <BinaryOp op="max" style="op-max">
+              <Constant number="0.5" />
+              <Variable list="false" local="false" variableName="Dz0" />
+            </BinaryOp>
+          </BinaryOp>
+        </SetVariable>
+      </Instructions>
+    </If>
+    <If id="9" style="if">
+      <Comparison op="le" style="op-lte">
+        <Variable list="false" local="false" variableName="L" />
+        <Constant number="0.1" />
+      </Comparison>
+      <Instructions>
+        <SetVariable id="10" style="set-variable">
+          <Variable list="false" local="false" variableName="L" />
+          <Constant number="15" />
+        </SetVariable>
+        <DisplayMessage id="11" style="display">
+          <Constant text="WARNING: pod-to-bottom unknown (not on ground). Using 15 m - set pBottomManual!" />
+          <Constant number="10" />
+        </DisplayMessage>
+      </Instructions>
+    </If>
+    <SetVariable id="12" style="set-variable">
+      <Variable list="false" local="false" variableName="LvK" />
+      <BinaryOp op="*" style="op-mul">
+        <Variable list="false" local="false" variableName="L" />
+        <BinaryOp op="-" style="op-sub">
+          <Constant number="1" />
+          <Variable list="false" local="false" variableName="pLcgRatio" />
+        </BinaryOp>
+      </BinaryOp>
+    </SetVariable>
+    <DisplayMessage id="13" style="display">
+      <StringOp op="format" style="format">
+        <Constant text="Pod-to-bottom L = {0:n2} m   Lcg = {1:n2} m" />
+        <Variable list="false" local="false" variableName="L" />
+        <BinaryOp op="*" style="op-mul">
+          <Variable list="false" local="false" variableName="L" />
+          <Variable list="false" local="false" variableName="pLcgRatio" />
+        </BinaryOp>
+      </StringOp>
+      <Constant number="6" />
+    </DisplayMessage>
+    <While id="14" style="while">
+      <Constant style="true" bool="true" />
+      <Instructions>
+        <WaitUntil id="15" style="wait-until">
+          <Comparison op="g" style="op-gt">
+            <StringOp op="length" style="length">
+              <CraftProperty property="Target.Name" style="prop-name" />
+            </StringOp>
+            <Constant number="0" />
+          </Comparison>
+        </WaitUntil>
+        <DisplayMessage id="16" style="display">
+          <StringOp op="format" style="format">
+            <Constant text="Target locked: {0}" />
+            <CraftProperty property="Target.Name" style="prop-name" />
+          </StringOp>
+          <Constant number="4" />
+        </DisplayMessage>
+        <WaitUntil id="17" style="wait-until">
+          <BoolOp op="and" style="op-and">
+            <BoolOp op="and" style="op-and">
+              <BoolOp op="and" style="op-and">
+                <BoolOp op="and" style="op-and">
+                  <Comparison op="g" style="op-gt">
+                    <StringOp op="length" style="length">
+                      <CraftProperty property="Target.Name" style="prop-name" />
+                    </StringOp>
+                    <Constant number="0" />
+                  </Comparison>
+                  <Not style="op-not">
+                    <CraftProperty property="Misc.Grounded" style="prop-misc" />
+                  </Not>
+                </BoolOp>
+                <Comparison op="g" style="op-gt">
+                  <CraftProperty property="Altitude.AGL" style="prop-altitude" />
+                  <Variable list="false" local="false" variableName="pEngageMinAgl" />
+                </Comparison>
+              </BoolOp>
+              <BoolOp op="or" style="op-or">
+                <Comparison op="l" style="op-lt">
+                  <CraftProperty property="Vel.VerticalSurfaceVelocity" style="prop-velocity" />
+                  <Constant number="0" />
+                </Comparison>
+                <BoolOp op="and" style="op-and">
+                  <Comparison op="l" style="op-lt">
+                    <CraftProperty property="Performance.CurrentEngineThrust" style="prop-performance" />
+                    <Constant number="1" />
+                  </Comparison>
+                  <Comparison op="l" style="op-lt">
+                    <CraftProperty property="Input.Throttle" style="prop-input" />
+                    <Constant number="0.01" />
+                  </Comparison>
+                </BoolOp>
+              </BoolOp>
+            </BoolOp>
+            <Conditional style="conditional">
+              <Comparison op="le" style="op-lte">
+                <Variable list="false" local="false" variableName="pAG" />
+                <Constant number="0" />
+              </Comparison>
+              <Constant style="true" bool="true" />
+              <ActivationGroup style="activation-group">
+                <Variable list="false" local="false" variableName="pAG" />
+              </ActivationGroup>
+            </Conditional>
+          </BoolOp>
+        </WaitUntil>
+        <SetVariable id="18" style="set-variable">
+          <Variable list="false" local="false" variableName="Phase" />
+          <Constant number="0" />
+        </SetVariable>
+        <SetVariable id="19" style="set-variable">
+          <Variable list="false" local="false" variableName="BBActive" />
+          <Constant number="0" />
+        </SetVariable>
+        <SetVariable id="20" style="set-variable">
+          <Variable list="false" local="false" variableName="BBDone" />
+          <Constant number="0" />
+        </SetVariable>
+        <SetVariable id="21" style="set-variable">
+          <Variable list="false" local="false" variableName="EntryLatch" />
+          <Constant number="0" />
+        </SetVariable>
+        <SetVariable id="22" style="set-variable">
+          <Variable list="false" local="false" variableName="Landed" />
+          <Constant number="0" />
+        </SetVariable>
+        <SetVariable id="23" style="set-variable">
+          <Variable list="false" local="false" variableName="StageTries" />
+          <Constant number="0" />
+        </SetVariable>
+        <SetVariable id="24" style="set-variable">
+          <Variable list="false" local="false" variableName="lastStage" />
+          <Constant number="-10" />
+        </SetVariable>
+        <SetVariable id="25" style="set-variable">
+          <Variable list="false" local="false" variableName="lastMsg" />
+          <Constant number="-10" />
+        </SetVariable>
+        <SetVariable id="26" style="set-variable">
+          <Variable list="false" local="false" variableName="TLast" />
+          <BinaryOp op="-" style="op-sub">
+            <CraftProperty property="Time.TimeSinceLaunch" style="prop-time" />
+            <Constant number="100" />
+          </BinaryOp>
+        </SetVariable>
+        <SetVariable id="27" style="set-variable">
+          <Variable list="false" local="false" variableName="dDxF" />
+          <Constant number="0" />
+        </SetVariable>
+        <SetVariable id="28" style="set-variable">
+          <Variable list="false" local="false" variableName="dDyF" />
+          <Constant number="0" />
+        </SetVariable>
+        <SetVariable id="29" style="set-variable">
+          <Variable list="false" local="false" variableName="dDzF" />
+          <Constant number="0" />
+        </SetVariable>
+        <DisplayMessage id="30" style="display">
+          <Constant text="GUIDANCE ENGAGED" />
+          <Constant number="3" />
+        </DisplayMessage>
+        <While id="31" style="while">
+          <BoolOp op="and" style="op-and">
+            <Comparison op="g" style="op-gt">
+              <StringOp op="length" style="length">
+                <CraftProperty property="Target.Name" style="prop-name" />
+              </StringOp>
+              <Constant number="0" />
+            </Comparison>
+            <Comparison op="=" style="op-eq">
+              <Variable list="false" local="false" variableName="Landed" />
+              <Constant number="0" />
+            </Comparison>
+          </BoolOp>
+          <Instructions>
+            <CallCustomInstruction id="32" call="Guidance Step" style="call-custom-instruction" />
+            <WaitSeconds id="33" style="wait-seconds">
+              <Constant number="0" />
+            </WaitSeconds>
+          </Instructions>
+        </While>
+        <SetInput id="34" input="throttle" style="set-input">
+          <Constant number="0" />
+        </SetInput>
+        <If id="35" style="if">
+          <Comparison op="=" style="op-eq">
+            <Variable list="false" local="false" variableName="Landed" />
+            <Constant number="1" />
+          </Comparison>
+          <Instructions>
+            <DisplayMessage id="36" style="display">
+              <StringOp op="format" style="format">
+                <Constant text="LANDED   miss = {0:n2} m   vh = {1:n2} m/s   vz = {2:n2} m/s" />
+                <Variable list="false" local="false" variableName="hd" />
+                <MathFunction function="sqrt" style="op-math">
+                  <BinaryOp op="+" style="op-add">
+                    <BinaryOp op="*" style="op-mul">
+                      <Variable list="false" local="false" variableName="vx" />
+                      <Variable list="false" local="false" variableName="vx" />
+                    </BinaryOp>
+                    <BinaryOp op="*" style="op-mul">
+                      <Variable list="false" local="false" variableName="vy" />
+                      <Variable list="false" local="false" variableName="vy" />
+                    </BinaryOp>
+                  </BinaryOp>
+                </MathFunction>
+                <Variable list="false" local="false" variableName="vz" />
+              </StringOp>
+              <Constant number="8" />
+            </DisplayMessage>
+          </Instructions>
+        </If>
+        <If id="37" style="if">
+          <Comparison op="=" style="op-eq">
+            <Variable list="false" local="false" variableName="Landed" />
+            <Constant number="0" />
+          </Comparison>
+          <Instructions>
+            <DisplayMessage id="38" style="display">
+              <Constant text="Target cleared - guidance paused. Set a target to resume." />
+              <Constant number="5" />
+            </DisplayMessage>
+          </Instructions>
+        </If>
+        <WaitSeconds id="39" style="wait-seconds">
+          <Constant number="1" />
+        </WaitSeconds>
+      </Instructions>
+    </While>
+  </Instructions>
+  <Instructions>
+    <CustomInstruction id="40" name="Update State" style="custom-instruction" pos="400,-20" format="Update State   " callFormat="Update State  " />
+    <SetVariable id="41" style="set-variable">
+      <Variable list="false" local="false" variableName="PosV" />
+      <CraftProperty property="Nav.Position" style="prop-nav" />
+    </SetVariable>
+    <SetVariable id="42" style="set-variable">
+      <Variable list="false" local="false" variableName="TgtV" />
+      <CraftProperty property="Target.Position" style="prop-name" />
+    </SetVariable>
+    <SetVariable id="43" style="set-variable">
+      <Variable list="false" local="false" variableName="DirV" />
+      <VectorOp op="norm" style="vec-op-1">
+        <CraftProperty property="Nav.CraftDirection" style="prop-nav" />
+      </VectorOp>
+    </SetVariable>
+    <SetVariable id="44" style="set-variable">
+      <Variable list="false" local="false" variableName="EV" />
+      <VectorOp op="norm" style="vec-op-1">
+        <CraftProperty property="Nav.East" style="prop-nav" />
+      </VectorOp>
+    </SetVariable>
+    <SetVariable id="45" style="set-variable">
+      <Variable list="false" local="false" variableName="NV" />
+      <VectorOp op="norm" style="vec-op-1">
+        <CraftProperty property="Nav.North" style="prop-nav" />
+      </VectorOp>
+    </SetVariable>
+    <SetVariable id="46" style="set-variable">
+      <Variable list="false" local="false" variableName="UV" />
+      <VectorOp op="norm" style="vec-op-1">
+        <Variable list="false" local="false" variableName="PosV" />
+      </VectorOp>
+    </SetVariable>
+    <SetVariable id="47" style="set-variable">
+      <Variable list="false" local="false" variableName="VelV" />
+      <CraftProperty property="Vel.SurfaceVelocity" style="prop-velocity" />
+    </SetVariable>
+    <SetVariable id="48" style="set-variable">
+      <Variable list="false" local="false" variableName="RelV" />
+      <BinaryOp op="-" style="op-sub">
+        <Variable list="false" local="false" variableName="PosV" />
+        <Variable list="false" local="false" variableName="TgtV" />
+      </BinaryOp>
+    </SetVariable>
+    <SetVariable id="49" style="set-variable">
+      <Variable list="false" local="false" variableName="Dx" />
+      <VectorOp op="dot" style="vec-op-2">
+        <Variable list="false" local="false" variableName="DirV" />
+        <Variable list="false" local="false" variableName="EV" />
+      </VectorOp>
+    </SetVariable>
+    <SetVariable id="50" style="set-variable">
+      <Variable list="false" local="false" variableName="Dy" />
+      <VectorOp op="dot" style="vec-op-2">
+        <Variable list="false" local="false" variableName="DirV" />
+        <Variable list="false" local="false" variableName="NV" />
+      </VectorOp>
+    </SetVariable>
+    <SetVariable id="51" style="set-variable">
+      <Variable list="false" local="false" variableName="Dz" />
+      <VectorOp op="dot" style="vec-op-2">
+        <Variable list="false" local="false" variableName="DirV" />
+        <Variable list="false" local="false" variableName="UV" />
+      </VectorOp>
+    </SetVariable>
+    <If id="52" style="if">
+      <Not style="op-not">
+        <BoolOp op="and" style="op-and">
+          <BoolOp op="and" style="op-and">
+            <Comparison op="=" style="op-eq">
+              <Variable list="false" local="false" variableName="Dx" />
+              <Variable list="false" local="false" variableName="DxP" />
+            </Comparison>
+            <Comparison op="=" style="op-eq">
+              <Variable list="false" local="false" variableName="Dy" />
+              <Variable list="false" local="false" variableName="DyP" />
+            </Comparison>
+          </BoolOp>
+          <Comparison op="=" style="op-eq">
+            <Variable list="false" local="false" variableName="Dz" />
+            <Variable list="false" local="false" variableName="DzP" />
+          </Comparison>
+        </BoolOp>
+      </Not>
+      <Instructions>
+        <SetVariable id="53" style="set-variable">
+          <Variable list="false" local="false" variableName="dtv" />
+          <BinaryOp op="max" style="op-max">
+            <Constant number="0.001" />
+            <BinaryOp op="-" style="op-sub">
+              <CraftProperty property="Time.TimeSinceLaunch" style="prop-time" />
+              <Variable list="false" local="false" variableName="TLast" />
+            </BinaryOp>
+          </BinaryOp>
+        </SetVariable>
+        <SetVariable id="54" style="set-variable">
+          <Variable list="false" local="false" variableName="dDxF" />
+          <BinaryOp op="max" style="op-max">
+            <Constant number="-1" />
+            <BinaryOp op="min" style="op-min">
+              <BinaryOp op="+" style="op-add">
+                <Variable list="false" local="false" variableName="dDxF" />
+                <BinaryOp op="*" style="op-mul">
+                  <Constant number="0.4" />
+                  <BinaryOp op="-" style="op-sub">
+                    <Conditional style="conditional">
+                      <Comparison op="g" style="op-gt">
+                        <Variable list="false" local="false" variableName="dtv" />
+                        <Constant number="0.3" />
+                      </Comparison>
+                      <Constant number="0" />
+                      <BinaryOp op="/" style="op-div">
+                        <BinaryOp op="-" style="op-sub">
+                          <Variable list="false" local="false" variableName="Dx" />
+                          <Variable list="false" local="false" variableName="DxP" />
+                        </BinaryOp>
+                        <Variable list="false" local="false" variableName="dtv" />
+                      </BinaryOp>
+                    </Conditional>
+                    <Variable list="false" local="false" variableName="dDxF" />
+                  </BinaryOp>
+                </BinaryOp>
+              </BinaryOp>
+              <Constant number="1" />
+            </BinaryOp>
+          </BinaryOp>
+        </SetVariable>
+        <SetVariable id="55" style="set-variable">
+          <Variable list="false" local="false" variableName="dDyF" />
+          <BinaryOp op="max" style="op-max">
+            <Constant number="-1" />
+            <BinaryOp op="min" style="op-min">
+              <BinaryOp op="+" style="op-add">
+                <Variable list="false" local="false" variableName="dDyF" />
+                <BinaryOp op="*" style="op-mul">
+                  <Constant number="0.4" />
+                  <BinaryOp op="-" style="op-sub">
+                    <Conditional style="conditional">
+                      <Comparison op="g" style="op-gt">
+                        <Variable list="false" local="false" variableName="dtv" />
+                        <Constant number="0.3" />
+                      </Comparison>
+                      <Constant number="0" />
+                      <BinaryOp op="/" style="op-div">
+                        <BinaryOp op="-" style="op-sub">
+                          <Variable list="false" local="false" variableName="Dy" />
+                          <Variable list="false" local="false" variableName="DyP" />
+                        </BinaryOp>
+                        <Variable list="false" local="false" variableName="dtv" />
+                      </BinaryOp>
+                    </Conditional>
+                    <Variable list="false" local="false" variableName="dDyF" />
+                  </BinaryOp>
+                </BinaryOp>
+              </BinaryOp>
+              <Constant number="1" />
+            </BinaryOp>
+          </BinaryOp>
+        </SetVariable>
+        <SetVariable id="56" style="set-variable">
+          <Variable list="false" local="false" variableName="dDzF" />
+          <BinaryOp op="max" style="op-max">
+            <Constant number="-1" />
+            <BinaryOp op="min" style="op-min">
+              <BinaryOp op="+" style="op-add">
+                <Variable list="false" local="false" variableName="dDzF" />
+                <BinaryOp op="*" style="op-mul">
+                  <Constant number="0.4" />
+                  <BinaryOp op="-" style="op-sub">
+                    <Conditional style="conditional">
+                      <Comparison op="g" style="op-gt">
+                        <Variable list="false" local="false" variableName="dtv" />
+                        <Constant number="0.3" />
+                      </Comparison>
+                      <Constant number="0" />
+                      <BinaryOp op="/" style="op-div">
+                        <BinaryOp op="-" style="op-sub">
+                          <Variable list="false" local="false" variableName="Dz" />
+                          <Variable list="false" local="false" variableName="DzP" />
+                        </BinaryOp>
+                        <Variable list="false" local="false" variableName="dtv" />
+                      </BinaryOp>
+                    </Conditional>
+                    <Variable list="false" local="false" variableName="dDzF" />
+                  </BinaryOp>
+                </BinaryOp>
+              </BinaryOp>
+              <Constant number="1" />
+            </BinaryOp>
+          </BinaryOp>
+        </SetVariable>
+        <SetVariable id="57" style="set-variable">
+          <Variable list="false" local="false" variableName="DxP" />
+          <Variable list="false" local="false" variableName="Dx" />
+        </SetVariable>
+        <SetVariable id="58" style="set-variable">
+          <Variable list="false" local="false" variableName="DyP" />
+          <Variable list="false" local="false" variableName="Dy" />
+        </SetVariable>
+        <SetVariable id="59" style="set-variable">
+          <Variable list="false" local="false" variableName="DzP" />
+          <Variable list="false" local="false" variableName="Dz" />
+        </SetVariable>
+        <SetVariable id="60" style="set-variable">
+          <Variable list="false" local="false" variableName="TLast" />
+          <CraftProperty property="Time.TimeSinceLaunch" style="prop-time" />
+        </SetVariable>
+      </Instructions>
+    </If>
+    <SetVariable id="61" style="set-variable">
+      <Variable list="false" local="false" variableName="rxP" />
+      <VectorOp op="dot" style="vec-op-2">
+        <Variable list="false" local="false" variableName="RelV" />
+        <Variable list="false" local="false" variableName="EV" />
+      </VectorOp>
+    </SetVariable>
+    <SetVariable id="62" style="set-variable">
+      <Variable list="false" local="false" variableName="ryP" />
+      <VectorOp op="dot" style="vec-op-2">
+        <Variable list="false" local="false" variableName="RelV" />
+        <Variable list="false" local="false" variableName="NV" />
+      </VectorOp>
+    </SetVariable>
+    <SetVariable id="63" style="set-variable">
+      <Variable list="false" local="false" variableName="rx" />
+      <BinaryOp op="-" style="op-sub">
+        <Variable list="false" local="false" variableName="rxP" />
+        <BinaryOp op="*" style="op-mul">
+          <Variable list="false" local="false" variableName="L" />
+          <Variable list="false" local="false" variableName="Dx" />
+        </BinaryOp>
+      </BinaryOp>
+    </SetVariable>
+    <SetVariable id="64" style="set-variable">
+      <Variable list="false" local="false" variableName="ry" />
+      <BinaryOp op="-" style="op-sub">
+        <Variable list="false" local="false" variableName="ryP" />
+        <BinaryOp op="*" style="op-mul">
+          <Variable list="false" local="false" variableName="L" />
+          <Variable list="false" local="false" variableName="Dy" />
+        </BinaryOp>
+      </BinaryOp>
+    </SetVariable>
+    <SetVariable id="65" style="set-variable">
+      <Variable list="false" local="false" variableName="AGLv" />
+      <CraftProperty property="Altitude.AGL" style="prop-altitude" />
+    </SetVariable>
+    <SetVariable id="66" style="set-variable">
+      <Variable list="false" local="false" variableName="hbA" />
+      <BinaryOp op="-" style="op-sub">
+        <Variable list="false" local="false" variableName="AGLv" />
+        <BinaryOp op="*" style="op-mul">
+          <Variable list="false" local="false" variableName="L" />
+          <Variable list="false" local="false" variableName="Dz" />
+        </BinaryOp>
+      </BinaryOp>
+    </SetVariable>
+    <SetVariable id="67" style="set-variable">
+      <Variable list="false" local="false" variableName="rzR" />
+      <BinaryOp op="-" style="op-sub">
+        <BinaryOp op="-" style="op-sub">
+          <BinaryOp op="-" style="op-sub">
+            <VectorOp op="length" style="vec-op-1">
+              <Variable list="false" local="false" variableName="PosV" />
+            </VectorOp>
+            <VectorOp op="length" style="vec-op-1">
+              <Variable list="false" local="false" variableName="TgtV" />
+            </VectorOp>
+          </BinaryOp>
+          <BinaryOp op="*" style="op-mul">
+            <Variable list="false" local="false" variableName="L" />
+            <Variable list="false" local="false" variableName="Dz" />
+          </BinaryOp>
+        </BinaryOp>
+        <Variable list="false" local="false" variableName="pTgtOffset" />
+      </BinaryOp>
+    </SetVariable>
+    <SetVariable id="68" style="set-variable">
+      <Variable list="false" local="false" variableName="hd" />
+      <MathFunction function="sqrt" style="op-math">
+        <BinaryOp op="+" style="op-add">
+          <BinaryOp op="*" style="op-mul">
+            <Variable list="false" local="false" variableName="rx" />
+            <Variable list="false" local="false" variableName="rx" />
+          </BinaryOp>
+          <BinaryOp op="*" style="op-mul">
+            <Variable list="false" local="false" variableName="ry" />
+            <Variable list="false" local="false" variableName="ry" />
+          </BinaryOp>
+        </BinaryOp>
+      </MathFunction>
+    </SetVariable>
+    <SetVariable id="69" style="set-variable">
+      <Variable list="false" local="false" variableName="rz" />
+      <Conditional style="conditional">
+        <BoolOp op="and" style="op-and">
+          <BoolOp op="and" style="op-and">
+            <Comparison op="g" style="op-gt">
+              <Variable list="false" local="false" variableName="pUseAGL" />
+              <Constant number="0" />
+            </Comparison>
+            <Comparison op="l" style="op-lt">
+              <Variable list="false" local="false" variableName="hd" />
+              <Variable list="false" local="false" variableName="pAglRadius" />
+            </Comparison>
+          </BoolOp>
+          <Comparison op="l" style="op-lt">
+            <Variable list="false" local="false" variableName="AGLv" />
+            <Variable list="false" local="false" variableName="pAglMax" />
+          </Comparison>
+        </BoolOp>
+        <BinaryOp op="-" style="op-sub">
+          <Variable list="false" local="false" variableName="hbA" />
+          <Variable list="false" local="false" variableName="pTgtOffset" />
+        </BinaryOp>
+        <Variable list="false" local="false" variableName="rzR" />
+      </Conditional>
+    </SetVariable>
+    <SetVariable id="70" style="set-variable">
+      <Variable list="false" local="false" variableName="vx" />
+      <BinaryOp op="-" style="op-sub">
+        <VectorOp op="dot" style="vec-op-2">
+          <Variable list="false" local="false" variableName="VelV" />
+          <Variable list="false" local="false" variableName="EV" />
+        </VectorOp>
+        <BinaryOp op="*" style="op-mul">
+          <Variable list="false" local="false" variableName="LvK" />
+          <Variable list="false" local="false" variableName="dDxF" />
+        </BinaryOp>
+      </BinaryOp>
+    </SetVariable>
+    <SetVariable id="71" style="set-variable">
+      <Variable list="false" local="false" variableName="vy" />
+      <BinaryOp op="-" style="op-sub">
+        <VectorOp op="dot" style="vec-op-2">
+          <Variable list="false" local="false" variableName="VelV" />
+          <Variable list="false" local="false" variableName="NV" />
+        </VectorOp>
+        <BinaryOp op="*" style="op-mul">
+          <Variable list="false" local="false" variableName="LvK" />
+          <Variable list="false" local="false" variableName="dDyF" />
+        </BinaryOp>
+      </BinaryOp>
+    </SetVariable>
+    <SetVariable id="72" style="set-variable">
+      <Variable list="false" local="false" variableName="vz" />
+      <BinaryOp op="-" style="op-sub">
+        <VectorOp op="dot" style="vec-op-2">
+          <Variable list="false" local="false" variableName="VelV" />
+          <Variable list="false" local="false" variableName="UV" />
+        </VectorOp>
+        <BinaryOp op="*" style="op-mul">
+          <Variable list="false" local="false" variableName="LvK" />
+          <Variable list="false" local="false" variableName="dDzF" />
+        </BinaryOp>
+      </BinaryOp>
+    </SetVariable>
+    <SetVariable id="73" style="set-variable">
+      <Variable list="false" local="false" variableName="Gl" />
+      <BinaryOp op="/" style="op-div">
+        <Variable list="false" local="false" variableName="Mu" />
+        <BinaryOp op="*" style="op-mul">
+          <VectorOp op="length" style="vec-op-1">
+            <Variable list="false" local="false" variableName="PosV" />
+          </VectorOp>
+          <VectorOp op="length" style="vec-op-1">
+            <Variable list="false" local="false" variableName="PosV" />
+          </VectorOp>
+        </BinaryOp>
+      </BinaryOp>
+    </SetVariable>
+    <SetVariable id="74" style="set-variable">
+      <Variable list="false" local="false" variableName="mass" />
+      <CraftProperty property="Performance.Mass" style="prop-performance" />
+    </SetVariable>
+    <SetVariable id="75" style="set-variable">
+      <Variable list="false" local="false" variableName="Tact" />
+      <CraftProperty property="Performance.MaxActiveEngineThrust" style="prop-performance" />
+    </SetVariable>
+    <SetVariable id="76" style="set-variable">
+      <Variable list="false" local="false" variableName="Tm" />
+      <BinaryOp op="max" style="op-max">
+        <Variable list="false" local="false" variableName="Tact" />
+        <Variable list="false" local="false" variableName="pTmaxManual" />
+      </BinaryOp>
+    </SetVariable>
+    <SetVariable id="77" style="set-variable">
+      <Variable list="false" local="false" variableName="Amax" />
+      <Conditional style="conditional">
+        <Comparison op="g" style="op-gt">
+          <Variable list="false" local="false" variableName="mass" />
+          <Constant number="1" />
+        </Comparison>
+        <BinaryOp op="/" style="op-div">
+          <Variable list="false" local="false" variableName="Tm" />
+          <Variable list="false" local="false" variableName="mass" />
+        </BinaryOp>
+        <Constant number="0" />
+      </Conditional>
+    </SetVariable>
+    <SetVariable id="78" style="set-variable">
+      <Variable list="false" local="false" variableName="ampl" />
+      <BinaryOp op="*" style="op-mul">
+        <Variable list="false" local="false" variableName="Amax" />
+        <Variable list="false" local="false" variableName="pVertCap" />
+      </BinaryOp>
+    </SetVariable>
+    <SetVariable id="79" style="set-variable">
+      <Variable list="false" local="false" variableName="hq" />
+      <BinaryOp op="-" style="op-sub">
+        <Variable list="false" local="false" variableName="rz" />
+        <Variable list="false" local="false" variableName="pHF" />
+      </BinaryOp>
+    </SetVariable>
+    <SetVariable id="80" style="set-variable">
+      <Variable list="false" local="false" variableName="W" />
+      <BinaryOp op="-" style="op-sub">
+        <Variable list="false" local="false" variableName="pVTD" />
+        <Variable list="false" local="false" variableName="vz" />
+      </BinaryOp>
+    </SetVariable>
+    <SetVariable id="81" style="set-variable">
+      <Variable list="false" local="false" variableName="vImp" />
+      <MathFunction function="sqrt" style="op-math">
+        <BinaryOp op="max" style="op-max">
+          <Constant number="0" />
+          <BinaryOp op="+" style="op-add">
+            <BinaryOp op="*" style="op-mul">
+              <Variable list="false" local="false" variableName="vz" />
+              <Variable list="false" local="false" variableName="vz" />
+            </BinaryOp>
+            <BinaryOp op="*" style="op-mul">
+              <BinaryOp op="*" style="op-mul">
+                <Constant number="2" />
+                <Variable list="false" local="false" variableName="Gl" />
+              </BinaryOp>
+              <BinaryOp op="max" style="op-max">
+                <Variable list="false" local="false" variableName="hq" />
+                <Constant number="0" />
+              </BinaryOp>
+            </BinaryOp>
+          </BinaryOp>
+        </BinaryOp>
+      </MathFunction>
+    </SetVariable>
+    <SetVariable id="82" style="set-variable">
+      <Variable list="false" local="false" variableName="wEff" />
+      <BinaryOp op="min" style="op-min">
+        <Variable list="false" local="false" variableName="pVLandCap" />
+        <Variable list="false" local="false" variableName="vImp" />
+      </BinaryOp>
+    </SetVariable>
+    <SetVariable id="83" style="set-variable">
+      <Variable list="false" local="false" variableName="tb" />
+      <BinaryOp op="/" style="op-div">
+        <Variable list="false" local="false" variableName="wEff" />
+        <BinaryOp op="max" style="op-max">
+          <BinaryOp op="-" style="op-sub">
+            <Variable list="false" local="false" variableName="ampl" />
+            <Variable list="false" local="false" variableName="Gl" />
+          </BinaryOp>
+          <BinaryOp op="*" style="op-mul">
+            <Constant number="0.2" />
+            <Variable list="false" local="false" variableName="Gl" />
+          </BinaryOp>
+        </BinaryOp>
+      </BinaryOp>
+    </SetVariable>
+    <SetVariable id="84" style="set-variable">
+      <Variable list="false" local="false" variableName="alat" />
+      <BinaryOp op="min" style="op-min">
+        <BinaryOp op="*" style="op-mul">
+          <Variable list="false" local="false" variableName="Amax" />
+          <BinaryOp op="*" style="op-mul">
+            <Constant number="0.6" />
+            <MathFunction function="sqrt" style="op-math">
+              <BinaryOp op="max" style="op-max">
+                <Constant number="0" />
+                <BinaryOp op="-" style="op-sub">
+                  <Constant number="1" />
+                  <BinaryOp op="*" style="op-mul">
+                    <Variable list="false" local="false" variableName="pVertCap" />
+                    <Variable list="false" local="false" variableName="pVertCap" />
+                  </BinaryOp>
+                </BinaryOp>
+              </BinaryOp>
+            </MathFunction>
+          </BinaryOp>
+        </BinaryOp>
+        <BinaryOp op="*" style="op-mul">
+          <Variable list="false" local="false" variableName="ampl" />
+          <Variable list="false" local="false" variableName="pTiltTan" />
+        </BinaryOp>
+      </BinaryOp>
+    </SetVariable>
+    <SetVariable id="85" style="set-variable">
+      <Variable list="false" local="false" variableName="Dlat" />
+      <BinaryOp op="*" style="op-mul">
+        <BinaryOp op="*" style="op-mul">
+          <Constant number="0.5" />
+          <Variable list="false" local="false" variableName="alat" />
+        </BinaryOp>
+        <BinaryOp op="*" style="op-mul">
+          <Variable list="false" local="false" variableName="tb" />
+          <Variable list="false" local="false" variableName="tb" />
+        </BinaryOp>
+      </BinaryOp>
+    </SetVariable>
+    <SetVariable id="86" style="set-variable">
+      <Variable list="false" local="false" variableName="tImp" />
+      <Conditional style="conditional">
+        <Comparison op="g" style="op-gt">
+          <Variable list="false" local="false" variableName="hq" />
+          <Constant number="0" />
+        </Comparison>
+        <BinaryOp op="/" style="op-div">
+          <BinaryOp op="+" style="op-add">
+            <Variable list="false" local="false" variableName="vz" />
+            <MathFunction function="sqrt" style="op-math">
+              <BinaryOp op="+" style="op-add">
+                <BinaryOp op="*" style="op-mul">
+                  <Variable list="false" local="false" variableName="vz" />
+                  <Variable list="false" local="false" variableName="vz" />
+                </BinaryOp>
+                <BinaryOp op="*" style="op-mul">
+                  <BinaryOp op="*" style="op-mul">
+                    <Constant number="2" />
+                    <Variable list="false" local="false" variableName="Gl" />
+                  </BinaryOp>
+                  <Variable list="false" local="false" variableName="hq" />
+                </BinaryOp>
+              </BinaryOp>
+            </MathFunction>
+          </BinaryOp>
+          <Variable list="false" local="false" variableName="Gl" />
+        </BinaryOp>
+        <Constant number="0" />
+      </Conditional>
+    </SetVariable>
+    <SetVariable id="87" style="set-variable">
+      <Variable list="false" local="false" variableName="Zx" />
+      <BinaryOp op="+" style="op-add">
+        <Variable list="false" local="false" variableName="rx" />
+        <BinaryOp op="*" style="op-mul">
+          <Variable list="false" local="false" variableName="vx" />
+          <Variable list="false" local="false" variableName="tImp" />
+        </BinaryOp>
+      </BinaryOp>
+    </SetVariable>
+    <SetVariable id="88" style="set-variable">
+      <Variable list="false" local="false" variableName="Zy" />
+      <BinaryOp op="+" style="op-add">
+        <Variable list="false" local="false" variableName="ry" />
+        <BinaryOp op="*" style="op-mul">
+          <Variable list="false" local="false" variableName="vy" />
+          <Variable list="false" local="false" variableName="tImp" />
+        </BinaryOp>
+      </BinaryOp>
+    </SetVariable>
+    <SetVariable id="89" style="set-variable">
+      <Variable list="false" local="false" variableName="Zm" />
+      <MathFunction function="sqrt" style="op-math">
+        <BinaryOp op="+" style="op-add">
+          <BinaryOp op="*" style="op-mul">
+            <Variable list="false" local="false" variableName="Zx" />
+            <Variable list="false" local="false" variableName="Zx" />
+          </BinaryOp>
+          <BinaryOp op="*" style="op-mul">
+            <Variable list="false" local="false" variableName="Zy" />
+            <Variable list="false" local="false" variableName="Zy" />
+          </BinaryOp>
+        </BinaryOp>
+      </MathFunction>
+    </SetVariable>
+    <SetVariable id="90" style="set-variable">
+      <Variable list="false" local="false" variableName="DvAvail" />
+      <CraftProperty property="Performance.StageDeltaV" style="prop-performance" />
+    </SetVariable>
+    <SetVariable id="91" style="set-variable">
+      <Variable list="false" local="false" variableName="DvLand" />
+      <BinaryOp op="+" style="op-add">
+        <BinaryOp op="*" style="op-mul">
+          <Constant number="1.25" />
+          <Variable list="false" local="false" variableName="wEff" />
+        </BinaryOp>
+        <Constant number="30" />
+      </BinaryOp>
+    </SetVariable>
+    <SetVariable id="92" style="set-variable">
+      <Variable list="false" local="false" variableName="BBdv" />
+      <BinaryOp op="/" style="op-div">
+        <Variable list="false" local="false" variableName="Zm" />
+        <BinaryOp op="max" style="op-max">
+          <Variable list="false" local="false" variableName="tImp" />
+          <Constant number="1" />
+        </BinaryOp>
+      </BinaryOp>
+    </SetVariable>
+    <SetVariable id="93" style="set-variable">
+      <Variable list="false" local="false" variableName="BBcap" />
+      <BinaryOp op="-" style="op-sub">
+        <BinaryOp op="-" style="op-sub">
+          <Variable list="false" local="false" variableName="DvAvail" />
+          <Variable list="false" local="false" variableName="DvLand" />
+        </BinaryOp>
+        <Variable list="false" local="false" variableName="pDvReserve" />
+      </BinaryOp>
+    </SetVariable>
+    <SetVariable id="94" style="set-variable">
+      <Variable list="false" local="false" variableName="BBok" />
+      <BoolOp op="and" style="op-and">
+        <BoolOp op="and" style="op-and">
+          <BoolOp op="and" style="op-and">
+            <BoolOp op="and" style="op-and">
+              <Comparison op="g" style="op-gt">
+                <Variable list="false" local="false" variableName="pBB" />
+                <Constant number="0" />
+              </Comparison>
+              <Comparison op="g" style="op-gt">
+                <Variable list="false" local="false" variableName="tImp" />
+                <Variable list="false" local="false" variableName="pBBMinT" />
+              </Comparison>
+            </BoolOp>
+            <Comparison op="g" style="op-gt">
+              <Variable list="false" local="false" variableName="AGLv" />
+              <Variable list="false" local="false" variableName="pBBMinAgl" />
+            </Comparison>
+          </BoolOp>
+          <Comparison op="g" style="op-gt">
+            <Variable list="false" local="false" variableName="BBcap" />
+            <Constant number="5" />
+          </Comparison>
+        </BoolOp>
+        <Comparison op="g" style="op-gt">
+          <Variable list="false" local="false" variableName="Amax" />
+          <Constant number="0" />
+        </Comparison>
+      </BoolOp>
+    </SetVariable>
+  </Instructions>
+  <Instructions>
+    <CustomInstruction id="95" name="Guidance Step" style="custom-instruction" pos="400,-20" format="Guidance Step   " callFormat="Guidance Step  " />
+    <CallCustomInstruction id="96" call="Update State" style="call-custom-instruction" />
+    <SetVariable id="97" style="set-variable">
+      <Variable list="false" local="false" variableName="Wd" />
+      <BinaryOp op="max" style="op-max">
+        <Constant number="0" />
+        <BinaryOp op="-" style="op-sub">
+          <Constant number="0" />
+          <Variable list="false" local="false" variableName="vz" />
+        </BinaryOp>
+      </BinaryOp>
+    </SetVariable>
+    <SetVariable id="98" style="set-variable">
+      <Variable list="false" local="false" variableName="aProf" />
+      <BinaryOp op="max" style="op-max">
+        <Constant number="0.3" />
+        <BinaryOp op="*" style="op-mul">
+          <Variable list="false" local="false" variableName="pTermFrac" />
+          <BinaryOp op="-" style="op-sub">
+            <BinaryOp op="*" style="op-mul">
+              <Constant number="0.97" />
+              <Variable list="false" local="false" variableName="Amax" />
+            </BinaryOp>
+            <Variable list="false" local="false" variableName="Gl" />
+          </BinaryOp>
+        </BinaryOp>
+      </BinaryOp>
+    </SetVariable>
+    <SetVariable id="99" style="set-variable">
+      <Variable list="false" local="false" variableName="vG" />
+      <Conditional style="conditional">
+        <Comparison op="g" style="op-gt">
+          <Variable list="false" local="false" variableName="pGateProf" />
+          <Constant number="0" />
+        </Comparison>
+        <BinaryOp op="+" style="op-add">
+          <Variable list="false" local="false" variableName="pVTD" />
+          <MathFunction function="sqrt" style="op-math">
+            <BinaryOp op="*" style="op-mul">
+              <BinaryOp op="*" style="op-mul">
+                <Constant number="2" />
+                <Variable list="false" local="false" variableName="aProf" />
+              </BinaryOp>
+              <BinaryOp op="max" style="op-max">
+                <Variable list="false" local="false" variableName="pHF" />
+                <Constant number="0" />
+              </BinaryOp>
+            </BinaryOp>
+          </MathFunction>
+        </BinaryOp>
+        <BinaryOp op="-" style="op-sub">
+          <Constant number="0" />
+          <Variable list="false" local="false" variableName="pVTD" />
+        </BinaryOp>
+      </Conditional>
+    </SetVariable>
+    <SetVariable id="100" style="set-variable">
+      <Variable list="false" local="false" variableName="W" />
+      <BinaryOp op="-" style="op-sub">
+        <Variable list="false" local="false" variableName="Wd" />
+        <Variable list="false" local="false" variableName="vG" />
+      </BinaryOp>
+    </SetVariable>
+    <SetVariable id="101" style="set-variable">
+      <Variable list="false" local="false" variableName="teff" />
+      <BinaryOp op="max" style="op-max">
+        <Constant number="0" />
+        <BinaryOp op="-" style="op-sub">
+          <Variable list="false" local="false" variableName="tImp" />
+          <BinaryOp op="*" style="op-mul">
+            <Constant number="0.5" />
+            <Variable list="false" local="false" variableName="tb" />
+          </BinaryOp>
+        </BinaryOp>
+      </BinaryOp>
+    </SetVariable>
+    <SetVariable id="102" style="set-variable">
+      <Variable list="false" local="false" variableName="Z2x" />
+      <BinaryOp op="+" style="op-add">
+        <Variable list="false" local="false" variableName="rx" />
+        <BinaryOp op="*" style="op-mul">
+          <Variable list="false" local="false" variableName="vx" />
+          <Variable list="false" local="false" variableName="teff" />
+        </BinaryOp>
+      </BinaryOp>
+    </SetVariable>
+    <SetVariable id="103" style="set-variable">
+      <Variable list="false" local="false" variableName="Z2y" />
+      <BinaryOp op="+" style="op-add">
+        <Variable list="false" local="false" variableName="ry" />
+        <BinaryOp op="*" style="op-mul">
+          <Variable list="false" local="false" variableName="vy" />
+          <Variable list="false" local="false" variableName="teff" />
+        </BinaryOp>
+      </BinaryOp>
+    </SetVariable>
+    <SetVariable id="104" style="set-variable">
+      <Variable list="false" local="false" variableName="Z2m" />
+      <MathFunction function="sqrt" style="op-math">
+        <BinaryOp op="+" style="op-add">
+          <BinaryOp op="*" style="op-mul">
+            <Variable list="false" local="false" variableName="Z2x" />
+            <Variable list="false" local="false" variableName="Z2x" />
+          </BinaryOp>
+          <BinaryOp op="*" style="op-mul">
+            <Variable list="false" local="false" variableName="Z2y" />
+            <Variable list="false" local="false" variableName="Z2y" />
+          </BinaryOp>
+        </BinaryOp>
+      </MathFunction>
+    </SetVariable>
+    <SetVariable id="105" style="set-variable">
+      <Variable list="false" local="false" variableName="vh" />
+      <MathFunction function="sqrt" style="op-math">
+        <BinaryOp op="+" style="op-add">
+          <BinaryOp op="*" style="op-mul">
+            <Variable list="false" local="false" variableName="vx" />
+            <Variable list="false" local="false" variableName="vx" />
+          </BinaryOp>
+          <BinaryOp op="*" style="op-mul">
+            <Variable list="false" local="false" variableName="vy" />
+            <Variable list="false" local="false" variableName="vy" />
+          </BinaryOp>
+        </BinaryOp>
+      </MathFunction>
+    </SetVariable>
+    <SetVariable id="106" style="set-variable">
+      <Variable list="false" local="false" variableName="vhCap" />
+      <BinaryOp op="*" style="op-mul">
+        <BinaryOp op="*" style="op-mul">
+          <Variable list="false" local="false" variableName="pBBVhFrac" />
+          <Variable list="false" local="false" variableName="alat" />
+        </BinaryOp>
+        <BinaryOp op="max" style="op-max">
+          <Variable list="false" local="false" variableName="tb" />
+          <Constant number="0.001" />
+        </BinaryOp>
+      </BinaryOp>
+    </SetVariable>
+    <SetVariable id="107" style="set-variable">
+      <Variable list="false" local="false" variableName="exc" />
+      <BinaryOp op="max" style="op-max">
+        <Constant number="0" />
+        <BinaryOp op="-" style="op-sub">
+          <Variable list="false" local="false" variableName="vh" />
+          <Variable list="false" local="false" variableName="vhCap" />
+        </BinaryOp>
+      </BinaryOp>
+    </SetVariable>
+    <SetVariable id="108" style="set-variable">
+      <Variable list="false" local="false" variableName="dvx" />
+      <BinaryOp op="-" style="op-sub">
+        <BinaryOp op="/" style="op-div">
+          <BinaryOp op="-" style="op-sub">
+            <Constant number="0" />
+            <Variable list="false" local="false" variableName="Z2x" />
+          </BinaryOp>
+          <BinaryOp op="max" style="op-max">
+            <Variable list="false" local="false" variableName="teff" />
+            <Constant number="1" />
+          </BinaryOp>
+        </BinaryOp>
+        <Conditional style="conditional">
+          <Comparison op="g" style="op-gt">
+            <Variable list="false" local="false" variableName="exc" />
+            <Constant number="0" />
+          </Comparison>
+          <BinaryOp op="*" style="op-mul">
+            <BinaryOp op="/" style="op-div">
+              <Variable list="false" local="false" variableName="vx" />
+              <BinaryOp op="max" style="op-max">
+                <Variable list="false" local="false" variableName="vh" />
+                <Constant number="0.001" />
+              </BinaryOp>
+            </BinaryOp>
+            <Variable list="false" local="false" variableName="exc" />
+          </BinaryOp>
+          <Constant number="0" />
+        </Conditional>
+      </BinaryOp>
+    </SetVariable>
+    <SetVariable id="109" style="set-variable">
+      <Variable list="false" local="false" variableName="dvy" />
+      <BinaryOp op="-" style="op-sub">
+        <BinaryOp op="/" style="op-div">
+          <BinaryOp op="-" style="op-sub">
+            <Constant number="0" />
+            <Variable list="false" local="false" variableName="Z2y" />
+          </BinaryOp>
+          <BinaryOp op="max" style="op-max">
+            <Variable list="false" local="false" variableName="teff" />
+            <Constant number="1" />
+          </BinaryOp>
+        </BinaryOp>
+        <Conditional style="conditional">
+          <Comparison op="g" style="op-gt">
+            <Variable list="false" local="false" variableName="exc" />
+            <Constant number="0" />
+          </Comparison>
+          <BinaryOp op="*" style="op-mul">
+            <BinaryOp op="/" style="op-div">
+              <Variable list="false" local="false" variableName="vy" />
+              <BinaryOp op="max" style="op-max">
+                <Variable list="false" local="false" variableName="vh" />
+                <Constant number="0.001" />
+              </BinaryOp>
+            </BinaryOp>
+            <Variable list="false" local="false" variableName="exc" />
+          </BinaryOp>
+          <Constant number="0" />
+        </Conditional>
+      </BinaryOp>
+    </SetVariable>
+    <SetVariable id="110" style="set-variable">
+      <Variable list="false" local="false" variableName="dvm" />
+      <MathFunction function="sqrt" style="op-math">
+        <BinaryOp op="+" style="op-add">
+          <BinaryOp op="*" style="op-mul">
+            <Variable list="false" local="false" variableName="dvx" />
+            <Variable list="false" local="false" variableName="dvx" />
+          </BinaryOp>
+          <BinaryOp op="*" style="op-mul">
+            <Variable list="false" local="false" variableName="dvy" />
+            <Variable list="false" local="false" variableName="dvy" />
+          </BinaryOp>
+        </BinaryOp>
+      </MathFunction>
+    </SetVariable>
+    <SetVariable id="111" style="set-variable">
+      <Variable list="false" local="false" variableName="NearK" />
+      <Conditional style="conditional">
+        <Comparison op="=" style="op-eq">
+          <Variable list="false" local="false" variableName="BBDone" />
+          <Constant number="0" />
+        </Comparison>
+        <Variable list="false" local="false" variableName="pNearFrac" />
+        <BinaryOp op="*" style="op-mul">
+          <Variable list="false" local="false" variableName="pNearFrac" />
+          <Constant number="1.6" />
+        </BinaryOp>
+      </Conditional>
+    </SetVariable>
+    <If id="112" style="if">
+      <BoolOp op="and" style="op-and">
+        <BoolOp op="and" style="op-and">
+          <BoolOp op="and" style="op-and">
+            <Comparison op="=" style="op-eq">
+              <Variable list="false" local="false" variableName="BBActive" />
+              <Constant number="0" />
+            </Comparison>
+            <Comparison op="=" style="op-eq">
+              <Variable list="false" local="false" variableName="Phase" />
+              <Constant number="0" />
+            </Comparison>
+          </BoolOp>
+          <Variable list="false" local="false" variableName="BBok" />
+        </BoolOp>
+        <BoolOp op="or" style="op-or">
+          <Comparison op="g" style="op-gt">
+            <Variable list="false" local="false" variableName="Z2m" />
+            <BinaryOp op="*" style="op-mul">
+              <Variable list="false" local="false" variableName="NearK" />
+              <Variable list="false" local="false" variableName="Dlat" />
+            </BinaryOp>
+          </Comparison>
+          <Comparison op="g" style="op-gt">
+            <Variable list="false" local="false" variableName="vh" />
+            <BinaryOp op="*" style="op-mul">
+              <Constant number="1.15" />
+              <Variable list="false" local="false" variableName="vhCap" />
+            </BinaryOp>
+          </Comparison>
+        </BoolOp>
+      </BoolOp>
+      <Instructions>
+        <SetVariable id="113" style="set-variable">
+          <Variable list="false" local="false" variableName="BBActive" />
+          <Constant number="1" />
+        </SetVariable>
+      </Instructions>
+    </If>
+    <If id="114" style="if">
+      <BoolOp op="and" style="op-and">
+        <Comparison op="=" style="op-eq">
+          <Variable list="false" local="false" variableName="BBActive" />
+          <Constant number="1" />
+        </Comparison>
+        <BoolOp op="or" style="op-or">
+          <BoolOp op="or" style="op-or">
+            <Not style="op-not">
+              <Variable list="false" local="false" variableName="BBok" />
+            </Not>
+            <BoolOp op="and" style="op-and">
+              <Comparison op="l" style="op-lt">
+                <Variable list="false" local="false" variableName="Z2m" />
+                <BinaryOp op="*" style="op-mul">
+                  <Constant number="0.3" />
+                  <Variable list="false" local="false" variableName="Dlat" />
+                </BinaryOp>
+              </Comparison>
+              <Comparison op="l" style="op-lt">
+                <Variable list="false" local="false" variableName="vh" />
+                <BinaryOp op="*" style="op-mul">
+                  <Constant number="0.85" />
+                  <Variable list="false" local="false" variableName="vhCap" />
+                </BinaryOp>
+              </Comparison>
+            </BoolOp>
+          </BoolOp>
+          <Comparison op="l" style="op-lt">
+            <Variable list="false" local="false" variableName="dvm" />
+            <Variable list="false" local="false" variableName="pBBStop" />
+          </Comparison>
+        </BoolOp>
+      </BoolOp>
+      <Instructions>
+        <SetVariable id="115" style="set-variable">
+          <Variable list="false" local="false" variableName="BBActive" />
+          <Constant number="0" />
+        </SetVariable>
+        <SetVariable id="116" style="set-variable">
+          <Variable list="false" local="false" variableName="BBDone" />
+          <Constant number="1" />
+        </SetVariable>
+      </Instructions>
+    </If>
+    <SetVariable id="117" style="set-variable">
+      <Variable list="false" local="false" variableName="Spd" />
+      <VectorOp op="length" style="vec-op-1">
+        <Variable list="false" local="false" variableName="VelV" />
+      </VectorOp>
+    </SetVariable>
+    <If id="118" style="if">
+      <BoolOp op="and" style="op-and">
+        <BoolOp op="and" style="op-and">
+          <BoolOp op="and" style="op-and">
+            <BoolOp op="and" style="op-and">
+              <BoolOp op="and" style="op-and">
+                <BoolOp op="and" style="op-and">
+                  <Comparison op="=" style="op-eq">
+                    <Variable list="false" local="false" variableName="EntryLatch" />
+                    <Constant number="0" />
+                  </Comparison>
+                  <Comparison op="=" style="op-eq">
+                    <Variable list="false" local="false" variableName="Phase" />
+                    <Constant number="0" />
+                  </Comparison>
+                </BoolOp>
+                <Comparison op="g" style="op-gt">
+                  <Variable list="false" local="false" variableName="pEntry" />
+                  <Constant number="0" />
+                </Comparison>
+              </BoolOp>
+              <Comparison op="g" style="op-gt">
+                <Variable list="false" local="false" variableName="Spd" />
+                <Variable list="false" local="false" variableName="pEntrySpeed" />
+              </Comparison>
+            </BoolOp>
+            <Comparison op="l" style="op-lt">
+              <Variable list="false" local="false" variableName="vz" />
+              <Constant number="0" />
+            </Comparison>
+          </BoolOp>
+          <Comparison op="l" style="op-lt">
+            <Variable list="false" local="false" variableName="AGLv" />
+            <Variable list="false" local="false" variableName="pEntryHi" />
+          </Comparison>
+        </BoolOp>
+        <Comparison op="g" style="op-gt">
+          <Variable list="false" local="false" variableName="AGLv" />
+          <Variable list="false" local="false" variableName="pEntryLo" />
+        </Comparison>
+      </BoolOp>
+      <Instructions>
+        <SetVariable id="119" style="set-variable">
+          <Variable list="false" local="false" variableName="EntryLatch" />
+          <Constant number="1" />
+        </SetVariable>
+      </Instructions>
+    </If>
+    <If id="120" style="if">
+      <BoolOp op="and" style="op-and">
+        <Comparison op="=" style="op-eq">
+          <Variable list="false" local="false" variableName="EntryLatch" />
+          <Constant number="1" />
+        </Comparison>
+        <BoolOp op="or" style="op-or">
+          <Comparison op="l" style="op-lt">
+            <Variable list="false" local="false" variableName="Spd" />
+            <BinaryOp op="*" style="op-mul">
+              <Constant number="0.6" />
+              <Variable list="false" local="false" variableName="pEntrySpeed" />
+            </BinaryOp>
+          </Comparison>
+          <Comparison op="l" style="op-lt">
+            <Variable list="false" local="false" variableName="AGLv" />
+            <Variable list="false" local="false" variableName="pEntryLo" />
+          </Comparison>
+        </BoolOp>
+      </BoolOp>
+      <Instructions>
+        <SetVariable id="121" style="set-variable">
+          <Variable list="false" local="false" variableName="EntryLatch" />
+          <Constant number="2" />
+        </SetVariable>
+      </Instructions>
+    </If>
+    <SetVariable id="122" style="set-variable">
+      <Variable list="false" local="false" variableName="hqL" />
+      <BinaryOp op="-" style="op-sub">
+        <Variable list="false" local="false" variableName="hq" />
+        <BinaryOp op="*" style="op-mul">
+          <Variable list="false" local="false" variableName="Wd" />
+          <Variable list="false" local="false" variableName="pEngLag" />
+        </BinaryOp>
+      </BinaryOp>
+    </SetVariable>
+    <SetVariable id="123" style="set-variable">
+      <Variable list="false" local="false" variableName="Fv" />
+      <BinaryOp op="+" style="op-add">
+        <Variable list="false" local="false" variableName="Gl" />
+        <BinaryOp op="/" style="op-div">
+          <BinaryOp op="*" style="op-mul">
+            <Variable list="false" local="false" variableName="pIgnK" />
+            <BinaryOp op="*" style="op-mul">
+              <BinaryOp op="max" style="op-max">
+                <Variable list="false" local="false" variableName="W" />
+                <Constant number="0" />
+              </BinaryOp>
+              <BinaryOp op="max" style="op-max">
+                <Variable list="false" local="false" variableName="W" />
+                <Constant number="0" />
+              </BinaryOp>
+            </BinaryOp>
+          </BinaryOp>
+          <BinaryOp op="max" style="op-max">
+            <Variable list="false" local="false" variableName="hqL" />
+            <Constant number="0.5" />
+          </BinaryOp>
+        </BinaryOp>
+      </BinaryOp>
+    </SetVariable>
+    <If id="124" style="if">
+      <BoolOp op="and" style="op-and">
+        <BoolOp op="and" style="op-and">
+          <BoolOp op="and" style="op-and">
+            <Comparison op="=" style="op-eq">
+              <Variable list="false" local="false" variableName="Phase" />
+              <Constant number="0" />
+            </Comparison>
+            <Comparison op="g" style="op-gt">
+              <Variable list="false" local="false" variableName="W" />
+              <Constant number="0" />
+            </Comparison>
+          </BoolOp>
+          <Comparison op="g" style="op-gt">
+            <Variable list="false" local="false" variableName="Amax" />
+            <Constant number="0" />
+          </Comparison>
+        </BoolOp>
+        <Comparison op="ge" style="op-gte">
+          <Variable list="false" local="false" variableName="Fv" />
+          <Variable list="false" local="false" variableName="ampl" />
+        </Comparison>
+      </BoolOp>
+      <Instructions>
+        <SetVariable id="125" style="set-variable">
+          <Variable list="false" local="false" variableName="Phase" />
+          <Constant number="2" />
+        </SetVariable>
+        <DisplayMessage id="126" style="display">
+          <StringOp op="format" style="format">
+            <Constant text="LANDING BURN  h={0:n0} m  vz={1:n1} m/s  miss={2:n1} m" />
+            <Variable list="false" local="false" variableName="hq" />
+            <Variable list="false" local="false" variableName="vz" />
+            <Variable list="false" local="false" variableName="Z2m" />
+          </StringOp>
+          <Constant number="4" />
+        </DisplayMessage>
+      </Instructions>
+    </If>
+    <If id="127" style="if">
+      <BoolOp op="and" style="op-and">
+        <BoolOp op="and" style="op-and">
+          <Comparison op="=" style="op-eq">
+            <Variable list="false" local="false" variableName="Phase" />
+            <Constant number="0" />
+          </Comparison>
+          <Comparison op="g" style="op-gt">
+            <Variable list="false" local="false" variableName="Wd" />
+            <Constant number="3" />
+          </Comparison>
+        </BoolOp>
+        <Comparison op="l" style="op-lt">
+          <Variable list="false" local="false" variableName="hq" />
+          <Constant number="25" />
+        </Comparison>
+      </BoolOp>
+      <Instructions>
+        <SetVariable id="128" style="set-variable">
+          <Variable list="false" local="false" variableName="Phase" />
+          <Constant number="2" />
+        </SetVariable>
+      </Instructions>
+    </If>
+    <SetVariable id="129" style="set-variable">
+      <Variable list="false" local="false" variableName="Mode" />
+      <Constant number="0" />
+    </SetVariable>
+    <If id="130" style="if">
+      <Comparison op="=" style="op-eq">
+        <Variable list="false" local="false" variableName="BBActive" />
+        <Constant number="1" />
+      </Comparison>
+      <Instructions>
+        <SetVariable id="131" style="set-variable">
+          <Variable list="false" local="false" variableName="Mode" />
+          <Constant number="1" />
+        </SetVariable>
+      </Instructions>
+    </If>
+    <If id="132" style="if">
+      <Comparison op="=" style="op-eq">
+        <Variable list="false" local="false" variableName="EntryLatch" />
+        <Constant number="1" />
+      </Comparison>
+      <Instructions>
+        <SetVariable id="133" style="set-variable">
+          <Variable list="false" local="false" variableName="Mode" />
+          <Constant number="2" />
+        </SetVariable>
+      </Instructions>
+    </If>
+    <If id="134" style="if">
+      <Comparison op="=" style="op-eq">
+        <Variable list="false" local="false" variableName="Phase" />
+        <Constant number="2" />
+      </Comparison>
+      <Instructions>
+        <SetVariable id="135" style="set-variable">
+          <Variable list="false" local="false" variableName="Mode" />
+          <Constant number="3" />
+        </SetVariable>
+      </Instructions>
+    </If>
+    <SetVariable id="136" style="set-variable">
+      <Variable list="false" local="false" variableName="hqp" />
+      <BinaryOp op="max" style="op-max">
+        <Variable list="false" local="false" variableName="hq" />
+        <Constant number="0.3" />
+      </BinaryOp>
+    </SetVariable>
+    <SetVariable id="137" style="set-variable">
+      <Variable list="false" local="false" variableName="Wp" />
+      <BinaryOp op="max" style="op-max">
+        <Variable list="false" local="false" variableName="W" />
+        <Constant number="0.05" />
+      </BinaryOp>
+    </SetVariable>
+    <SetVariable id="138" style="set-variable">
+      <Variable list="false" local="false" variableName="disc" />
+      <BinaryOp op="-" style="op-sub">
+        <BinaryOp op="*" style="op-mul">
+          <Constant number="36" />
+          <BinaryOp op="*" style="op-mul">
+            <Variable list="false" local="false" variableName="Wp" />
+            <Variable list="false" local="false" variableName="Wp" />
+          </BinaryOp>
+        </BinaryOp>
+        <BinaryOp op="*" style="op-mul">
+          <Constant number="48" />
+          <BinaryOp op="*" style="op-mul">
+            <Variable list="false" local="false" variableName="hqp" />
+            <BinaryOp op="-" style="op-sub">
+              <Variable list="false" local="false" variableName="ampl" />
+              <Variable list="false" local="false" variableName="Gl" />
+            </BinaryOp>
+          </BinaryOp>
+        </BinaryOp>
+      </BinaryOp>
+    </SetVariable>
+    <SetVariable id="139" style="set-variable">
+      <Variable list="false" local="false" variableName="xv" />
+      <Conditional style="conditional">
+        <BoolOp op="and" style="op-and">
+          <Comparison op="ge" style="op-gte">
+            <Variable list="false" local="false" variableName="disc" />
+            <Constant number="0" />
+          </Comparison>
+          <Comparison op="g" style="op-gt">
+            <Variable list="false" local="false" variableName="ampl" />
+            <Variable list="false" local="false" variableName="Gl" />
+          </Comparison>
+        </BoolOp>
+        <BinaryOp op="/" style="op-div">
+          <BinaryOp op="-" style="op-sub">
+            <BinaryOp op="*" style="op-mul">
+              <Constant number="6" />
+              <Variable list="false" local="false" variableName="Wp" />
+            </BinaryOp>
+            <MathFunction function="sqrt" style="op-math">
+              <BinaryOp op="max" style="op-max">
+                <Variable list="false" local="false" variableName="disc" />
+                <Constant number="0" />
+              </BinaryOp>
+            </MathFunction>
+          </BinaryOp>
+          <BinaryOp op="*" style="op-mul">
+            <Constant number="24" />
+            <Variable list="false" local="false" variableName="hqp" />
+          </BinaryOp>
+        </BinaryOp>
+        <BinaryOp op="/" style="op-div">
+          <Variable list="false" local="false" variableName="Wp" />
+          <BinaryOp op="*" style="op-mul">
+            <Constant number="4" />
+            <Variable list="false" local="false" variableName="hqp" />
+          </BinaryOp>
+        </BinaryOp>
+      </Conditional>
+    </SetVariable>
+    <SetVariable id="140" style="set-variable">
+      <Variable list="false" local="false" variableName="xv" />
+      <BinaryOp op="max" style="op-max">
+        <Constant number="0.008" />
+        <BinaryOp op="min" style="op-min">
+          <Variable list="false" local="false" variableName="xv" />
+          <Constant number="2" />
+        </BinaryOp>
+      </BinaryOp>
+    </SetVariable>
+    <SetVariable id="141" style="set-variable">
+      <Variable list="false" local="false" variableName="Tau" />
+      <BinaryOp op="/" style="op-div">
+        <Constant number="1" />
+        <Variable list="false" local="false" variableName="xv" />
+      </BinaryOp>
+    </SetVariable>
+    <SetVariable id="142" style="set-variable">
+      <Variable list="false" local="false" variableName="uz" />
+      <BinaryOp op="+" style="op-add">
+        <Variable list="false" local="false" variableName="Gl" />
+        <BinaryOp op="-" style="op-sub">
+          <BinaryOp op="*" style="op-mul">
+            <BinaryOp op="*" style="op-mul">
+              <Constant number="6" />
+              <Variable list="false" local="false" variableName="Wp" />
+            </BinaryOp>
+            <Variable list="false" local="false" variableName="xv" />
+          </BinaryOp>
+          <BinaryOp op="*" style="op-mul">
+            <BinaryOp op="*" style="op-mul">
+              <Constant number="12" />
+              <Variable list="false" local="false" variableName="hqp" />
+            </BinaryOp>
+            <BinaryOp op="*" style="op-mul">
+              <Variable list="false" local="false" variableName="xv" />
+              <Variable list="false" local="false" variableName="xv" />
+            </BinaryOp>
+          </BinaryOp>
+        </BinaryOp>
+      </BinaryOp>
+    </SetVariable>
+    <SetVariable id="143" style="set-variable">
+      <Variable list="false" local="false" variableName="ux" />
+      <BinaryOp op="-" style="op-sub">
+        <BinaryOp op="*" style="op-mul">
+          <BinaryOp op="*" style="op-mul">
+            <Constant number="-12" />
+            <Variable list="false" local="false" variableName="rx" />
+          </BinaryOp>
+          <BinaryOp op="*" style="op-mul">
+            <Variable list="false" local="false" variableName="xv" />
+            <Variable list="false" local="false" variableName="xv" />
+          </BinaryOp>
+        </BinaryOp>
+        <BinaryOp op="*" style="op-mul">
+          <BinaryOp op="*" style="op-mul">
+            <Constant number="6" />
+            <Variable list="false" local="false" variableName="vx" />
+          </BinaryOp>
+          <Variable list="false" local="false" variableName="xv" />
+        </BinaryOp>
+      </BinaryOp>
+    </SetVariable>
+    <SetVariable id="144" style="set-variable">
+      <Variable list="false" local="false" variableName="uy" />
+      <BinaryOp op="-" style="op-sub">
+        <BinaryOp op="*" style="op-mul">
+          <BinaryOp op="*" style="op-mul">
+            <Constant number="-12" />
+            <Variable list="false" local="false" variableName="ry" />
+          </BinaryOp>
+          <BinaryOp op="*" style="op-mul">
+            <Variable list="false" local="false" variableName="xv" />
+            <Variable list="false" local="false" variableName="xv" />
+          </BinaryOp>
+        </BinaryOp>
+        <BinaryOp op="*" style="op-mul">
+          <BinaryOp op="*" style="op-mul">
+            <Constant number="6" />
+            <Variable list="false" local="false" variableName="vy" />
+          </BinaryOp>
+          <Variable list="false" local="false" variableName="xv" />
+        </BinaryOp>
+      </BinaryOp>
+    </SetVariable>
+    <SetVariable id="145" style="set-variable">
+      <Variable list="false" local="false" variableName="Term" />
+      <BoolOp op="and" style="op-and">
+        <Comparison op="=" style="op-eq">
+          <Variable list="false" local="false" variableName="Phase" />
+          <Constant number="2" />
+        </Comparison>
+        <BoolOp op="or" style="op-or">
+          <Comparison op="l" style="op-lt">
+            <Variable list="false" local="false" variableName="hq" />
+            <Variable list="false" local="false" variableName="pTermH" />
+          </Comparison>
+          <Comparison op="l" style="op-lt">
+            <Variable list="false" local="false" variableName="Tau" />
+            <Constant number="2.2" />
+          </Comparison>
+        </BoolOp>
+      </BoolOp>
+    </SetVariable>
+    <If id="146" style="if">
+      <Variable list="false" local="false" variableName="Term" />
+      <Instructions>
+        <SetVariable id="147" style="set-variable">
+          <Variable list="false" local="false" variableName="rzE" />
+          <BinaryOp op="max" style="op-max">
+            <Constant number="0" />
+            <BinaryOp op="+" style="op-add">
+              <Variable list="false" local="false" variableName="rz" />
+              <BinaryOp op="*" style="op-mul">
+                <Variable list="false" local="false" variableName="vz" />
+                <Variable list="false" local="false" variableName="pTermLead" />
+              </BinaryOp>
+            </BinaryOp>
+          </BinaryOp>
+        </SetVariable>
+        <SetVariable id="148" style="set-variable">
+          <Variable list="false" local="false" variableName="vzDes" />
+          <Conditional style="conditional">
+            <Comparison op="g" style="op-gt">
+              <Variable list="false" local="false" variableName="pGateProf" />
+              <Constant number="0" />
+            </Comparison>
+            <BinaryOp op="-" style="op-sub">
+              <Constant number="0" />
+              <BinaryOp op="+" style="op-add">
+                <Variable list="false" local="false" variableName="pVTD" />
+                <MathFunction function="sqrt" style="op-math">
+                  <BinaryOp op="*" style="op-mul">
+                    <BinaryOp op="*" style="op-mul">
+                      <Constant number="2" />
+                      <Variable list="false" local="false" variableName="aProf" />
+                    </BinaryOp>
+                    <Variable list="false" local="false" variableName="rzE" />
+                  </BinaryOp>
+                </MathFunction>
+              </BinaryOp>
+            </BinaryOp>
+            <BinaryOp op="-" style="op-sub">
+              <Constant number="0" />
+              <BinaryOp op="+" style="op-add">
+                <Variable list="false" local="false" variableName="pVTD" />
+                <BinaryOp op="*" style="op-mul">
+                  <Constant number="0.45" />
+                  <BinaryOp op="max" style="op-max">
+                    <Variable list="false" local="false" variableName="hq" />
+                    <Constant number="0" />
+                  </BinaryOp>
+                </BinaryOp>
+              </BinaryOp>
+            </BinaryOp>
+          </Conditional>
+        </SetVariable>
+        <SetVariable id="149" style="set-variable">
+          <Variable list="false" local="false" variableName="az" />
+          <BinaryOp op="max" style="op-max">
+            <BinaryOp op="*" style="op-mul">
+              <Constant number="0.3" />
+              <Variable list="false" local="false" variableName="Gl" />
+            </BinaryOp>
+            <BinaryOp op="min" style="op-min">
+              <BinaryOp op="+" style="op-add">
+                <BinaryOp op="+" style="op-add">
+                  <Variable list="false" local="false" variableName="Gl" />
+                  <Conditional style="conditional">
+                    <Comparison op="g" style="op-gt">
+                      <Variable list="false" local="false" variableName="pGateProf" />
+                      <Constant number="0" />
+                    </Comparison>
+                    <BinaryOp op="*" style="op-mul">
+                      <Variable list="false" local="false" variableName="aProf" />
+                      <BinaryOp op="max" style="op-max">
+                        <Constant number="0" />
+                        <BinaryOp op="min" style="op-min">
+                          <Constant number="1" />
+                          <BinaryOp op="/" style="op-div">
+                            <BinaryOp op="-" style="op-sub">
+                              <Variable list="false" local="false" variableName="Wd" />
+                              <Variable list="false" local="false" variableName="pVTD" />
+                            </BinaryOp>
+                            <BinaryOp op="max" style="op-max">
+                              <MathFunction function="sqrt" style="op-math">
+                                <BinaryOp op="*" style="op-mul">
+                                  <BinaryOp op="*" style="op-mul">
+                                    <Constant number="2" />
+                                    <Variable list="false" local="false" variableName="aProf" />
+                                  </BinaryOp>
+                                  <Variable list="false" local="false" variableName="rzE" />
+                                </BinaryOp>
+                              </MathFunction>
+                              <Constant number="1" />
+                            </BinaryOp>
+                          </BinaryOp>
+                        </BinaryOp>
+                      </BinaryOp>
+                    </BinaryOp>
+                    <Constant number="0" />
+                  </Conditional>
+                </BinaryOp>
+                <BinaryOp op="*" style="op-mul">
+                  <Variable list="false" local="false" variableName="pKvTerm" />
+                  <BinaryOp op="-" style="op-sub">
+                    <Variable list="false" local="false" variableName="vzDes" />
+                    <Variable list="false" local="false" variableName="vz" />
+                  </BinaryOp>
+                </BinaryOp>
+              </BinaryOp>
+              <BinaryOp op="*" style="op-mul">
+                <Constant number="0.97" />
+                <Variable list="false" local="false" variableName="Amax" />
+              </BinaryOp>
+            </BinaryOp>
+          </BinaryOp>
+        </SetVariable>
+        <SetVariable id="150" style="set-variable">
+          <Variable list="false" local="false" variableName="tgo" />
+          <BinaryOp op="max" style="op-max">
+            <Variable list="false" local="false" variableName="pTermTmin" />
+            <BinaryOp op="min" style="op-min">
+              <Constant number="15" />
+              <BinaryOp op="/" style="op-div">
+                <BinaryOp op="*" style="op-mul">
+                  <Constant number="2" />
+                  <BinaryOp op="max" style="op-max">
+                    <Variable list="false" local="false" variableName="rz" />
+                    <Constant number="0.01" />
+                  </BinaryOp>
+                </BinaryOp>
+                <BinaryOp op="max" style="op-max">
+                  <BinaryOp op="+" style="op-add">
+                    <Variable list="false" local="false" variableName="Wd" />
+                    <Variable list="false" local="false" variableName="pVTD" />
+                  </BinaryOp>
+                  <Constant number="0.5" />
+                </BinaryOp>
+              </BinaryOp>
+            </BinaryOp>
+          </BinaryOp>
+        </SetVariable>
+        <SetVariable id="151" style="set-variable">
+          <Variable list="false" local="false" variableName="ux" />
+          <Conditional style="conditional">
+            <Comparison op="g" style="op-gt">
+              <Variable list="false" local="false" variableName="pGateProf" />
+              <Constant number="0" />
+            </Comparison>
+            <BinaryOp op="-" style="op-sub">
+              <BinaryOp op="/" style="op-div">
+                <BinaryOp op="*" style="op-mul">
+                  <Constant number="-12" />
+                  <Variable list="false" local="false" variableName="rx" />
+                </BinaryOp>
+                <BinaryOp op="*" style="op-mul">
+                  <Variable list="false" local="false" variableName="tgo" />
+                  <Variable list="false" local="false" variableName="tgo" />
+                </BinaryOp>
+              </BinaryOp>
+              <BinaryOp op="/" style="op-div">
+                <BinaryOp op="*" style="op-mul">
+                  <Constant number="6" />
+                  <Variable list="false" local="false" variableName="vx" />
+                </BinaryOp>
+                <Variable list="false" local="false" variableName="tgo" />
+              </BinaryOp>
+            </BinaryOp>
+            <BinaryOp op="-" style="op-sub">
+              <BinaryOp op="*" style="op-mul">
+                <Constant number="-0.35" />
+                <Variable list="false" local="false" variableName="rx" />
+              </BinaryOp>
+              <BinaryOp op="*" style="op-mul">
+                <Constant number="1.2" />
+                <Variable list="false" local="false" variableName="vx" />
+              </BinaryOp>
+            </BinaryOp>
+          </Conditional>
+        </SetVariable>
+        <SetVariable id="152" style="set-variable">
+          <Variable list="false" local="false" variableName="uy" />
+          <Conditional style="conditional">
+            <Comparison op="g" style="op-gt">
+              <Variable list="false" local="false" variableName="pGateProf" />
+              <Constant number="0" />
+            </Comparison>
+            <BinaryOp op="-" style="op-sub">
+              <BinaryOp op="/" style="op-div">
+                <BinaryOp op="*" style="op-mul">
+                  <Constant number="-12" />
+                  <Variable list="false" local="false" variableName="ry" />
+                </BinaryOp>
+                <BinaryOp op="*" style="op-mul">
+                  <Variable list="false" local="false" variableName="tgo" />
+                  <Variable list="false" local="false" variableName="tgo" />
+                </BinaryOp>
+              </BinaryOp>
+              <BinaryOp op="/" style="op-div">
+                <BinaryOp op="*" style="op-mul">
+                  <Constant number="6" />
+                  <Variable list="false" local="false" variableName="vy" />
+                </BinaryOp>
+                <Variable list="false" local="false" variableName="tgo" />
+              </BinaryOp>
+            </BinaryOp>
+            <BinaryOp op="-" style="op-sub">
+              <BinaryOp op="*" style="op-mul">
+                <Constant number="-0.35" />
+                <Variable list="false" local="false" variableName="ry" />
+              </BinaryOp>
+              <BinaryOp op="*" style="op-mul">
+                <Constant number="1.2" />
+                <Variable list="false" local="false" variableName="vy" />
+              </BinaryOp>
+            </BinaryOp>
+          </Conditional>
+        </SetVariable>
+        <SetVariable id="153" style="set-variable">
+          <Variable list="false" local="false" variableName="uz" />
+          <Variable list="false" local="false" variableName="az" />
+        </SetVariable>
+      </Instructions>
+    </If>
+    <SetVariable id="154" style="set-variable">
+      <Variable list="false" local="false" variableName="uzC" />
+      <BinaryOp op="max" style="op-max">
+        <BinaryOp op="*" style="op-mul">
+          <Constant number="0.25" />
+          <Variable list="false" local="false" variableName="Gl" />
+        </BinaryOp>
+        <BinaryOp op="min" style="op-min">
+          <Variable list="false" local="false" variableName="uz" />
+          <BinaryOp op="*" style="op-mul">
+            <Constant number="0.98" />
+            <Variable list="false" local="false" variableName="Amax" />
+          </BinaryOp>
+        </BinaryOp>
+      </BinaryOp>
+    </SetVariable>
+    <SetVariable id="155" style="set-variable">
+      <Variable list="false" local="false" variableName="uh" />
+      <MathFunction function="sqrt" style="op-math">
+        <BinaryOp op="+" style="op-add">
+          <BinaryOp op="*" style="op-mul">
+            <Variable list="false" local="false" variableName="ux" />
+            <Variable list="false" local="false" variableName="ux" />
+          </BinaryOp>
+          <BinaryOp op="*" style="op-mul">
+            <Variable list="false" local="false" variableName="uy" />
+            <Variable list="false" local="false" variableName="uy" />
+          </BinaryOp>
+        </BinaryOp>
+      </MathFunction>
+    </SetVariable>
+    <SetVariable id="156" style="set-variable">
+      <Variable list="false" local="false" variableName="tiltK" />
+      <Conditional style="conditional">
+        <Variable list="false" local="false" variableName="Term" />
+        <Conditional style="conditional">
+          <Comparison op="g" style="op-gt">
+            <Variable list="false" local="false" variableName="pGateProf" />
+            <Constant number="0" />
+          </Comparison>
+          <BinaryOp op="+" style="op-add">
+            <Variable list="false" local="false" variableName="pTiltLow" />
+            <BinaryOp op="*" style="op-mul">
+              <BinaryOp op="-" style="op-sub">
+                <Variable list="false" local="false" variableName="pTiltHigh" />
+                <Variable list="false" local="false" variableName="pTiltLow" />
+              </BinaryOp>
+              <BinaryOp op="max" style="op-max">
+                <Constant number="0" />
+                <BinaryOp op="min" style="op-min">
+                  <Constant number="1" />
+                  <BinaryOp op="/" style="op-div">
+                    <Variable list="false" local="false" variableName="rz" />
+                    <Variable list="false" local="false" variableName="pTiltRamp" />
+                  </BinaryOp>
+                </BinaryOp>
+              </BinaryOp>
+            </BinaryOp>
+          </BinaryOp>
+          <Conditional style="conditional">
+            <Comparison op="l" style="op-lt">
+              <Variable list="false" local="false" variableName="hq" />
+              <Constant number="1.5" />
+            </Comparison>
+            <Constant number="0.06" />
+            <Constant number="0.18" />
+          </Conditional>
+        </Conditional>
+        <Variable list="false" local="false" variableName="pTiltTan" />
+      </Conditional>
+    </SetVariable>
+    <SetVariable id="157" style="set-variable">
+      <Variable list="false" local="false" variableName="uhMax" />
+      <BinaryOp op="min" style="op-min">
+        <BinaryOp op="*" style="op-mul">
+          <Variable list="false" local="false" variableName="uzC" />
+          <Variable list="false" local="false" variableName="tiltK" />
+        </BinaryOp>
+        <MathFunction function="sqrt" style="op-math">
+          <BinaryOp op="max" style="op-max">
+            <Constant number="0" />
+            <BinaryOp op="-" style="op-sub">
+              <BinaryOp op="*" style="op-mul">
+                <BinaryOp op="*" style="op-mul">
+                  <Constant number="0.98" />
+                  <Variable list="false" local="false" variableName="Amax" />
+                </BinaryOp>
+                <BinaryOp op="*" style="op-mul">
+                  <Constant number="0.98" />
+                  <Variable list="false" local="false" variableName="Amax" />
+                </BinaryOp>
+              </BinaryOp>
+              <BinaryOp op="*" style="op-mul">
+                <Variable list="false" local="false" variableName="uzC" />
+                <Variable list="false" local="false" variableName="uzC" />
+              </BinaryOp>
+            </BinaryOp>
+          </BinaryOp>
+        </MathFunction>
+      </BinaryOp>
+    </SetVariable>
+    <SetVariable id="158" style="set-variable">
+      <Variable list="false" local="false" variableName="sc" />
+      <Conditional style="conditional">
+        <Comparison op="g" style="op-gt">
+          <Variable list="false" local="false" variableName="uh" />
+          <Variable list="false" local="false" variableName="uhMax" />
+        </Comparison>
+        <BinaryOp op="/" style="op-div">
+          <Variable list="false" local="false" variableName="uhMax" />
+          <BinaryOp op="max" style="op-max">
+            <Variable list="false" local="false" variableName="uh" />
+            <Constant number="0.000001" />
+          </BinaryOp>
+        </BinaryOp>
+        <Constant number="1" />
+      </Conditional>
+    </SetVariable>
+    <SetVariable id="159" style="set-variable">
+      <Variable list="false" local="false" variableName="PCx" />
+      <BinaryOp op="*" style="op-mul">
+        <Variable list="false" local="false" variableName="ux" />
+        <Variable list="false" local="false" variableName="sc" />
+      </BinaryOp>
+    </SetVariable>
+    <SetVariable id="160" style="set-variable">
+      <Variable list="false" local="false" variableName="PCy" />
+      <BinaryOp op="*" style="op-mul">
+        <Variable list="false" local="false" variableName="uy" />
+        <Variable list="false" local="false" variableName="sc" />
+      </BinaryOp>
+    </SetVariable>
+    <SetVariable id="161" style="set-variable">
+      <Variable list="false" local="false" variableName="PCz" />
+      <Variable list="false" local="false" variableName="uzC" />
+    </SetVariable>
+    <SetVariable id="162" style="set-variable">
+      <Variable list="false" local="false" variableName="Cx" />
+      <Variable list="false" local="false" variableName="PCx" />
+    </SetVariable>
+    <SetVariable id="163" style="set-variable">
+      <Variable list="false" local="false" variableName="Cy" />
+      <Variable list="false" local="false" variableName="PCy" />
+    </SetVariable>
+    <SetVariable id="164" style="set-variable">
+      <Variable list="false" local="false" variableName="Cz" />
+      <Variable list="false" local="false" variableName="PCz" />
+    </SetVariable>
+    <SetVariable id="165" style="set-variable">
+      <Variable list="false" local="false" variableName="ThrCmd" />
+      <Constant number="0" />
+    </SetVariable>
+    <SetVariable id="166" style="set-variable">
+      <Variable list="false" local="false" variableName="PCm" />
+      <BinaryOp op="max" style="op-max">
+        <Constant number="0.001" />
+        <MathFunction function="sqrt" style="op-math">
+          <BinaryOp op="+" style="op-add">
+            <BinaryOp op="+" style="op-add">
+              <BinaryOp op="*" style="op-mul">
+                <Variable list="false" local="false" variableName="PCx" />
+                <Variable list="false" local="false" variableName="PCx" />
+              </BinaryOp>
+              <BinaryOp op="*" style="op-mul">
+                <Variable list="false" local="false" variableName="PCy" />
+                <Variable list="false" local="false" variableName="PCy" />
+              </BinaryOp>
+            </BinaryOp>
+            <BinaryOp op="*" style="op-mul">
+              <Variable list="false" local="false" variableName="PCz" />
+              <Variable list="false" local="false" variableName="PCz" />
+            </BinaryOp>
+          </BinaryOp>
+        </MathFunction>
+      </BinaryOp>
+    </SetVariable>
+    <SetVariable id="167" style="set-variable">
+      <Variable list="false" local="false" variableName="Sv" />
+      <BinaryOp op="max" style="op-max">
+        <Constant number="0.001" />
+        <MathFunction function="sqrt" style="op-math">
+          <BinaryOp op="+" style="op-add">
+            <BinaryOp op="+" style="op-add">
+              <BinaryOp op="*" style="op-mul">
+                <Variable list="false" local="false" variableName="vx" />
+                <Variable list="false" local="false" variableName="vx" />
+              </BinaryOp>
+              <BinaryOp op="*" style="op-mul">
+                <Variable list="false" local="false" variableName="vy" />
+                <Variable list="false" local="false" variableName="vy" />
+              </BinaryOp>
+            </BinaryOp>
+            <BinaryOp op="*" style="op-mul">
+              <Variable list="false" local="false" variableName="vz" />
+              <Variable list="false" local="false" variableName="vz" />
+            </BinaryOp>
+          </BinaryOp>
+        </MathFunction>
+      </BinaryOp>
+    </SetVariable>
+    <SetVariable id="168" style="set-variable">
+      <Variable list="false" local="false" variableName="rdy" />
+      <Conditional style="conditional">
+        <Comparison op="g" style="op-gt">
+          <Variable list="false" local="false" variableName="Amax" />
+          <Constant number="0" />
+        </Comparison>
+        <BinaryOp op="/" style="op-div">
+          <BinaryOp op="-" style="op-sub">
+            <Variable list="false" local="false" variableName="Fv" />
+            <Variable list="false" local="false" variableName="Gl" />
+          </BinaryOp>
+          <BinaryOp op="max" style="op-max">
+            <BinaryOp op="-" style="op-sub">
+              <Variable list="false" local="false" variableName="ampl" />
+              <Variable list="false" local="false" variableName="Gl" />
+            </BinaryOp>
+            <Constant number="0.1" />
+          </BinaryOp>
+        </BinaryOp>
+        <Constant number="0" />
+      </Conditional>
+    </SetVariable>
+    <SetVariable id="169" style="set-variable">
+      <Variable list="false" local="false" variableName="bl" />
+      <BinaryOp op="max" style="op-max">
+        <Constant number="0" />
+        <BinaryOp op="min" style="op-min">
+          <Constant number="1" />
+          <BinaryOp op="/" style="op-div">
+            <BinaryOp op="-" style="op-sub">
+              <Variable list="false" local="false" variableName="rdy" />
+              <Constant number="0.6" />
+            </BinaryOp>
+            <Constant number="0.4" />
+          </BinaryOp>
+        </BinaryOp>
+      </BinaryOp>
+    </SetVariable>
+    <SetVariable id="170" style="set-variable">
+      <Variable list="false" local="false" variableName="wR" />
+      <Conditional style="conditional">
+        <BoolOp op="and" style="op-and">
+          <Comparison op="g" style="op-gt">
+            <Variable list="false" local="false" variableName="pCoastSpd" />
+            <Constant number="0" />
+          </Comparison>
+          <Comparison op="l" style="op-lt">
+            <Variable list="false" local="false" variableName="vz" />
+            <Constant number="0" />
+          </Comparison>
+        </BoolOp>
+        <BinaryOp op="*" style="op-mul">
+          <BinaryOp op="-" style="op-sub">
+            <Constant number="1" />
+            <Variable list="false" local="false" variableName="bl" />
+          </BinaryOp>
+          <BinaryOp op="max" style="op-max">
+            <Constant number="0" />
+            <BinaryOp op="min" style="op-min">
+              <Constant number="1" />
+              <BinaryOp op="/" style="op-div">
+                <BinaryOp op="-" style="op-sub">
+                  <Variable list="false" local="false" variableName="Spd" />
+                  <BinaryOp op="*" style="op-mul">
+                    <Constant number="0.5" />
+                    <Variable list="false" local="false" variableName="pCoastSpd" />
+                  </BinaryOp>
+                </BinaryOp>
+                <BinaryOp op="max" style="op-max">
+                  <BinaryOp op="*" style="op-mul">
+                    <Constant number="0.5" />
+                    <Variable list="false" local="false" variableName="pCoastSpd" />
+                  </BinaryOp>
+                  <Constant number="1" />
+                </BinaryOp>
+              </BinaryOp>
+            </BinaryOp>
+          </BinaryOp>
+        </BinaryOp>
+        <Constant number="0" />
+      </Conditional>
+    </SetVariable>
+    <If id="171" style="if">
+      <Comparison op="=" style="op-eq">
+        <Variable list="false" local="false" variableName="Mode" />
+        <Constant number="0" />
+      </Comparison>
+      <Instructions>
+        <SetVariable id="172" style="set-variable">
+          <Variable list="false" local="false" variableName="Cx" />
+          <BinaryOp op="+" style="op-add">
+            <BinaryOp op="*" style="op-mul">
+              <Variable list="false" local="false" variableName="wR" />
+              <BinaryOp op="/" style="op-div">
+                <BinaryOp op="-" style="op-sub">
+                  <Constant number="0" />
+                  <Variable list="false" local="false" variableName="vx" />
+                </BinaryOp>
+                <Variable list="false" local="false" variableName="Sv" />
+              </BinaryOp>
+            </BinaryOp>
+            <BinaryOp op="*" style="op-mul">
+              <BinaryOp op="-" style="op-sub">
+                <Constant number="1" />
+                <Variable list="false" local="false" variableName="wR" />
+              </BinaryOp>
+              <BinaryOp op="/" style="op-div">
+                <Variable list="false" local="false" variableName="PCx" />
+                <Variable list="false" local="false" variableName="PCm" />
+              </BinaryOp>
+            </BinaryOp>
+          </BinaryOp>
+        </SetVariable>
+        <SetVariable id="173" style="set-variable">
+          <Variable list="false" local="false" variableName="Cy" />
+          <BinaryOp op="+" style="op-add">
+            <BinaryOp op="*" style="op-mul">
+              <Variable list="false" local="false" variableName="wR" />
+              <BinaryOp op="/" style="op-div">
+                <BinaryOp op="-" style="op-sub">
+                  <Constant number="0" />
+                  <Variable list="false" local="false" variableName="vy" />
+                </BinaryOp>
+                <Variable list="false" local="false" variableName="Sv" />
+              </BinaryOp>
+            </BinaryOp>
+            <BinaryOp op="*" style="op-mul">
+              <BinaryOp op="-" style="op-sub">
+                <Constant number="1" />
+                <Variable list="false" local="false" variableName="wR" />
+              </BinaryOp>
+              <BinaryOp op="/" style="op-div">
+                <Variable list="false" local="false" variableName="PCy" />
+                <Variable list="false" local="false" variableName="PCm" />
+              </BinaryOp>
+            </BinaryOp>
+          </BinaryOp>
+        </SetVariable>
+        <SetVariable id="174" style="set-variable">
+          <Variable list="false" local="false" variableName="Cz" />
+          <BinaryOp op="+" style="op-add">
+            <BinaryOp op="*" style="op-mul">
+              <Variable list="false" local="false" variableName="wR" />
+              <BinaryOp op="/" style="op-div">
+                <BinaryOp op="-" style="op-sub">
+                  <Constant number="0" />
+                  <Variable list="false" local="false" variableName="vz" />
+                </BinaryOp>
+                <Variable list="false" local="false" variableName="Sv" />
+              </BinaryOp>
+            </BinaryOp>
+            <BinaryOp op="*" style="op-mul">
+              <BinaryOp op="-" style="op-sub">
+                <Constant number="1" />
+                <Variable list="false" local="false" variableName="wR" />
+              </BinaryOp>
+              <BinaryOp op="/" style="op-div">
+                <Variable list="false" local="false" variableName="PCz" />
+                <Variable list="false" local="false" variableName="PCm" />
+              </BinaryOp>
+            </BinaryOp>
+          </BinaryOp>
+        </SetVariable>
+      </Instructions>
+    </If>
+    <If id="175" style="if">
+      <Comparison op="=" style="op-eq">
+        <Variable list="false" local="false" variableName="Mode" />
+        <Constant number="1" />
+      </Comparison>
+      <Instructions>
+        <SetVariable id="176" style="set-variable">
+          <Variable list="false" local="false" variableName="Cx" />
+          <BinaryOp op="/" style="op-div">
+            <Variable list="false" local="false" variableName="dvx" />
+            <BinaryOp op="max" style="op-max">
+              <Variable list="false" local="false" variableName="dvm" />
+              <Constant number="0.001" />
+            </BinaryOp>
+          </BinaryOp>
+        </SetVariable>
+        <SetVariable id="177" style="set-variable">
+          <Variable list="false" local="false" variableName="Cy" />
+          <BinaryOp op="/" style="op-div">
+            <Variable list="false" local="false" variableName="dvy" />
+            <BinaryOp op="max" style="op-max">
+              <Variable list="false" local="false" variableName="dvm" />
+              <Constant number="0.001" />
+            </BinaryOp>
+          </BinaryOp>
+        </SetVariable>
+        <SetVariable id="178" style="set-variable">
+          <Variable list="false" local="false" variableName="Cz" />
+          <Variable list="false" local="false" variableName="pBBUp" />
+        </SetVariable>
+      </Instructions>
+    </If>
+    <If id="179" style="if">
+      <Comparison op="=" style="op-eq">
+        <Variable list="false" local="false" variableName="Mode" />
+        <Constant number="2" />
+      </Comparison>
+      <Instructions>
+        <SetVariable id="180" style="set-variable">
+          <Variable list="false" local="false" variableName="Cx" />
+          <BinaryOp op="/" style="op-div">
+            <BinaryOp op="-" style="op-sub">
+              <Constant number="0" />
+              <Variable list="false" local="false" variableName="vx" />
+            </BinaryOp>
+            <Variable list="false" local="false" variableName="Sv" />
+          </BinaryOp>
+        </SetVariable>
+        <SetVariable id="181" style="set-variable">
+          <Variable list="false" local="false" variableName="Cy" />
+          <BinaryOp op="/" style="op-div">
+            <BinaryOp op="-" style="op-sub">
+              <Constant number="0" />
+              <Variable list="false" local="false" variableName="vy" />
+            </BinaryOp>
+            <Variable list="false" local="false" variableName="Sv" />
+          </BinaryOp>
+        </SetVariable>
+        <SetVariable id="182" style="set-variable">
+          <Variable list="false" local="false" variableName="Cz" />
+          <BinaryOp op="/" style="op-div">
+            <BinaryOp op="-" style="op-sub">
+              <Constant number="0" />
+              <Variable list="false" local="false" variableName="vz" />
+            </BinaryOp>
+            <Variable list="false" local="false" variableName="Sv" />
+          </BinaryOp>
+        </SetVariable>
+      </Instructions>
+    </If>
+    <SetVariable id="183" style="set-variable">
+      <Variable list="false" local="false" variableName="Cm" />
+      <BinaryOp op="max" style="op-max">
+        <Constant number="0.001" />
+        <MathFunction function="sqrt" style="op-math">
+          <BinaryOp op="+" style="op-add">
+            <BinaryOp op="+" style="op-add">
+              <BinaryOp op="*" style="op-mul">
+                <Variable list="false" local="false" variableName="Cx" />
+                <Variable list="false" local="false" variableName="Cx" />
+              </BinaryOp>
+              <BinaryOp op="*" style="op-mul">
+                <Variable list="false" local="false" variableName="Cy" />
+                <Variable list="false" local="false" variableName="Cy" />
+              </BinaryOp>
+            </BinaryOp>
+            <BinaryOp op="*" style="op-mul">
+              <Variable list="false" local="false" variableName="Cz" />
+              <Variable list="false" local="false" variableName="Cz" />
+            </BinaryOp>
+          </BinaryOp>
+        </MathFunction>
+      </BinaryOp>
+    </SetVariable>
+    <SetVariable id="184" style="set-variable">
+      <Variable list="false" local="false" variableName="cosE" />
+      <BinaryOp op="/" style="op-div">
+        <BinaryOp op="+" style="op-add">
+          <BinaryOp op="+" style="op-add">
+            <BinaryOp op="*" style="op-mul">
+              <Variable list="false" local="false" variableName="Dx" />
+              <Variable list="false" local="false" variableName="Cx" />
+            </BinaryOp>
+            <BinaryOp op="*" style="op-mul">
+              <Variable list="false" local="false" variableName="Dy" />
+              <Variable list="false" local="false" variableName="Cy" />
+            </BinaryOp>
+          </BinaryOp>
+          <BinaryOp op="*" style="op-mul">
+            <Variable list="false" local="false" variableName="Dz" />
+            <Variable list="false" local="false" variableName="Cz" />
+          </BinaryOp>
+        </BinaryOp>
+        <Variable list="false" local="false" variableName="Cm" />
+      </BinaryOp>
+    </SetVariable>
+    <If id="185" style="if">
+      <Comparison op="=" style="op-eq">
+        <Variable list="false" local="false" variableName="Mode" />
+        <Constant number="3" />
+      </Comparison>
+      <Instructions>
+        <SetVariable id="186" style="set-variable">
+          <Variable list="false" local="false" variableName="ThrCmd" />
+          <BinaryOp op="max" style="op-max">
+            <Variable list="false" local="false" variableName="pThrMin" />
+            <BinaryOp op="min" style="op-min">
+              <BinaryOp op="/" style="op-div">
+                <BinaryOp op="/" style="op-div">
+                  <Variable list="false" local="false" variableName="Cm" />
+                  <BinaryOp op="max" style="op-max">
+                    <Variable list="false" local="false" variableName="Amax" />
+                    <Constant number="0.001" />
+                  </BinaryOp>
+                </BinaryOp>
+                <BinaryOp op="max" style="op-max">
+                  <Variable list="false" local="false" variableName="cosE" />
+                  <Constant number="0.7" />
+                </BinaryOp>
+              </BinaryOp>
+              <Constant number="1" />
+            </BinaryOp>
+          </BinaryOp>
+        </SetVariable>
+      </Instructions>
+    </If>
+    <If id="187" style="if">
+      <Comparison op="=" style="op-eq">
+        <Variable list="false" local="false" variableName="Mode" />
+        <Constant number="2" />
+      </Comparison>
+      <Instructions>
+        <SetVariable id="188" style="set-variable">
+          <Variable list="false" local="false" variableName="ThrCmd" />
+          <Conditional style="conditional">
+            <Comparison op="g" style="op-gt">
+              <Variable list="false" local="false" variableName="cosE" />
+              <Constant number="0.95" />
+            </Comparison>
+            <Constant number="1" />
+            <Constant number="0" />
+          </Conditional>
+        </SetVariable>
+      </Instructions>
+    </If>
+    <If id="189" style="if">
+      <Comparison op="=" style="op-eq">
+        <Variable list="false" local="false" variableName="Mode" />
+        <Constant number="1" />
+      </Comparison>
+      <Instructions>
+        <SetVariable id="190" style="set-variable">
+          <Variable list="false" local="false" variableName="ThrCmd" />
+          <Conditional style="conditional">
+            <Comparison op="g" style="op-gt">
+              <Variable list="false" local="false" variableName="cosE" />
+              <Constant number="0.96" />
+            </Comparison>
+            <BinaryOp op="max" style="op-max">
+              <BinaryOp op="max" style="op-max">
+                <Variable list="false" local="false" variableName="pThrMin" />
+                <Constant number="0.05" />
+              </BinaryOp>
+              <BinaryOp op="min" style="op-min">
+                <BinaryOp op="/" style="op-div">
+                  <Variable list="false" local="false" variableName="dvm" />
+                  <BinaryOp op="*" style="op-mul">
+                    <Constant number="2" />
+                    <BinaryOp op="max" style="op-max">
+                      <Variable list="false" local="false" variableName="Amax" />
+                      <Constant number="0.1" />
+                    </BinaryOp>
+                  </BinaryOp>
+                </BinaryOp>
+                <Constant number="1" />
+              </BinaryOp>
+            </BinaryOp>
+            <Constant number="0" />
+          </Conditional>
+        </SetVariable>
+      </Instructions>
+    </If>
+    <SetVariable id="191" style="set-variable">
+      <Variable list="false" local="false" variableName="wake" />
+      <BoolOp op="and" style="op-and">
+        <BoolOp op="and" style="op-and">
+          <BoolOp op="and" style="op-and">
+            <BoolOp op="and" style="op-and">
+              <Comparison op="l" style="op-lt">
+                <Variable list="false" local="false" variableName="Tact" />
+                <Constant number="1" />
+              </Comparison>
+              <Comparison op="g" style="op-gt">
+                <Variable list="false" local="false" variableName="pAutoStage" />
+                <Constant number="0" />
+              </Comparison>
+            </BoolOp>
+            <Comparison op="l" style="op-lt">
+              <Variable list="false" local="false" variableName="StageTries" />
+              <Constant number="2" />
+            </Comparison>
+          </BoolOp>
+          <Comparison op="g" style="op-gt">
+            <BinaryOp op="-" style="op-sub">
+              <CraftProperty property="Time.TimeSinceLaunch" style="prop-time" />
+              <Variable list="false" local="false" variableName="lastStage" />
+            </BinaryOp>
+            <Constant number="2" />
+          </Comparison>
+        </BoolOp>
+        <BoolOp op="or" style="op-or">
+          <BoolOp op="or" style="op-or">
+            <Comparison op="=" style="op-eq">
+              <Variable list="false" local="false" variableName="Mode" />
+              <Constant number="3" />
+            </Comparison>
+            <BoolOp op="and" style="op-and">
+              <BoolOp op="and" style="op-and">
+                <BoolOp op="and" style="op-and">
+                  <Comparison op="g" style="op-gt">
+                    <Variable list="false" local="false" variableName="pBB" />
+                    <Constant number="0" />
+                  </Comparison>
+                  <Comparison op="g" style="op-gt">
+                    <Variable list="false" local="false" variableName="Zm" />
+                    <Constant number="500" />
+                  </Comparison>
+                </BoolOp>
+                <Comparison op="g" style="op-gt">
+                  <Variable list="false" local="false" variableName="tImp" />
+                  <Variable list="false" local="false" variableName="pBBMinT" />
+                </Comparison>
+              </BoolOp>
+              <Comparison op="g" style="op-gt">
+                <Variable list="false" local="false" variableName="AGLv" />
+                <Variable list="false" local="false" variableName="pBBMinAgl" />
+              </Comparison>
+            </BoolOp>
+          </BoolOp>
+          <BoolOp op="and" style="op-and">
+            <Comparison op="l" style="op-lt">
+              <Variable list="false" local="false" variableName="vz" />
+              <Variable list="false" local="false" variableName="pVTD" />
+            </Comparison>
+            <Comparison op="l" style="op-lt">
+              <Variable list="false" local="false" variableName="hq" />
+              <Variable list="false" local="false" variableName="pFallbackStage" />
+            </Comparison>
+          </BoolOp>
+        </BoolOp>
+      </BoolOp>
+    </SetVariable>
+    <If id="192" style="if">
+      <Variable list="false" local="false" variableName="wake" />
+      <Instructions>
+        <ActivateStage id="193" style="activate-stage" />
+        <SetVariable id="194" style="set-variable">
+          <Variable list="false" local="false" variableName="lastStage" />
+          <CraftProperty property="Time.TimeSinceLaunch" style="prop-time" />
+        </SetVariable>
+        <SetVariable id="195" style="set-variable">
+          <Variable list="false" local="false" variableName="StageTries" />
+          <BinaryOp op="+" style="op-add">
+            <Variable list="false" local="false" variableName="StageTries" />
+            <Constant number="1" />
+          </BinaryOp>
+        </SetVariable>
+        <DisplayMessage id="196" style="display">
+          <Constant text="ENGINE STAGED (auto)" />
+          <Constant number="3" />
+        </DisplayMessage>
+      </Instructions>
+    </If>
+    <If id="197" style="if">
+      <BoolOp op="and" style="op-and">
+        <Comparison op="=" style="op-eq">
+          <Variable list="false" local="false" variableName="Phase" />
+          <Constant number="2" />
+        </Comparison>
+        <BoolOp op="or" style="op-or">
+          <Comparison op="le" style="op-lte">
+            <BinaryOp op="+" style="op-add">
+              <Variable list="false" local="false" variableName="rz" />
+              <BinaryOp op="*" style="op-mul">
+                <Variable list="false" local="false" variableName="vz" />
+                <Variable list="false" local="false" variableName="pCutLead" />
+              </BinaryOp>
+            </BinaryOp>
+            <Variable list="false" local="false" variableName="pCutH" />
+          </Comparison>
+          <CraftProperty property="Misc.Grounded" style="prop-misc" />
+        </BoolOp>
+      </BoolOp>
+      <Instructions>
+        <SetVariable id="198" style="set-variable">
+          <Variable list="false" local="false" variableName="Landed" />
+          <Constant number="1" />
+        </SetVariable>
+        <SetVariable id="199" style="set-variable">
+          <Variable list="false" local="false" variableName="ThrCmd" />
+          <Constant number="0" />
+        </SetVariable>
+      </Instructions>
+    </If>
+    <SetVariable id="200" style="set-variable">
+      <Variable list="false" local="false" variableName="Hh" />
+      <MathFunction function="sqrt" style="op-math">
+        <BinaryOp op="+" style="op-add">
+          <BinaryOp op="*" style="op-mul">
+            <Variable list="false" local="false" variableName="Cx" />
+            <Variable list="false" local="false" variableName="Cx" />
+          </BinaryOp>
+          <BinaryOp op="*" style="op-mul">
+            <Variable list="false" local="false" variableName="Cy" />
+            <Variable list="false" local="false" variableName="Cy" />
+          </BinaryOp>
+        </BinaryOp>
+      </MathFunction>
+    </SetVariable>
+    <SetVariable id="201" style="set-variable">
+      <Variable list="false" local="false" variableName="PitchCmd" />
+      <BinaryOp op="*" style="op-mul">
+        <Variable list="false" local="false" variableName="A2D" />
+        <BinaryOp op="atan2" style="op-atan-2">
+          <Variable list="false" local="false" variableName="Cz" />
+          <Variable list="false" local="false" variableName="Hh" />
+        </BinaryOp>
+      </BinaryOp>
+    </SetVariable>
+    <If id="202" style="if">
+      <Comparison op="g" style="op-gt">
+        <Variable list="false" local="false" variableName="Hh" />
+        <BinaryOp op="*" style="op-mul">
+          <Constant number="0.02" />
+          <Variable list="false" local="false" variableName="Cm" />
+        </BinaryOp>
+      </Comparison>
+      <Instructions>
+        <SetVariable id="203" style="set-variable">
+          <Variable list="false" local="false" variableName="hd0" />
+          <BinaryOp op="*" style="op-mul">
+            <Variable list="false" local="false" variableName="A2D" />
+            <BinaryOp op="atan2" style="op-atan-2">
+              <Variable list="false" local="false" variableName="Cx" />
+              <Variable list="false" local="false" variableName="Cy" />
+            </BinaryOp>
+          </BinaryOp>
+        </SetVariable>
+        <SetVariable id="204" style="set-variable">
+          <Variable list="false" local="false" variableName="HdgCmd" />
+          <Conditional style="conditional">
+            <Comparison op="l" style="op-lt">
+              <Variable list="false" local="false" variableName="hd0" />
+              <Constant number="0" />
+            </Comparison>
+            <BinaryOp op="+" style="op-add">
+              <Variable list="false" local="false" variableName="hd0" />
+              <Constant number="360" />
+            </BinaryOp>
+            <Variable list="false" local="false" variableName="hd0" />
+          </Conditional>
+        </SetVariable>
+      </Instructions>
+    </If>
+    <SetTargetHeading id="205" property="pitch" style="set-heading">
+      <Variable list="false" local="false" variableName="PitchCmd" />
+    </SetTargetHeading>
+    <SetTargetHeading id="206" property="heading" style="set-heading">
+      <Variable list="false" local="false" variableName="HdgCmd" />
+    </SetTargetHeading>
+    <SetInput id="207" input="throttle" style="set-input">
+      <Variable list="false" local="false" variableName="ThrCmd" />
+    </SetInput>
+    <If id="208" style="if">
+      <Comparison op="g" style="op-gt">
+        <BinaryOp op="-" style="op-sub">
+          <CraftProperty property="Time.TimeSinceLaunch" style="prop-time" />
+          <Variable list="false" local="false" variableName="lastMsg" />
+        </BinaryOp>
+        <Constant number="1" />
+      </Comparison>
+      <Instructions>
+        <SetVariable id="209" style="set-variable">
+          <Variable list="false" local="false" variableName="lastMsg" />
+          <CraftProperty property="Time.TimeSinceLaunch" style="prop-time" />
+        </SetVariable>
+        <DisplayMessage id="210" style="display">
+          <StringOp op="format" style="format">
+            <Constant text="M{0:n0} h={1:n1} vz={2:n1} vh={3:n1} d={4:n1} imp={5:n0} thr={6:n2}" />
+            <Variable list="false" local="false" variableName="Mode" />
+            <Variable list="false" local="false" variableName="hq" />
+            <Variable list="false" local="false" variableName="vz" />
+            <Variable list="false" local="false" variableName="vh" />
+            <Variable list="false" local="false" variableName="hd" />
+            <Variable list="false" local="false" variableName="Z2m" />
+            <Variable list="false" local="false" variableName="ThrCmd" />
+          </StringOp>
+          <Constant number="1.2" />
+        </DisplayMessage>
+      </Instructions>
+    </If>
+  </Instructions>
+  <Expressions />
+</Program>
