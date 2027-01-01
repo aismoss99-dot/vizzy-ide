@@ -4,7 +4,7 @@
 
 This English-only reference extracts the XML rules actually used by the V7.6 Block IDE and Retro text IDE. It describes the existing parser, serializer, V7 compatibility/preservation layer, IDE admission/export guards, and the complete definition catalogs. It is not an official game XSD. V7.6 changes DSL representation safety, not the XML engine or block definitions.
 
-Each flavor has 390 stable block definitions. The Block IDE is the baseline catalog below; six differing Retro definition records are reproduced separately. Do not assume that a matching display name implies the same XML shape. In particular, the screen-size expression differs between flavors.
+Each flavor has 401 stable block definitions. The Block IDE is the baseline catalog below; six differing Retro definition records are reproduced separately. Do not assume that a matching display name implies the same XML shape. In particular, the screen-size expression differs between flavors.
 
 For DSL syntax, aliases, generic-node argument order, and the DSL representation of preservation metadata, see [dsl.md](dsl.md).
 
@@ -2277,6 +2277,69 @@ The records below contain the exact raw Block IDE definitions, not inferred XML 
 }
 ```
 
+### `vec.x` — Vector X Component
+
+```json
+{
+  "id": "vec.x",
+  "tag": "VectorOp",
+  "style": "vec-op-1",
+  "op": "x",
+  "kind": "expr",
+  "cat": "vector",
+  "hasId": false,
+  "slots": [
+    {
+      "kind": "e",
+      "labelKey": "arg.vector"
+    }
+  ],
+  "labelKey": "blk.vec.x"
+}
+```
+
+### `vec.y` — Vector Y Component
+
+```json
+{
+  "id": "vec.y",
+  "tag": "VectorOp",
+  "style": "vec-op-1",
+  "op": "y",
+  "kind": "expr",
+  "cat": "vector",
+  "hasId": false,
+  "slots": [
+    {
+      "kind": "e",
+      "labelKey": "arg.vector"
+    }
+  ],
+  "labelKey": "blk.vec.y"
+}
+```
+
+### `vec.z` — Vector Z Component
+
+```json
+{
+  "id": "vec.z",
+  "tag": "VectorOp",
+  "style": "vec-op-1",
+  "op": "z",
+  "kind": "expr",
+  "cat": "vector",
+  "hasId": false,
+  "slots": [
+    {
+      "kind": "e",
+      "labelKey": "arg.vector"
+    }
+  ],
+  "labelKey": "blk.vec.z"
+}
+```
+
 ### `vec.dot` — Vector Dot Product
 
 ```json
@@ -2299,6 +2362,206 @@ The records below contain the exact raw Block IDE definitions, not inferred XML 
     }
   ],
   "labelKey": "blk.vec.dot"
+}
+```
+
+### `vec.angle` — Vector Angle
+
+```json
+{
+  "id": "vec.angle",
+  "tag": "VectorOp",
+  "style": "vec-op-2",
+  "op": "angle",
+  "kind": "expr",
+  "cat": "vector",
+  "hasId": false,
+  "slots": [
+    {
+      "kind": "e",
+      "labelKey": "arg.a"
+    },
+    {
+      "kind": "e",
+      "labelKey": "arg.b"
+    }
+  ],
+  "labelKey": "blk.vec.angle"
+}
+```
+
+### `vec.clamp` — Vector Clamp
+
+```json
+{
+  "id": "vec.clamp",
+  "tag": "VectorOp",
+  "style": "vec-op-2",
+  "op": "clamp",
+  "kind": "expr",
+  "cat": "vector",
+  "hasId": false,
+  "slots": [
+    {
+      "kind": "e",
+      "labelKey": "arg.a"
+    },
+    {
+      "kind": "e",
+      "labelKey": "arg.b"
+    }
+  ],
+  "labelKey": "blk.vec.clamp"
+}
+```
+
+### `vec.cross` — Vector Cross Product
+
+```json
+{
+  "id": "vec.cross",
+  "tag": "VectorOp",
+  "style": "vec-op-2",
+  "op": "cross",
+  "kind": "expr",
+  "cat": "vector",
+  "hasId": false,
+  "slots": [
+    {
+      "kind": "e",
+      "labelKey": "arg.a"
+    },
+    {
+      "kind": "e",
+      "labelKey": "arg.b"
+    }
+  ],
+  "labelKey": "blk.vec.cross"
+}
+```
+
+### `vec.dist` — Vector Distance
+
+```json
+{
+  "id": "vec.dist",
+  "tag": "VectorOp",
+  "style": "vec-op-2",
+  "op": "dist",
+  "kind": "expr",
+  "cat": "vector",
+  "hasId": false,
+  "slots": [
+    {
+      "kind": "e",
+      "labelKey": "arg.a"
+    },
+    {
+      "kind": "e",
+      "labelKey": "arg.b"
+    }
+  ],
+  "labelKey": "blk.vec.dist"
+}
+```
+
+### `vec.min` — Vector Min
+
+```json
+{
+  "id": "vec.min",
+  "tag": "VectorOp",
+  "style": "vec-op-2",
+  "op": "min",
+  "kind": "expr",
+  "cat": "vector",
+  "hasId": false,
+  "slots": [
+    {
+      "kind": "e",
+      "labelKey": "arg.a"
+    },
+    {
+      "kind": "e",
+      "labelKey": "arg.b"
+    }
+  ],
+  "labelKey": "blk.vec.min"
+}
+```
+
+### `vec.max` — Vector Max
+
+```json
+{
+  "id": "vec.max",
+  "tag": "VectorOp",
+  "style": "vec-op-2",
+  "op": "max",
+  "kind": "expr",
+  "cat": "vector",
+  "hasId": false,
+  "slots": [
+    {
+      "kind": "e",
+      "labelKey": "arg.a"
+    },
+    {
+      "kind": "e",
+      "labelKey": "arg.b"
+    }
+  ],
+  "labelKey": "blk.vec.max"
+}
+```
+
+### `vec.project` — Vector Projection
+
+```json
+{
+  "id": "vec.project",
+  "tag": "VectorOp",
+  "style": "vec-op-2",
+  "op": "project",
+  "kind": "expr",
+  "cat": "vector",
+  "hasId": false,
+  "slots": [
+    {
+      "kind": "e",
+      "labelKey": "arg.a"
+    },
+    {
+      "kind": "e",
+      "labelKey": "arg.b"
+    }
+  ],
+  "labelKey": "blk.vec.project"
+}
+```
+
+### `vec.scale` — Vector Scale
+
+```json
+{
+  "id": "vec.scale",
+  "tag": "VectorOp",
+  "style": "vec-op-2",
+  "op": "scale",
+  "kind": "expr",
+  "cat": "vector",
+  "hasId": false,
+  "slots": [
+    {
+      "kind": "e",
+      "labelKey": "arg.a"
+    },
+    {
+      "kind": "e",
+      "labelKey": "arg.b"
+    }
+  ],
+  "labelKey": "blk.vec.scale"
 }
 ```
 
@@ -10912,7 +11175,7 @@ The records below contain the exact raw Block IDE definitions, not inferred XML 
 
 ## 16. Exact Block/Retro definition differences
 
-Comparison is by stable ID, not array position. Both flavors have 390 definitions; exactly the six records below differ. In particular, Block screen size uses a `CraftProperty` shape while Retro uses `MfdScreen`. These source-specific shapes must not be silently declared equivalent for import. The shared DSL `_Screen` shorthand emits the selected flavor's node.
+Comparison is by stable ID, not array position. Both flavors have 401 definitions; exactly the six records below differ. In particular, Block screen size uses a `CraftProperty` shape while Retro uses `MfdScreen`. These source-specific shapes must not be silently declared equivalent for import. The shared DSL `_Screen` shorthand emits the selected flavor's node.
 
 ### `ctl.for`
 
@@ -11432,6 +11695,17 @@ Raw definitions refer to label keys for blocks, slots, and option display names.
   "arg.z": "Z",
   "blk.vec.length": "Vector Length",
   "blk.vec.norm": "Vector Normalize",
+  "blk.vec.x": "Vector X Component",
+  "blk.vec.y": "Vector Y Component",
+  "blk.vec.z": "Vector Z Component",
+  "blk.vec.angle": "Vector Angle",
+  "blk.vec.clamp": "Vector Clamp",
+  "blk.vec.cross": "Vector Cross Product",
+  "blk.vec.dist": "Vector Distance",
+  "blk.vec.min": "Vector Min",
+  "blk.vec.max": "Vector Max",
+  "blk.vec.project": "Vector Projection",
+  "blk.vec.scale": "Vector Scale",
   "arg.vector": "Vector",
   "blk.vec.dot": "Vector Dot Product",
   "blk.vec.hex": "Hex to Vector",
