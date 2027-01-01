@@ -6,7 +6,7 @@ Both editors are standalone HTML files. Download, open in your browser, and star
 
 ## Editors
 
-### Visual IDE — `IDE com.html`
+### Visual IDE — `IDE.html`
 
 Build and edit programs with blocks, import and export DSL/XML, and use the optional AI panel for programming assistance.
 
@@ -17,7 +17,7 @@ Write DSL in a terminal-inspired text editor with XML preview, a mobile editing 
 ## Getting started
 
 1. Download this repository and extract it.
-2. Open **`IDE com.html`** for the visual editor or **`codeIDE.html`** for the text editor.
+2. Open **`IDE.html`** for the visual editor or **`codeIDE.html`** for the text editor.
 3. Start a program or import an existing file, then export your work when ready.
 
 Core editing works offline. Optional web fonts and AI services require a network connection.
@@ -28,7 +28,7 @@ If your browser restricts local-file features, run a local server from the downl
 python3 -m http.server 8000
 ```
 
-Then open the [visual editor](http://localhost:8000/IDE%20com.html) or the [Retro editor](http://localhost:8000/codeIDE.html).
+Then open the [visual editor](http://localhost:8000/IDE.html) or the [Retro editor](http://localhost:8000/codeIDE.html).
 
 The HTML files can also be hosted on GitHub Pages or another static web host.
 
@@ -59,6 +59,6 @@ Bug reports and suggestions are welcome through repository issues or **aismoss99
 
 ## License
 
-[MIT](LICENSE) · Copyright (c) 2026 aismoss99@Gmail.com.
+[MIT](LICENSE.txt) · Copyright (c) 2026 aismoss99@Gmail.com.
 
 This is an unofficial project and is not affiliated with or endorsed by Jundroo. Game assets, trademarks, and separately licensed third-party materials remain the property of their respective owners.
