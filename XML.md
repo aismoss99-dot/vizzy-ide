@@ -4,7 +4,7 @@
 
 This English-only reference extracts the XML rules actually used by the V7.6 Block IDE and Retro text IDE. It describes the existing parser, serializer, V7 compatibility/preservation layer, IDE admission/export guards, and the complete definition catalogs. It is not an official game XSD. V7.6 changes DSL representation safety, not the XML engine or block definitions.
 
-Each flavor has 389 stable block definitions. The Block IDE is the baseline catalog below; six differing Retro definition records are reproduced separately. Do not assume that a matching display name implies the same XML shape. In particular, the screen-size expression differs between flavors.
+Each flavor has 390 stable block definitions. The Block IDE is the baseline catalog below; six differing Retro definition records are reproduced separately. Do not assume that a matching display name implies the same XML shape. In particular, the screen-size expression differs between flavors.
 
 For DSL syntax, aliases, generic-node argument order, and the DSL representation of preservation metadata, see [dsl.md](dsl.md).
 
@@ -2253,6 +2253,27 @@ The records below contain the exact raw Block IDE definitions, not inferred XML 
     }
   ],
   "labelKey": "blk.vec.length"
+}
+```
+
+### `vec.norm` — Vector Normalize
+
+```json
+{
+  "id": "vec.norm",
+  "tag": "VectorOp",
+  "style": "vec-op-1",
+  "op": "norm",
+  "kind": "expr",
+  "cat": "vector",
+  "hasId": false,
+  "slots": [
+    {
+      "kind": "e",
+      "labelKey": "arg.vector"
+    }
+  ],
+  "labelKey": "blk.vec.norm"
 }
 ```
 
@@ -10891,7 +10912,7 @@ The records below contain the exact raw Block IDE definitions, not inferred XML 
 
 ## 16. Exact Block/Retro definition differences
 
-Comparison is by stable ID, not array position. Both flavors have 389 definitions; exactly the six records below differ. In particular, Block screen size uses a `CraftProperty` shape while Retro uses `MfdScreen`. These source-specific shapes must not be silently declared equivalent for import. The shared DSL `_Screen` shorthand emits the selected flavor's node.
+Comparison is by stable ID, not array position. Both flavors have 390 definitions; exactly the six records below differ. In particular, Block screen size uses a `CraftProperty` shape while Retro uses `MfdScreen`. These source-specific shapes must not be silently declared equivalent for import. The shared DSL `_Screen` shorthand emits the selected flavor's node.
 
 ### `ctl.for`
 
@@ -11410,6 +11431,7 @@ Raw definitions refer to label keys for blocks, slots, and option display names.
   "blk.vec.literal": "Vector",
   "arg.z": "Z",
   "blk.vec.length": "Vector Length",
+  "blk.vec.norm": "Vector Normalize",
   "arg.vector": "Vector",
   "blk.vec.dot": "Vector Dot Product",
   "blk.vec.hex": "Hex to Vector",
