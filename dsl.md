@@ -4,7 +4,7 @@
 
 This is an English-only extraction of the rules implemented by the V7.6 Block IDE and Retro text IDE. It documents the V7 DSL with the V7.6 representation-safety fixes. The XML engine and block catalog remain unchanged; DSL parsing/output and this reference are synchronized.
 
-The extraction is based on each IDE's actual `BLOCK_DEFS`, DSL lookup tables, parser, serializer, V7 preservation wrappers, and IDE admission/export guards. Both editions contain 389 definitions. Their definition order and six definition records differ; those differences are retained below rather than silently merged.
+The extraction is based on each IDE's actual `BLOCK_DEFS`, DSL lookup tables, parser, serializer, V7 preservation wrappers, and IDE admission/export guards. Both editions contain 390 definitions. Their definition order and six definition records differ; those differences are retained below rather than silently merged.
 
 Use this document for DSL syntax, aliases, stable IDs, argument ordering, and DSL-side XML preservation metadata. See [XML.md](XML.md) for XML document structure, node matching, child ordering, serialization, and XML-side preservation rules.
 
@@ -982,7 +982,7 @@ The following maps are copied from the actual reference exports. They agree betw
 
 ## 14. Complete extracted DSL block contracts
 
-There are 389 entries in Block IDE definition order. Each entry includes its actual default generic template, original attribute contract, ordered argument/body slots, and advisory result/input hints. Templates are not necessarily meaningful complete programs. In particular, a branch template may require a preceding If, and zero/default arguments may need replacement.
+There are 390 entries in Block IDE definition order. Each entry includes its actual default generic template, original attribute contract, ordered argument/body slots, and advisory result/input hints. Templates are not necessarily meaningful complete programs. In particular, a branch template may require a preceding If, and zero/default arguments may need replacement.
 
 In `arguments`, `slotIndex` is the original slot index and `argumentIndex` excludes body slots. In `bodies`, `bodyIndex` counts only body slots. Slot/attribute definitions retain their original flags. Labels added alongside them are English display aids. Attribute `options` contain actual values and label keys; `optionLabels` resolves those keys without changing the values. The complete raw XML definitions are in XML.md.
 
@@ -5015,6 +5015,58 @@ Default generic form:
       "unit": null,
       "usage": null,
       "basis": "screenshot"
+    },
+    "inputs": [
+      {
+        "slot": 0,
+        "labelKey": "arg.vector",
+        "defaultShape": "any",
+        "expected": {
+          "type": "vector",
+          "dimensions": null,
+          "unit": null,
+          "usage": null,
+          "basis": "definition"
+        }
+      }
+    ],
+    "variants": null,
+    "advisoryOnly": true
+  }
+}
+```
+
+### `%vec.norm` — Vector Normalize
+
+Default generic form:
+
+```text
+%vec.norm(0)
+```
+
+```json
+{
+  "kind": "expr",
+  "attributes": [],
+  "arguments": [
+    {
+      "slotIndex": 0,
+      "argumentIndex": 0,
+      "label": "Vector",
+      "definition": {
+        "kind": "e",
+        "labelKey": "arg.vector"
+      }
+    }
+  ],
+  "bodies": [],
+  "typeHints": {
+    "result": {
+      "type": "vector",
+      "dimensions": null,
+      "unit": null,
+      "usage": null,
+      "basis": "definition"
     },
     "inputs": [
       {
@@ -22985,7 +23037,7 @@ Default generic form:
 
 ## 15. Retro-specific definition contracts
 
-The two exports have the same 389 stable IDs and shorthand maps, but their order is not identical. Comparing by ID rather than by array position finds exactly six differing raw definitions: `ctl.for`, `var.ref`, `var.ref.local`, `var.ref.list`, `var.ref.list.local`, `mfd.screensize`. The following Retro contracts/templates override the Block IDE entries above. A difference may concern defaults, fixed versus editable attributes, labels, or XML representation; do not flatten it away. XML.md contains both exact raw versions of each differing record.
+The two exports have the same 390 stable IDs and shorthand maps, but their order is not identical. Comparing by ID rather than by array position finds exactly six differing raw definitions: `ctl.for`, `var.ref`, `var.ref.local`, `var.ref.list`, `var.ref.list.local`, `mfd.screensize`. The following Retro contracts/templates override the Block IDE entries above. A difference may concern defaults, fixed versus editable attributes, labels, or XML representation; do not flatten it away. XML.md contains both exact raw versions of each differing record.
 
 ### Retro `%ctl.for` — For Loop
 
