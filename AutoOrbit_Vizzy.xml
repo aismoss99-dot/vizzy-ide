@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Program name="Auto Orbit Insertion v1 - Gravity turn + prograde coast + circularize at apoapsis">
+  <Variables>
+    <Variable name="pHdg" number="90" />
+    <Variable name="pTgtAlt" number="200000" />
+    <Variable name="pTurnStart" number="1000" />
+    <Variable name="pTurnEnd" number="60000" />
+    <Variable name="pPitchEnd" number="10" />
+    <Variable name="pBurnLead" number="20" />
+    <Variable name="pCircTol" number="3000" />
+    <Variable name="pMaxT" number="1800" />
+    <Variable name="pDt" number="0.1" />
+    <Variable name="AscFrac" number="0" />
+  </Variables>
+  <Instructions>
+    <Event id="1" event="FlightStart" style="flight-start" pos="-10,-20" />
+    <Comment style="comment" id="2">
+      <Constant text="---- auto ascent to orbit (point of view: launch, gravity turn, coast, circularize) ----" style="comment-text" canReplace="false" />
+    </Comment>
+    <DisplayMessage id="3" style="display">
+      <Constant text="Auto-insertion armed. Launching to pTgtAlt; circularization follows apoapsis." />
+      <Constant number="5" />
+    </DisplayMessage>
+    <SetTargetHeading property="heading" style="set-heading" id="4">
+      <Variable list="false" local="false" variableName="pHdg" />
+    </SetTargetHeading>
+    <SetTargetHeading property="pitch" style="set-heading" id="5">
+      <Constant number="90" />
+    </SetTargetHeading>
+    <SetInput input="throttle" style="set-input" id="6">
+      <Constant number="1" />
+    </SetInput>
+    <SetVariable id="7" style="set-variable">
+      <Variable list="false" local="false" variableName="AscFrac" />
+      <Constant number="0" />
+    </SetVariable>
+    <Comment style="comment" id="8">
+      <Constant text="---- ascent: follow pitch program until apoapsis reaches the target ----" style="comment-text" canReplace="false" />
+    </Comment>
+    <While id="12" style="while">
+      <BoolOp op="and" style="op-and">
+        <Comparison op="l" style="op-lt">
+          <CraftProperty property="Orbit.Apoapsis" style="prop-orbit" />
+          <Variable list="false" local="false" variableName="pTgtAlt" />
+        </Comparison>
+        <Comparison op="l" style="op-lt">
+          <CraftProperty property="Time.TimeSinceLaunch" style="prop-time" />
+          <Variable list="false" local="false" variableName="pMaxT" />
+        </Comparison>
+      </BoolOp>
+      <Instructions>
+        <SetVariable id="9" style="set-variable">
+          <Variable list="false" local="false" variableName="AscFrac" />
+          <BinaryOp op="min" style="op-min">
+            <Constant number="1" />
+            <BinaryOp op="max" style="op-max">
+              <Constant number="0" />
+              <BinaryOp op="/" style="op-div">
+                <BinaryOp op="-" style="op-sub">
+                  <CraftProperty property="Altitude.ASL" style="prop-name" />
+                  <Variable list="false" local="false" variableName="pTurnStart" />
+                </BinaryOp>
+                <BinaryOp op="-" style="op-sub">
+                  <Variable list="false" local="false" variableName="pTurnEnd" />
+                  <Variable list="false" local="false" variableName="pTurnStart" />
+                </BinaryOp>
+              </BinaryOp>
+            </BinaryOp>
+          </BinaryOp>
+        </SetVariable>
+        <SetTargetHeading property="pitch" style="set-heading" id="10">
+          <BinaryOp op="-" style="op-sub">
+            <Constant number="90" />
+            <BinaryOp op="*" style="op-mul">
+              <Variable list="false" local="false" variableName="AscFrac" />
+              <BinaryOp op="-" style="op-sub">
+                <Constant number="90" />
+                <Variable list="false" local="false" variableName="pPitchEnd" />
+              </BinaryOp>
+            </BinaryOp>
+          </BinaryOp>
+        </SetTargetHeading>
+        <WaitSeconds id="11" style="wait-seconds">
+          <Variable list="false" local="false" variableName="pDt" />
+        </WaitSeconds>
+      </Instructions>
+    </While>
+    <SetInput input="throttle" style="set-input" id="13">
+      <Constant number="0" />
+    </SetInput>
+    <Comment style="comment" id="14">
+      <Constant text="---- reached apoapsis target: coast prograde, then circularize at apoapsis ----" style="comment-text" canReplace="false" />
+    </Comment>
+    <If id="23" style="if">
+      <Comparison op="ge" style="op-gte">
+        <CraftProperty property="Orbit.Apoapsis" style="prop-orbit" />
+        <Variable list="false" local="false" variableName="pTgtAlt" />
+      </Comparison>
+      <Instructions>
+        <DisplayMessage id="15" style="display">
+          <Constant text="Cutoff. Coasting prograde to apoapsis." />
+          <Constant number="5" />
+        </DisplayMessage>
+        <LockNavSphere indicatorType="Prograde" style="lock-nav-sphere" id="16" />
+        <WaitUntil id="17" style="wait-until">
+          <BoolOp op="or" style="op-or">
+            <Comparison op="le" style="op-lte">
+              <CraftProperty property="Orbit.TimeToApoapsis" style="prop-orbit" />
+              <Variable list="false" local="false" variableName="pBurnLead" />
+            </Comparison>
+            <Comparison op="ge" style="op-gte">
+              <CraftProperty property="Orbit.Periapsis" style="prop-orbit" />
+              <BinaryOp op="-" style="op-sub">
+                <Variable list="false" local="false" variableName="pTgtAlt" />
+                <Variable list="false" local="false" variableName="pCircTol" />
+              </BinaryOp>
+            </Comparison>
+          </BoolOp>
+        </WaitUntil>
+        <SetInput input="throttle" style="set-input" id="18">
+          <Constant number="1" />
+        </SetInput>
+        <While id="20" style="while">
+          <BoolOp op="and" style="op-and">
+            <Comparison op="l" style="op-lt">
+              <CraftProperty property="Orbit.Periapsis" style="prop-orbit" />
+              <BinaryOp op="-" style="op-sub">
+                <Variable list="false" local="false" variableName="pTgtAlt" />
+                <Variable list="false" local="false" variableName="pCircTol" />
+              </BinaryOp>
+            </Comparison>
+            <Comparison op="l" style="op-lt">
+              <CraftProperty property="Time.TimeSinceLaunch" style="prop-time" />
+              <Variable list="false" local="false" variableName="pMaxT" />
+            </Comparison>
+          </BoolOp>
+          <Instructions>
+            <WaitSeconds id="19" style="wait-seconds">
+              <Variable list="false" local="false" variableName="pDt" />
+            </WaitSeconds>
+          </Instructions>
+        </While>
+        <SetInput input="throttle" style="set-input" id="21">
+          <Constant number="0" />
+        </SetInput>
+        <DisplayMessage id="22" style="display">
+          <Constant text="Orbit achieved. Circularization complete." />
+          <Constant number="5" />
+        </DisplayMessage>
+      </Instructions>
+    </If>
+    <If id="26" style="if">
+      <Comparison op="l" style="op-lt">
+        <CraftProperty property="Orbit.Apoapsis" style="prop-orbit" />
+        <Variable list="false" local="false" variableName="pTgtAlt" />
+      </Comparison>
+      <Instructions>
+        <SetInput input="throttle" style="set-input" id="24">
+          <Constant number="0" />
+        </SetInput>
+        <DisplayMessage id="25" style="display">
+          <Constant text="Auto-insertion FAILED: target apoapsis not reached (check stages/fuel or pMaxT)." />
+          <Constant number="5" />
+        </DisplayMessage>
+      </Instructions>
+    </If>
+  </Instructions>
+  <Expressions />
+</Program>
