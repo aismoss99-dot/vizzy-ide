@@ -5,16 +5,19 @@
 > 1. 物理引擎、质量/质心/造价公式逆向：`/home/user/work/juno_physics_reverse_report.md`
 > 2. `Craft.xml` 语法与全量 56 个部件修饰器（PartModifier）字典：`/home/user/work/craft_xml_reference_manual.md`
 
+> **阅读说明（措辞与证据等级）**：本报告是对单个转储（Android ARMv7 `libil2cpp.so`，见上；未给出游戏版本号与二进制 SHA-256）的重构笔记，文中 RVA / TypeDefIndex 仅对应那次转储，不同构建下可能失效。汇编摘录能直接支持的是**指令与常量层面**的观察；函数名、字段名、注释、单位与意图属于重构推断。无实测来源的单位、默认值、偏移等数字应视为待核。**运行时语义、XML 序列化语法、游戏内实飞验证是三个不同层级**（见文末勘误），不能互相替代。
+> **已知文档间不一致（与 Funk 手册之间，未裁决）**：(1) `FlightProgramScript` 的帧更新接口——本报告称 `IFlightUpdate`（§2.3），Funk 手册初稿称 `IFlightFixedUpdate`；(2) `FlightProgramData` 的字段偏移与默认值——本报告 §2.1 与 Funk 手册 §2.1 不一致。在与原始转储逐字核对前，不要引用任一方的对应数字；以真实游戏导出样本与游戏内最小测试为准。
+
 ---
 
 ## 目录
 
 1. [逆向总览与 Vizzy 虚拟机（VM）四层体系结构](#1-逆向总览与-vizzy-虚拟机vm四层体系结构)
-2. [宿主生命周期、帧级更新、指令配额与电力消耗模型（含引擎广播耗电失效 Bug 实证）](#2-宿主生命周期帧级更新指令配额与电力消耗模型含引擎广播耗电失效-bug-实证)
-3. [协程多线程调度器（`Process` / `Thread`）与指令时间片轮转算法](#3-协程多线程调度器process--thread与指令时间片轮转算法)
+2. [宿主生命周期、帧级更新、指令配额与电力消耗模型（含广播耗电字段覆写的汇编证据）](#2-宿主生命周期帧级更新指令配额与电力消耗模型含广播耗电字段覆写的汇编证据)
+3. [单线程协作式调度器（`Process` / `Thread`）与指令时间片轮转算法](#3-单线程协作式调度器process--thread与指令时间片轮转算法)
 4. [调用栈帧（`StackFrame`）、动态作用域（Dynamic Scoping）与运行态 XML 持久化（`<Process>`）](#4-调用栈帧stackframe动态作用域dynamic-scoping与运行态-xml-持久化process)
 5. [动态类型系统（`ExpressionResult`）、5×5 隐式转换矩阵与 `_result` 引用别名机制](#5-动态类型系统expressionresult55-隐式转换矩阵与-_result-引用别名机制)
-6. [全量 27 条指令与 18 类表达式的底层执行语义精解](#6-全量-27-条指令与-18-类表达式的底层执行语义精解)
+6. [27 条指令与 18 类表达式的重构语义汇总](#6-27-条指令与-18-类表达式的重构语义汇总)
 7. [事件分发器（`ProgramEventHandler`）、消息广播路由与并发重入机制](#7-事件分发器programeventhandler消息广播路由与并发重入机制)
 8. [飞控自动驾驶、PCI/局部/地理坐标系转换与 Funk / `InputController` 变量双向桥接](#8-飞控自动驾驶pci局部地理坐标系转换与-funk--inputcontroller-变量双向桥接)
 9. [实船样本 `n5.xml` 航电走查与高频制导脚本性能优化/避坑指南](#9-实船样本-n5xml-航电走查与高频制导脚本性能优化避坑指南)
@@ -78,11 +81,11 @@
 
 ---
 
-## 2. 宿主生命周期、帧级更新、指令配额与电力消耗模型（含引擎广播耗电失效 Bug 实证）
+## 2. 宿主生命周期、帧级更新、指令配额与电力消耗模型（含广播耗电字段覆写的汇编证据）
 
 ### 2.1 虚拟机硬编码配额常量表
 
-反汇编 `FlightProgramData..ctor`（RVA `0x2833F04`）得到引擎出厂硬编码常量，以及实船 `n5.xml`（Part `id="5"` `CommandDisc1`）中的 XML 属性覆盖关系如下：
+反汇编 `FlightProgramData..ctor`（RVA `0x2833F04`）得到该转储中构造函数的常量，以及实船 `n5.xml`（Part `id="5"` `CommandDisc1`）中的 XML 属性覆盖关系如下。注意下表偏移/默认值与 Funk 手册 §2.1 不一致，未裁决前应视为待核（见表后注）：
 
 | C# 字段名 | 偏移 | XML 属性名 | 构造函数默认值 | `n5.xml` 实船值 | 物理/运行含义 |
 | :--- | :---: | :--- | :---: | :---: | :--- |
@@ -92,6 +95,8 @@
 | `_powerConsumptionPerInstruction` | `+0x68` | `powerConsumptionPerInstruction` | `0.0f` | **`0.01`** | 每执行 1 条指令对应的基准功率系数（见 2.4 节精确公式） |
 | `_broadcastPowerConsumptionPerByte` | `+0x58` | `broadcastPowerConsumptionPerByte` | `0.0f` | **`0.1`** | 向 `AllCrafts` 广播时每字符附加功率系数（**因底层覆写 Bug 实际未生效**，见 2.5 节） |
 | `_saveFlightProgram` | `+0x84` | `saveFlightProgram` | **`true`** (`1`) | `true`（默认缺省） | 快速存档/切船时是否将 `<Program>` 与运行态 `<Process>` 写入状态 XML |
+
+> 注（文档间不一致，待核）：Funk 手册 §2.1 对同一批字段的偏移与默认值记载不同（广播字段 `0x74`/默认 `0.1`、单指令耗电 `0x70`/默认 `0.02` 等）。两表可能对应不同对象或不同转储版本，在与原始转储逐字核对前，不要把任一表的偏移或默认值当作定论；字段名与 XML 属性名的对应以真实导出样本为准。
 
 ### 2.2 启动与热恢复管线（`FlightStart` vs `RestoreFromState`）
 
@@ -105,9 +110,9 @@
    - 调用 `Process.Deserialize(Data.SerializedProcess)`（`0x1BB3874`），直接根据节点 `id` 恢复所有挂起中的线程指令指针 `_currentInstruction`、整条 `CallStack` 栈帧、局部变量值以及 `WaitSeconds` / `For` / `Repeat` 的 `NodeStates` 浮点进度。
    - **不再触发 `OnFlightStart()`**，保证程序从存档冻结的那一条指令精确续跑，不会重复执行起飞初始化逻辑。
 
-### 2.3 渲染帧调度入口：`FlightProgramScript.FlightUpdate` 精确伪代码
+### 2.3 渲染帧调度入口：`FlightProgramScript.FlightUpdate` 重构伪代码（非原始源码）
 
-逆向 `FlightProgramScript.FlightUpdate(in FlightFrameData frame)`（RVA `0x28360F8 .. 0x2836538`）得到完整的帧级门控逻辑：
+逆向 `FlightProgramScript.FlightUpdate(in FlightFrameData frame)`（RVA `0x28360F8 .. 0x2836538`）得到如下重构；字面量与注释是根据机器码的推断，不确定处以省略号标示：
 
 ```csharp
 // RVA: 0x28360F8 (实现 IFlightUpdate，每渲染帧调用一次)
@@ -151,31 +156,30 @@ public void FlightUpdate(in FlightFrameData frame)
         // 计算瞬时电功率（单位 kW = kJ/s），注意此处直接覆写了 _powerConsumption！
         this._powerConsumption = (float)executed * this._powerConsumptionPerInstruction * 0.001f; // [0x2836480]
 
-        // 从指令舱绑定的电池组扣除本帧消耗的电能（单位 kJ？不，Battery 内部单位见下方说明！）
+        // 从指令舱绑定的电池组扣除本帧消耗的电能（Battery 内部单位待核，见 2.4）
         double fuelToRemove = (double)(this._powerConsumption * Time.deltaTime); // [0x28364A0..0x28364B0]
         this._battery.RemoveFuel(fuelToRemove);                                  // [0x2836514]
     }
 }
 ```
 
-### 2.4 电力消耗精确数学公式与时间倍率耦合特性
+### 2.4 电力消耗公式（单位待核）与时间倍率
 
-在《Juno》燃料系统中，`Battery` 燃料类型内部存储单位为 **千焦耳（$1\text{ Battery unit} = 1\text{ kJ}$? 校核 `n5.xml`：`CommandDisc1` 电池 `amount="180000"` 代表 $180\text{ kJ}$ 还是 $180,000\text{ J}$？）**——结合第一篇物理报告与 `0x2836464` 的常数 `0.001f`（`0x3a83126f`）：
-- `Battery` 资源池 `amount` 在游戏底层以 **`1.0 = 1 kJ`（或 `1 Wh` 换算展示，底层 `RemoveFuel` 直接扣减 `amount`）** 计量；当执行 $N_{\text{exec}} \in [0, 25]$ 条指令时：
+注意：`Battery` 内部存储单位本报告**未确认**。`n5.xml` 中 `CommandDisc1` 电池 `amount="180000"` 究竟对应 180,000 个内部单位、180 kJ 还是其他换算，须以游戏内电池显示与扣减实测为准，不能由 `0x2836464` 处的常数 `0x3a83126f`（`0.001f`）单独推出。以下公式只按内部 `amount` 单位计（`RemoveFuel` 直接扣减 `amount`）；当执行 $N_{\text{exec}} \in [0, 25]$ 条指令时：
   $$P_{\text{vizzy}} = N_{\text{exec}} \cdot c_{\text{inst}} \cdot 10^{-3}$$
   $$\Delta Q_{\text{battery}} = P_{\text{vizzy}} \cdot \Delta t_{\text{Unity}}$$
   以 `n5.xml` 的 `CommandDisc1`（`powerConsumptionPerInstruction = 0.01`）为例：
   - 若脚本处于 `while (true)` 满载状态（每帧打满 $N_{\text{exec}} = 25$ 条指令）：
     $$P_{\text{vizzy}} = 25 \times 0.01 \times 0.001 = 2.5 \times 10^{-4}\;\text{units/s}$$
-  - **两个极其隐蔽的物理/帧率耦合效应**：
-    1. **高刷显示器耗电翻倍**：因为 `executed` 按**渲染帧（`Update`）**跑满 25 条指令，而扣电乘以该渲染帧的 `Time.deltaTime`（$\approx 1/\text{FPS}$）。在 60 FPS 下每秒执行 $25 \times 60 = 1500$ 条指令，但 $\sum \Delta t_{\text{Unity}} = 1\;\text{s}$，每秒扣电恒为 **`2.5e-4`（与满载 FPS 无关！）**！然而如果脚本每秒只执行固定次数（例如 `wait 0.1 seconds`），在更高 FPS 下非满载帧占比变高，单帧瞬时功率读数会随帧率波动。
+  - **两个由上式导出的帧率/时间倍率推论（未做帧率实测）**：
+    1. **满载时每秒扣电与帧率无关（积分意义上）**：因为 `executed` 按**渲染帧（`Update`）**跑满 25 条指令，而扣电乘以该渲染帧的 `Time.deltaTime`（$\approx 1/\text{FPS}$）。在 60 FPS 下每秒执行 $25 \times 60 = 1500$ 条指令，但 $\sum \Delta t_{\text{Unity}} = 1\;\text{s}$，每秒扣电恒为 **`2.5e-4`（与满载 FPS 无关！）**！然而如果脚本每秒只执行固定次数（例如 `wait 0.1 seconds`），在更高 FPS 下非满载帧占比变高，单帧瞬时功率读数会随帧率波动。
     2. **物理加速（Physics Warp $2\times/4\times$）省电效应**：`Process.Update` 接收的是乘过时间加速倍率的 `frame.DeltaTimeWorld`，而 `_battery.RemoveFuel` 乘的却是 `UnityEngine.Time.deltaTime`（`0x28364A0`，仅受 `Time.timeScale` 影响）。
 
-### 2.5 【重大逆向发现 #1】跨载具广播耗电（`broadcastPowerConsumptionPerByte`）被覆写清零的引擎级 Bug
+### 2.5 跨载具广播耗电（`broadcastPowerConsumptionPerByte`）的候选缺陷：累加后字段被覆写
 
-对比 `FlightProgramScript.BroadcastMessage`（RVA `0x2834730`）与 `FlightUpdate`（RVA `0x2836480`）的 ARM32 机器码，我们抓到了一个**100% 实锤的原版代码级 Bug**：
+对比 `FlightProgramScript.BroadcastMessage`（RVA `0x2834730`）与 `FlightUpdate`（RVA `0x2836480`）的 ARM32 机器码，我们发现一个**候选代码缺陷（字段覆写疑似使广播累加失效）**：
 
-1. 当某线程在 `_process.Update(...)` 内部执行 `broadcast [msg] with data [data] to craft`（`BroadcastScope.AllCrafts = 2`）时，`BroadcastMessage` 在 `0x2834764 .. 0x28347CC` 执行了精确的字节数功率累加：
+1. 当某线程在 `_process.Update(...)` 内部执行 `broadcast [msg] with data [data] to craft`（`BroadcastScope.AllCrafts = 2`）时，`BroadcastMessage` 在 `0x2834764 .. 0x28347CC` 执行了按字符数计得的功率累加（消息名与文本数据长度，见下）：
    ```arm
    ; FlightProgramScript.BroadcastMessage @ 0x2834790..0x28347CC
    0x2834790: ldr      r7, [r5, #8]          ; r7 = messageName.Length (UTF-16 字符数)
@@ -198,20 +202,20 @@ public void FlightUpdate(in FlightFrameData frame)
    0x283647c: vmul.f32     s0, s0, s2        ; s0 *= 0.001f
    0x2836480: vstr         s0, [r4, #0x5c]   ; <-- 直接用 vstr 覆写了 [r4, #0x5c]，而非 vadd.f32！
    ```
-3. **逆向结论**：程序员在 `BroadcastMessage` 中精心编写了按字符数计费的广播电耗累加到 `_powerConsumption`，却在 `FlightUpdate` 结算时误写了 `=` 而非 `+=`（且若 `_powerConsumptionPerInstruction == 0f` 则连 `RemoveFuel` 分支都不会进入）。因此**在当前版本引擎中，`broadcastPowerConsumptionPerByte="0.1"` 完全失效——哪怕单帧向全太阳系广播 100 KB 文本，额外广播电耗也恒为 `0`**！
+3. **逆向结论**：就所列机器码看，`BroadcastMessage` 把按字符数计得的广播电耗累加进 `_powerConsumption`，随后 `FlightUpdate` 结算时直接覆写同一字段（且若 `_powerConsumptionPerInstruction == 0f` 则不进入 `RemoveFuel` 分支）。若该字段只用于本帧结算，则广播累加不会影响扣电；是否为编程疏误、或该字段另有显示用途，仅凭汇编不能断定，须以游戏内功率读数与扣电实测确认。以下关于「失效」的结论均指所分析构建中的这条结算路径，不作跨版本断言。
 
 ---
 
-## 3. 协程多线程调度器（`Process` / `Thread`）与指令时间片轮转算法
+## 3. 单线程协作式调度器（`Process` / `Thread`）与指令时间片轮转算法
 
 Vizzy 并不使用 OS 线程或 C# `IEnumerator` 协程，而是在 `ModApi.Craft.Program.Process`（TD `6908`）中手写了一套基于指令指针（IP）和显式栈的**确定性协作式多任务虚拟机**。
 
-### 3.1 双级线程队列与 50 线程硬上限
+### 3.1 双级 VM 线程队列与线程上限（数值见 §2.1 表后注，待核）
 
 `Process` 维护两个容量上限均为 `_maxThreads = 50` 的列表：
 1. **`_newThreadContexts`（`List<ThreadContext>`，偏移 `+0x14`）**：待启动缓冲池。
    - 在 `FlightStart` 或任意运行期事件（碰撞、收到广播消息等）触发时，`Process.CreateThread(ProgramInstruction entry)`（RVA `0x1BB3600`）先检查 `_newThreadContexts.Count < _maxThreads`（50）。若已达 50，返回 `null`，`ProgramEventHandler.CreateThread`（`0x1BB6814`）打印警告并**直接丢弃该事件**。
-   - 注意：**同帧内由 `BroadcastMessageInstruction` 触发的新线程只进入 `_newThreadContexts`，绝不会在当前 `Process.Update` 帧立即抢占执行，必须等到下一渲染帧开头才会被激活**！
+   - 注意：**同帧内由 `BroadcastMessageInstruction` 触发的新线程只进入 `_newThreadContexts`，据该重构不会在当前 `Process.Update` 帧立即执行，必须等到下一渲染帧开头才会被激活**！
 2. **`_threads`（`List<Thread>`，偏移 `+0x20`）**：活跃运行池。
    - 每次 `Process.Update` 开头调用 `StartNewThreads()`（RVA `0x1BB5840`）：当 `_newThreadContexts.Count > 0 && _threads.Count < 50` 时，逐个取出队首（`RemoveAt(0)`，FIFO 顺序）封装为 `new Thread(ctx)` 追加到 `_threads` 末尾。若活跃线程已满 50 个，多余的新线程会滞留在 `_newThreadContexts` 中排队，直到有旧线程结束腾出槽位。
 
@@ -274,7 +278,7 @@ public int Update(double deltaTime, int maxInstructions) // maxInstructions = 25
 }
 ```
 
-### 3.3 【重大逆向发现 #2】高负载死循环导致的 `WaitSeconds` 计时器“时间膨胀”效应
+### 3.3 高负载下 `WaitSeconds` 计时器与帧调度的耦合（由调度模型推导）
 
 仔细观察上方 `[0x1BB5A04]` 与轮转循环交互，会推导出一个在实战制导脚本中极易踩中的深层机制：
 1. **25 条指令预算是整个 `FlightProgram` 所有线程共享的总盘子，而非每线程 25 条**。
@@ -282,16 +286,16 @@ public int Update(double deltaTime, int maxInstructions) // maxInstructions = 25
    - **第 1 帧**（$\Delta t_1 = 0.016\text{ s}$）：游标从 $T_0$ 开始，$T_0$ 一口气吃光全部 25 条指令配额（`remaining == 0`），循环立刻退出，保存 `_startThreadIndex = 1`；**本帧 $T_1$ 根本没被访问到！**
    - **第 2 帧**（$\Delta t_2 = 0.016\text{ s}$）：游标从 `_startThreadIndex = 1`（即 $T_1$）开始！给 $T_1$ 赋 `Context.DeltaTime = 0.016`，执行 `WaitSecondsInstruction`（消耗 1 条配额，计时器仅累加了第 2 帧的 `0.016s`，**第 1 帧流逝的 `0.016s` 永远丢失了！**），随后 $T_1$ 返回 `Wait`，剩下的 24 条配额又被 $T_0$ 吃光，游标停在 `_startThreadIndex = 1` 还是 `0`？看代码：当 $T_0$ 在 `curIdx = 0` 把剩下的 24 条配额耗尽时，`status == Continue`（非 `Complete`），仍会执行 `else { curIdx = (0 + 1) % 2 = 1; }`！
    - 若存在 **$K$ 个不带 `wait` 的计算密集型线程**同时抢占配额，则 `WaitSeconds` 线程每 $K$ 帧才会被轮转到 1 次，其内部累加器漏掉了 $(K-1)/K$ 的真实物理时间，导致 **`wait 1 seconds` 实际耗时膨胀为约 $K$ 秒**！
-   - **推论**：在任何后台监控 `while (true)` 循环末尾，哪怕写一句 `wait 0 seconds` 主动交出控制权（消耗 1 条指令返回 `Wait`），也能让同帧剩余的 24 条指令立刻让渡给其他协程，彻底消除计时器时间膨胀。
+   - **推论**：在任何后台监控 `while (true)` 循环末尾，哪怕写一句 `wait 0 seconds` 主动交出控制权（消耗 1 条指令返回 `Wait`），则可把同帧剩余配额让给其他线程，缓解该计时耦合（推论，未实测）。
 
 ### 3.4 单步执行机（`Thread.ProcessNext`）与单线程异常隔离
 
 反汇编 `Thread.ProcessNext(out int executedInstructions)`（RVA `0x1BB5C10 .. 0x1BB6140`）揭示了指令推进、块尾自动弹栈与异常隔离的底层细节：
 
 1. **指令计费规则（`0x1BB5F3C`）**：
-   - 执行前比较 `_currentInstruction.Style == "comment"`（`CommentInstruction`）：**注释块计费为 `0` 条指令**（一帧内可瞬间跳过任意多条注释）。
+   - 执行前比较 `_currentInstruction.Style == "comment"`（`CommentInstruction`）：**注释块计费为 `0` 条指令**（一帧内可跳过任意多条注释；注：Funk 手册 §9.2 记载相反（称计 1 条），须按 `ProcessNext` 的计数点核对，本说待核）。
    - **其余全部 26 种 `ProgramInstruction` 每次调用 `Execute(context)` 均严格计费 `1` 条指令**——包括处于等待中的 `WaitSeconds` / `WaitUntil` 每帧轮询一次也消耗 `1` 条指令配额！
-2. **块尾零开销自动弹栈（`0x1BB5DF4 .. 0x1BB5F18`）**：
+2. **块尾自动弹栈（不计 Vizzy 指令配额；仍有普通函数调用成本）（`0x1BB5DF4 .. 0x1BB5F18`）**：
    - 当某分支（如 `If` 块体、`While` 循环体或 `CustomInstruction` 函数体）执行完最后一条子指令，其 `.Next` 返回 `null` 时，`ProcessNext` 进入紧凑 `while (_currentInstruction == null && CallStack.Count > 0)` 循环：连续调用 `PopStackFrame()` 并将栈帧保存的 `ReturnInstruction` 赋给 `_currentInstruction`。
    - **弹栈动作本身消耗 `0` 条指令配额**！例如跳出 10 层嵌套 `if` 块到达后续语句，在同一单步末尾瞬间完成。若栈已弹空仍为 `null`，返回 `ThreadStepResult.Complete (2)` 销毁线程。
 3. **线程级崩溃隔离（`0x1BB5FB0 .. 0x1BB612C`）**：
@@ -323,9 +327,9 @@ Vizzy 没有区分“函数调用栈”和“块级控制流栈”，而是用�
 
 > **工程推论**：因为 `If` 和 `Loop` 也压 `CallStack`，若你在 5 层嵌套 `while`/`if` 内递归调用自定义表达式，实际可用递归深度为 $100 - 1(\text{根帧}) - 5(\text{控制流帧}) = 94$ 层；一旦 `CallStack.Count >= 100`（`0x1BC144C`），立即抛出 `ProgramException("Call stack size exceeded...")` 终止当前线程。
 
-### 4.2 【重大逆向发现 #3】Vizzy 局部变量采用“动态作用域（Dynamic Scoping）”而非词法作用域！
+### 4.2 Vizzy 局部变量采用“动态作用域（Dynamic Scoping）”而非词法作用域
 
-绝大多数现代语言（C/Python/Lua/JS）均采用词法作用域（函数只能访问自身局部变量与全局变量，绝不可能读写调用者的局部变量）。然而反汇编 `ThreadContext.GetLocalVariable(string name)`（RVA `0x1BC16F0 .. 0x1BC17A0`）揭示了截然不同的实现：
+绝大多数现代语言（C/Python/Lua/JS）均采用词法作用域（函数只能访问自身局部变量与全局变量，不能读写调用者的局部变量）。然而反汇编 `ThreadContext.GetLocalVariable(string name)`（RVA `0x1BC16F0 .. 0x1BC17A0`）揭示了截然不同的实现：
 
 ```csharp
 // RVA: 0x1BC16F0 — 逆向还原自 ARM32 机器码
@@ -352,7 +356,7 @@ public Variable GetLocalVariable(string name)
 - **附：计算型变量名的动态全局反射特性（`0x1BCCC20 .. 0x1BCCD08`）**：  
   在 `SetVariableInstruction.Execute` 中，如果左值槽位放入的不是 `VariableExpression` 积木，而是任意字符串表达式（例如 `join "stage_dv_" [stageIndex]`），引擎会动态计算该字符串并在 **`Process.Variables`（全局变量表）** 中按名字查找或自动创建该全局变量并赋值！这相当于原生的动态字典/哈希表能力。
 
-### 4.3 `CallCustomInstruction` 与 `CallCustomExpression` 的求值顺序与零配额加速机制
+### 4.3 `CallCustomInstruction` 与 `CallCustomExpression` 的求值顺序与配额计费
 
 对比 `CallCustomInstruction.Execute`（RVA `0x1BC2830 .. 0x1BC2D60`）与 `CallCustomExpression.Evaluate`（RVA `0x1BCEB8C .. 0x1BCF150`）：
 
@@ -416,7 +420,7 @@ Offset  Size  Type                          Field Name
 - 当 `src` 为 `Bool`、`Number`、`Text`、`Vector` 时：按值拷贝对应的标量/结构体字段。
 - **当 `src` 为 `List (1)` 时**：拷贝的是底层 `List<ExpressionListItem>` 的**托管对象引用指针**！因此把列表变量 `A` 赋给 `B`（`set B to A`）或传入自定义指令参数后，对 `B` 执行 `add / insert / set / remove / clear` **会同步原地修改列表 `A`**（引用语义）。
 
-### 5.4 AST 节点 `_result` 原地复用与【重大逆向发现 #4】`letter [i] of [text]` 越界脏读缓存 Bug
+### 5.4 AST 节点 `_result` 原地复用与 `letter [i] of [text]` 的越界残留问题
 
 为了避免每帧产生 GC 垃圾，几乎所有 `ProgramExpression` 子类都在对象字段 `+0x20` 或 `+0x24` 处持有一个单例 `private ExpressionResult _result`，每次 `Evaluate` 时原地改写 `this._result` 并将其引用返回。**全系统仅有两处例外会 `new ExpressionResult()`**：
 1. `CustomExpression.Evaluate`（`0x1BCF1B0`）：防止自定义表达式递归调用自身时内层覆盖外层的返回值。
@@ -445,9 +449,9 @@ Offset  Size  Type                          Field Name
 
 ---
 
-## 6. 全量 27 条指令与 18 类表达式的底层执行语义精解
+## 6. 27 条指令与 18 类表达式的重构语义汇总
 
-### 6.1 控制流与延时指令精确语义（那些官方文档从未说明的底层细节）
+### 6.1 控制流与延时指令的重构语义
 
 #### （1）分支链：`IfInstruction`（`0x1BC67B8`）与 `ElseIfInstruction`（`0x1BC3784`）
 - `ElseIf`（`else` 实际就是不带条件或条件恒真的 `ElseIfInstruction` 变体）在 AST 中存储为顶层 `IfInstruction` 的兄弟/附属链，而整条 `if - else if - else` 块之后的下一条语句挂在 `IfInstruction.Next`。
@@ -482,7 +486,7 @@ Offset  Size  Type                          Field Name
 
 ### 6.2 算术、比较、布尔、字符串与列表表达式的底层特异点
 
-#### （1）【重大逆向发现 #5】除零安全归零保护与 `random` 单精度截断（`BinaryOperatorExpression` @ `0x1BCE55C`）
+#### （1）除零归零处理与 `random` 的单精度截断（`BinaryOperatorExpression` @ `0x1BCE55C`）
 通过对数值与向量二元算子全分支的反汇编验证：
 1. **全局除零归零保护**：
    - 标量除法 `a / b`（`0x1BCE89C`）与取模 `a % b`（`0x1BCE818`，底层调用 C `fmod(double, double)`）：先执行 `vcmp.f64 d9, #0`；**当除数 `b == 0.0` 时，直接跳过除法指令返回 `0.0`**（绝不会产生 `Infinity`、`NaN` 或 `DivideByZeroException`）！
@@ -499,15 +503,15 @@ Offset  Size  Type                          Field Name
    因此当随机区间超过 $2^{24} \approx 1.677 \times 10^7$ 时，低位有效数字会被 `float32` 尾数截断。
 3. **多态向量/标量路由规则（`0x1BCDDEC`）**：
    - 当左值或右值满足 `IsVectorOrVectorAsText`（即 `Vector` 类型，或形如 `"(1, 2, 3)"` 的 `Text` 字符串！）时，自动路由到 `EvaluateAsVectors`（支持 `vec + vec`、`vec - vec`、`vec * scalar`、`scalar * vec`、`vec / scalar`）；否则路由到 `EvaluateAsNumbers`。
-   - 注意：`atan2` 在二元算子中参数顺序为 `atan2(lhs, rhs)` $\to$ `Mathd.Atan2(y=lhs, x=rhs)`，且 Vizzy 所有三角函数（`sin/cos/tan/asin/acos/atan/atan2` 及向量夹角 `angle`）? **等一下，校验弧度制 vs 角度制**：`Mathd.Atan2` 返回弧度还是角度？在 `MathFunctionExpression` 中存在独立的 `rad2deg` / `deg2rad` 算子，底层 `Math` / `Mathd` 标准三角函数以**弧度（rad）**还是**角度（deg）**运算，可在 Funk 或实机一目了然（Vizzy 标准块提供 `sin/cos` 默认按弧度或角度转换器配套使用，而 Funk 引擎内置 `sind/cosd` 与 `sin/cos`）。
+   - 注意：`atan2` 的参数顺序据重构为 `atan2(lhs, rhs)` → `Mathd.Atan2(y=lhs, x=rhs)`。**单位未确认**：本报告未核实 Vizzy 的 `sin/cos/.../atan2` 及向量 `angle` 以弧度还是角度运算（存在 `rad2deg`/`deg2rad` 算子并不能单独证明默认单位），Funk 侧 `sin/cos` 与 `sind/cosd` 的区别亦须实测。引用这些结果时应以游戏内最小测试（输入已知角度/弧度值）为准，本报告不预设单位。
 
-#### （2）【重大逆向发现 #6】比较算子 `ComparisonExpression`（运行时 `_op`：`=`, `<`, `>`, `<=`, `>=`）的纯数值比较陷阱
-完整反汇编 `ComparisonExpression.Evaluate`（RVA `0x1BCF4B0 .. 0x1BCF6E8`，全函数共 616 字节，无任何其他隐藏分支）暴露了一个底层事实：
+#### （2）比较算子 `ComparisonExpression`（运行时 `_op`：`=`, `<`, `>`, `<=`, `>=`）的纯数值比较
+`ComparisonExpression.Evaluate` 的重构（RVA `0x1BCF4B0 .. 0x1BCF6E8`）显示如下行为：
 
 > **重要 XML 序列化勘误（由 `AutoOrbit.xml` / `G5.xml` 对照确认）**：上面的符号是 C# 运行时内部 `_op`，不等于 Vizzy XML 的 `Comparison@op` 字符串。XML 必须写 `=`、`l`、`g`、`le`、`ge`；写成 `&lt;`、`&gt;`、`&lt;=`、`&gt;=` 虽然仍是合法 XML，却不是这些比较积木的有效序列化枚举。
 
 ```csharp
-// RVA: 0x1BCF4B0 — 100% 忠实还原自 0x1BCF518..0x1BCF6E8 机器码！
+// RVA: 0x1BCF4B0 — 以下为根据 0x1BCF518..0x1BCF6E8 机器码的重构（注释为推断，非原始源码）
 public override ExpressionResult Evaluate(IThreadContext context)
 {
     double a = base.GetExpression(0).Evaluate(context).NumberValue; // [0x1BCF560] 无条件转为 double！
@@ -525,13 +529,13 @@ public override ExpressionResult Evaluate(IThreadContext context)
 }
 ```
 
-**这一逆向结论解释了无数 Vizzy 玩家的“灵异 Bug”**：
+**若 `NumberValue` 的转换如上所述，则可以解释一类看似异常的行为**（非数字文本、向量向 double 的转换细节仍须实测确认）：
 1. **`"="` 积木在 `ComparisonExpression` 下只能比较数值，无法正确比较两个非数字字符串或两个同模不同向的向量！**
    - 如果你写 `"Apollo" = "Soyuz"`：两边调用 `.NumberValue` 解析失败**双双变成 `0.0`**，随后 `0.0 == 0.0` 返回 **`true`**！！
    - 如果你写 `(1, 0, 0) = (0, 1, 0)`：两边调用 `.NumberValue` 求出向量模长**双双变成 `1.0`**，随后 `1.0 == 1.0` 返回 **`true`**！！
 2. **如何在 Vizzy 中安全比较字符串或向量相等？**
-   - **字符串相等正道**：使用 `([A] contains [B]) and ((length of [A]) = (length of [B]))`（注意 `StringOperatorExpression.EvaluateContainsOp` @ `0x1BDA4A0` 内部对两边调用了 `.ToLower()`，为大小写不敏感匹配），或者使用 **`EvaluationExpression`（Funk `evaluate` 块）**！
-   - **向量相等正道**：使用 `(length of ([v1] - [v2])) < 0.000001`（或 `([v1] dist [v2]) = 0`）！
+   - **一种字符串相等做法**：使用 `([A] contains [B]) and ((length of [A]) = (length of [B]))`（注意 `StringOperatorExpression.EvaluateContainsOp` @ `0x1BDA4A0` 内部对两边调用了 `.ToLower()`，为大小写不敏感匹配），或者使用 **`EvaluationExpression`（Funk `evaluate` 块）**！
+   - **一种向量相等做法**：使用 `(length of ([v1] - [v2])) < 0.000001`（或 `([v1] dist [v2]) = 0`）！
 
 #### （3）逻辑短路的不对称性：`and / or` 不短路 vs `if-then-else` 表达式短路
 - **`BoolOperatorExpression`（`[A] and [B]` / `[A] or [B]`，RVA `0x1BCEA10`）**：**完全不短路（Eager Evaluation）**！在判断 `_op` 之前，`0x1BCEA5C` 和 `0x1BCEA88` 已经把左右两个子表达式全部求值完毕。若右值包含带副作用的自定义表达式，即使左值为 `false`（对于 `and`），右值依然会被执行！
@@ -539,7 +543,7 @@ public override ExpressionResult Evaluate(IThreadContext context)
 
 #### （4）全系统 1-Based（从 1 开始）索引与边界宽容规则汇总
 
-| 操作模块 | 具体算子 | 索引基准 | 越界/特殊参数行为（经汇编逐条核实） |
+| 操作模块 | 具体算子 | 索引基准 | 越界/特殊参数行为（按所列重构） |
 | :--- | :--- | :---: | :--- |
 | **字符串 `StringOperator`** | `letter [i] of [s]` | **1-based** | 截断取整 `(int)i`；**越界存在脏读 `_result` 缓存 Bug**（见 5.4 节） |
 | **字符串 `StringOperator`** | `letters [i] to [j] of [s]` (`substring`) | **1-based 闭区间 `[i, j]`** | 特判：当 **`j == 0`** 时自动替换为 **`j = s.Length`**（取到末尾，`0x1BDAF30`）！起点/终点自动钳制到 `[0, s.Length]`，越界安全返回 `""`，绝不抛异常 |
@@ -556,9 +560,9 @@ public override ExpressionResult Evaluate(IThreadContext context)
 | # | 类名 | TypeDef | `Execute` RVA | 核心功能与底层行为摘要 |
 | :-: | :--- | :---: | :---: | :--- |
 | 1 | `EventInstruction` | `6939` | `0x1BC3840` | 6 类事件入口头节点，直接返回 `this.Next` |
-| 2 | `CommentInstruction` | `6934` | `0x1BC2D60` | 注释块，`Style == "comment"`，**唯一 `0` 配额消耗指令** |
+| 2 | `CommentInstruction` | `6934` | `0x1BC2D60` | 注释块，`Style == "comment"`，**报告称 `0` 配额消耗（与 Funk 手册 §9.2 不一致，待核）** |
 | 3 | `WaitSecondsInstruction` | `6969` | `0x1BCD630` | 按 `DeltaTimeWorld` 累加等待；`wait 0` 强制让出 1 帧，跨帧满点当帧续跑 |
-| 4 | `WaitUntilInstruction` | `6970` | `0x1BCD948` | 条件真则当帧零延迟通过；假则每帧消耗 1 条配额轮询挂起 |
+| 4 | `WaitUntilInstruction` | `6970` | `0x1BCD948` | 条件真则在当前帧通过；假则每帧消耗 1 条配额轮询挂起 |
 | 5 | `IfInstruction` | `6941` | `0x1BC67B8` | 条件分支头，真则压栈进入子块，假则跳向 `ElseIf` 链或 `Next` |
 | 6 | `ElseIfInstruction` | `6938` | `0x1BC3784` | 承载 `else if` 与 `else` 分支 |
 | 7 | `RepeatInstruction` | `6950` | `0x1BC68A0` | 定次循环，每轮重算 `(int)limit` |
@@ -637,7 +641,7 @@ public override ExpressionResult Evaluate(IThreadContext context)
 
 ### 7.3 并发重入风险（无互斥锁设计！）
 
-在 `ProgramEventHandler.OnReceiveMessage`（`0x1BB791C .. 0x1BB7B00`）中，**完全没有任何“检查同一 `<Event>` 是否已有线程正在运行”的互斥锁逻辑**！
+在 `ProgramEventHandler.OnReceiveMessage`（`0x1BB791C .. 0x1BB7B00`）所列范围内未见「检查同一 `<Event>` 是否已有线程运行」的互斥逻辑（其他路径是否另有保护未核）。
 - **高危场景**：如果你写了一个 `Receive message "BurnControl"` 事件块，内部包含一个持续 10 秒的闭环控制循环（或 `wait 5 seconds`），而发送端每帧广播一次 `"BurnControl"`：
   1. 前 50 帧内，**每一帧都会从同一个 `<Event>` 积木孵化出一条全新的并发线程**！50 条线程同时篡改油门和姿态，且瞬间把 25 条/帧的指令配额瓜分殆尽（每条线程每 2 帧才能跑 1 条指令）。
   2. 第 51 帧起，`_threads.Count` 撞上 `_maxThreads = 50` 天花板，后续所有事件（包括分级、碰撞、其他消息）全部报错丢弃！
@@ -649,7 +653,7 @@ public override ExpressionResult Evaluate(IThreadContext context)
 
 ### 8.1 三大核心坐标系及其底层变换链路（`CraftService` @ `0x22B9A90 .. 0x22BB55C`）
 
-Vizzy 中的三维向量（`Vector3d`）在物理上分属三套截然不同的参考系，混用坐标系是制导算法发散的首要原因：
+按本报告的重构，Vizzy 的三维向量分属三套参考系；混用坐标系可能是制导误差的一个来源（本文未对具体发散案例作归因实测）：
 
 1. **PCI 坐标系（Planet-Centered Inertial，天体中心惯性系）**：
    - **原点**：当前引力影响球（SOI）中心天体的质心。
@@ -670,16 +674,16 @@ Vizzy 中的三维向量（`Vector3d`）在物理上分属三套截然不同的�
 - **`SetCraftInputInstruction.Execute`（`0x1BC8ABC`）**：将表达式双精度结果降转为 `float32`（`vcvt.f32.f64`），通过委托写入 `ICraftInputs`（`Pitch`, `Yaw`, `Roll`, `Throttle`, `Brake`, `TranslateForward/Right/Up`, `Slider1..4`）。游戏导出的 Vizzy XML 节点名为 `<SetInput input="throttle" id="…" style="set-input">…</SetInput>`；该节点与内部 CLR 类型名不同。输入值在底层控制律中按 $[-1, 1]$（油门/刹车 $[0, 1]$，若开启双向油门/滑块则为 $[-1, 1]$）钳制，且**持久保持该设定值直到脚本再次修改或玩家手动接管**。
 - **`LockNavSphereInstruction.Execute`（`0x1BC3D80`）**：直接驱动当前指令舱自动驾驶仪（`INavSphere`），支持 7 种目标模式枚举分派（`0x1BC4060` 跳转表：`None/Unlock`, `Direction` 指定 Pitch/Heading, `Prograde`, `Retrograde`, `Target`, `BurnNode`, `Current`），其底层双通道姿态 PID 控制器增益可通过 `pid-pitch` / `pid-roll` 属性在运行期实时整定（`SetPidGainsPitch` / `SetPidGainsRoll` @ `0x22BE4B4`）。
 
-### 8.3 Vizzy 与 Funk 表达式引擎 / `InputController` 的双向无缝桥接
+### 8.3 Vizzy 与 Funk 表达式引擎 / `InputController` 的双向调用路径
 
-这是《Juno》高级玩家实现**“单帧零延迟微积分与硬件级舵面混控”**的核心秘密通道，逆向 `EvaluationExpression.Evaluate`（RVA `0x1BD0600`）与 `CraftService.<GetInputExpression>`（RVA `0x22C0634`）彻底查明了其双向机制：
+下面两节描述两个方向的表达式求值路径（在 Vizzy 内调用 Funk、以及在部件输入中读取 Vizzy 变量）。以下机制据 `EvaluationExpression.Evaluate`（RVA `0x1BD0600`）与 `CraftService.<GetInputExpression>`（RVA `0x22C0634`）的反汇编重构；这些都是主线程上顺序执行的普通函数调用，不涉及硬件加速或并行执行，也不存在有保证的「零延迟」：
 
 #### 方向一：在 Vizzy 内部调用 Funk 引擎（`evaluate [expression]` 积木，`EvaluationExpression`）
 1. `EvaluationExpression` 内部持有两个关键缓存字段：`private Delegate _compiledDelegate`（`+0x20`）与 `private string _lastExpression`（`+0x34`）。
 2. 执行时先算出槽位字符串 `exprText`：
    - **编译缓存命中（`exprText == _lastExpression`，`0x1BD06CC`）**：**跳过词法/语法分析，直接 `DynamicInvoke` 之前编译好的强类型委托**（`Func<double>`、`Func<Vector3d>`、`Func<bool>` 或 `Func<string>`）！
    - **缓存未命中**：若已有旧委托先调用 `ReleaseInputExpression` 释放，再调用 `CraftService.GetInputExpression(exprText)` 将 Funk 表达式编译成原生 C# 表达式树委托并缓存到 `_compiledDelegate`。
-3. **性能核武器**：如果你把固定公式写成常量字符串塞进 `evaluate "..."`，它只在第 1 次执行时编译一次，此后每帧仅以 **1 条 Vizzy 指令配额**的代价就能执行任意复杂的 Funk 数学公式，同时直接读取当前 Vizzy 的全局变量！**切忌在 `evaluate` 里用 `join` 拼接每帧变化的数值字符串**（例如 `join "sin(" [angle] ")"`），否则每帧都会导致 `_lastExpression` 失配，触发灾难性的实时语法重编译与 GC 卡顿！直接写 `evaluate "sin(angle)"` 让 Funk 通过变量 Token 读取 Vizzy 变量 `angle` 才是零重编译的正道！
+3. **一项性能优化**：把固定公式写成常量字符串放进 `evaluate "..."` 时，文本不变可命中缓存（`exprText == _lastExpression`），避免重复解析；Vizzy 配额只按宿主指令计 1 条，但 Funk 求值本身仍消耗 CPU 时间。**避免在 `evaluate` 里用 `join` 拼接每帧变化的数值字符串**（例如 `join "sin(" [angle] ")"`），否则文本变化会使缓存失配并触发重新解析，可能增加帧开销；直接写 `evaluate "sin(angle)"` 让 Funk 通过变量 Token 读取 Vizzy 变量 `angle`，可在文本不变时保持缓存命中。
 
 #### 方向二：在部件 `InputController`（活塞、铰链、转子、舵面、万向节输入栏）中直接读取 Vizzy 变量！
 当部件修饰器（如 `InputControllerScript`，以物理帧/每帧频率运行，**完全不受 Vizzy 25 条/帧配额限制**！）的 `input` 属性填写了非标准轴名时，Funk 解析器触发 `Context.VariableResolve` 回调进入 `CraftService.<GetInputExpression>g__CustomResolve|54_0`（RVA `0x22C0634`）：
@@ -727,16 +731,16 @@ Vizzy 中的三维向量（`Vector3d`）在物理上分属三套截然不同的�
 
 ---
 
-### 9.2 高频制导 / 回收控制（PEG / 悬停自杀点火）八大实战黄金铁律
+### 9.2 高频制导 / 回收控制的经验建议（未在本样本上逐条验证）
 
-基于本次 `libil2cpp.so` 全量机器码逆向，总结出一份可直接指导高阶制导律编写的底层工程规范：
+基于对本次 `libil2cpp.so` 转储的分析，总结如下工程建议（各条适用范围以正文限定为准）：
 
-1. **打破“每帧 25 条指令”枷锁的两大合法外挂**：
+1. **在单个表达式/指令内执行多次求值的两种途径**（技术上绕过配额计数是否符合具体场景规则，须自行确认，不能因为能做就称为合法）：
    - **方法 A（纯 Vizzy 原生）**：将矩阵乘法、四元数/罗德里格旋转、开普勒方程牛顿迭代、大气阻力积分封装进 **`CustomExpression`（自定义表达式）**！因为 `CallCustomExpression` 在单次 `Evaluate` 内同步压栈算完，**无论内部多复杂都只算宿主语句那 `1` 条指令配额**，单帧吞吐量可提升数十倍！
    - **方法 B（Funk 编译委托 + `InputController` 下沉）**：将高频姿态角速率阻尼环或矢量发动机摆角解算直接写在部件 `InputController` 的 Funk 栏位（通过 `VarName` / `v:VecVarName` 读取 Vizzy 慢速制导环算出的期望姿态），或使用常量字符串的 `evaluate "..."` 积木利用 `_compiledDelegate` 编译缓存。
 2. **严禁在 `evaluate` 积木槽位里动态拼接数字字符串**：永远把变化量放进 Vizzy 全局变量让 Funk 按名字引用，保证 `_lastExpression` 字符串恒定不变，命中委托缓存实现零 GC。
 3. **多协程并行时，计算循环务必加 `wait 0 seconds`**：避免单个忙等线程吃光 25 条共享配额，导致其他线程的 `WaitSeconds` 因漏接帧 `DeltaTime` 而发生严重的时间膨胀。
-4. **永远不要用 `=` 积木比较字符串或三维向量**：`ComparisonExpression` 会先把两边强转为 `double`（非数字文本全变 `0.0` 恒相等，向量全变模长）！向量判等请用 `(vecA dist vecB) < 1e-6`，字符串判等请结合 `contains` + `length` 或用 Funk `evaluate`。
+4. **不要用 `=` 积木比较字符串或三维向量**（按上方重构，两边会先转 double）：`ComparisonExpression` 会先把两边强转为 `double`（非数字文本全变 `0.0` 恒相等，向量全变模长）！向量判等请用 `(vecA dist vecB) < 1e-6`，字符串判等请结合 `contains` + `length` 或用 Funk `evaluate`。
 5. **警惕 `for` 循环终点的 `int32` 截断**：`for i from A to B by S` 会将终点 `B` 强行向零截断为整数 `(int)B`！若需要小数上限循环（如从 `0.0` 扫到 `0.8` 步长 `0.1`），请一律改用 `while` 循环或对整数下标缩放 `i * 0.1`。
 6. **避免使用 `letter [i] of [s]` 处理可能越界的下标**：因其越界不刷空 `_result` 会读出上一次残留的脏字符，一律改用 `letters [i] to [i] of [s]`。
 7. **带 `wait` 的事件监听块（尤其是 `ReceiveMessage` 和 `PartCollision`）必须手写全局布尔互斥锁**：防止高频事件触发孵化出多达 50 个重入线程撑爆线程池。
