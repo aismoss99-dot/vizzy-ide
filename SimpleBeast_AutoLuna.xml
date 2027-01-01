@@ -218,27 +218,36 @@
       <CraftProperty property="Orbit.Planet" style="prop-orbit" />
     </Planet>
   </SetVariable>
-  <DisplayMessage id="1406" style="display">
-    <Constant text="Luna auto-land armed. Requires landing engines activated and landing legs in group 8." style="comment-text" canReplace="false" />
+  <Comment style="comment" id="1406">
+    <Constant text="---- activate the descent propulsion system (throttleable, stage 11) by part name ----" style="comment-text" canReplace="false" />
+  </Comment>
+  <SetCraftProperty property="Part.SetActivated" id="1407" style="set-part">
+    <CraftProperty property="Part.NameToID" style="part-id">
+      <Constant text="Descent Propulsion System" />
+    </CraftProperty>
+    <Constant style="true" bool="true" />
+  </SetCraftProperty>
+  <DisplayMessage id="1408" style="display">
+    <Constant text="Luna auto-land armed. Descent Propulsion System activated; landing legs on group 8." style="comment-text" canReplace="false" />
     <Constant number="6" />
   </DisplayMessage>
-  <Comment style="comment" id="1407">
+  <Comment style="comment" id="1409">
     <Constant text="---- phase A: deorbit burn if periapsis is above target ----" style="comment-text" canReplace="false" />
   </Comment>
-  <If id="1415" style="if">
+  <If id="1417" style="if">
     <Comparison op="g" style="op-gt">
       <CraftProperty property="Orbit.Periapsis" style="prop-orbit" />
       <Variable list="false" local="false" variableName="pTgtPe" />
     </Comparison>
     <Instructions>
-      <LockNavSphere indicatorType="Retrograde" style="lock-nav-sphere" id="1408" />
-      <WaitSeconds id="1409" style="wait-seconds">
+      <LockNavSphere indicatorType="Retrograde" style="lock-nav-sphere" id="1410" />
+      <WaitSeconds id="1411" style="wait-seconds">
         <Constant number="10" />
       </WaitSeconds>
-      <SetInput input="throttle" style="set-input" id="1410">
+      <SetInput input="throttle" style="set-input" id="1412">
         <Constant number="1" />
       </SetInput>
-      <While id="1412" style="while">
+      <While id="1414" style="while">
         <BoolOp op="and" style="op-and">
           <Comparison op="g" style="op-gt">
             <CraftProperty property="Orbit.Periapsis" style="prop-orbit" />
@@ -250,32 +259,32 @@
           </Comparison>
         </BoolOp>
         <Instructions>
-          <WaitSeconds id="1411" style="wait-seconds">
+          <WaitSeconds id="1413" style="wait-seconds">
             <Variable list="false" local="false" variableName="pDt" />
           </WaitSeconds>
         </Instructions>
       </While>
-      <SetInput input="throttle" style="set-input" id="1413">
+      <SetInput input="throttle" style="set-input" id="1415">
         <Constant number="0" />
       </SetInput>
-      <DisplayMessage id="1414" style="display">
+      <DisplayMessage id="1416" style="display">
         <Constant text="Deorbit burn complete." style="comment-text" canReplace="false" />
         <Constant number="6" />
       </DisplayMessage>
     </Instructions>
   </If>
-  <Comment style="comment" id="1416">
+  <Comment style="comment" id="1418">
     <Constant text="---- phase B: coast retrograde until the powered descent trigger height ----" style="comment-text" canReplace="false" />
   </Comment>
-  <LockNavSphere indicatorType="Retrograde" style="lock-nav-sphere" id="1417" />
-  <SetVariable id="1418" style="set-variable">
+  <LockNavSphere indicatorType="Retrograde" style="lock-nav-sphere" id="1419" />
+  <SetVariable id="1420" style="set-variable">
     <Variable list="false" local="false" variableName="Vd" />
     <BinaryOp op="-" style="op-sub">
       <Constant number="0" />
       <CraftProperty property="Vel.VerticalSurfaceVelocity" style="prop-name" />
     </BinaryOp>
   </SetVariable>
-  <SetVariable id="1419" style="set-variable">
+  <SetVariable id="1421" style="set-variable">
     <Variable list="false" local="false" variableName="Gm" />
     <BinaryOp op="/" style="op-div">
       <Variable list="false" local="false" variableName="Mu" />
@@ -288,7 +297,7 @@
       </BinaryOp>
     </BinaryOp>
   </SetVariable>
-  <SetVariable id="1420" style="set-variable">
+  <SetVariable id="1422" style="set-variable">
     <Variable list="false" local="false" variableName="Am" />
     <BinaryOp op="-" style="op-sub">
       <BinaryOp op="/" style="op-div">
@@ -298,7 +307,7 @@
       <Variable list="false" local="false" variableName="Gm" />
     </BinaryOp>
   </SetVariable>
-  <SetVariable id="1421" style="set-variable">
+  <SetVariable id="1423" style="set-variable">
     <Variable list="false" local="false" variableName="Hs" />
     <BinaryOp op="+" style="op-add">
       <BinaryOp op="*" style="op-mul">
@@ -323,7 +332,7 @@
       <Variable list="false" local="false" variableName="pTrigMin" />
     </BinaryOp>
   </SetVariable>
-  <While id="1427" style="while">
+  <While id="1429" style="while">
     <BoolOp op="and" style="op-and">
       <Comparison op="g" style="op-gt">
         <CraftProperty property="Altitude.AGL" style="prop-name" />
@@ -335,14 +344,14 @@
       </Comparison>
     </BoolOp>
     <Instructions>
-      <SetVariable id="1422" style="set-variable">
+      <SetVariable id="1424" style="set-variable">
         <Variable list="false" local="false" variableName="Vd" />
         <BinaryOp op="-" style="op-sub">
           <Constant number="0" />
           <CraftProperty property="Vel.VerticalSurfaceVelocity" style="prop-name" />
         </BinaryOp>
       </SetVariable>
-      <SetVariable id="1423" style="set-variable">
+      <SetVariable id="1425" style="set-variable">
         <Variable list="false" local="false" variableName="Gm" />
         <BinaryOp op="/" style="op-div">
           <Variable list="false" local="false" variableName="Mu" />
@@ -355,7 +364,7 @@
           </BinaryOp>
         </BinaryOp>
       </SetVariable>
-      <SetVariable id="1424" style="set-variable">
+      <SetVariable id="1426" style="set-variable">
         <Variable list="false" local="false" variableName="Am" />
         <BinaryOp op="-" style="op-sub">
           <BinaryOp op="/" style="op-div">
@@ -365,7 +374,7 @@
           <Variable list="false" local="false" variableName="Gm" />
         </BinaryOp>
       </SetVariable>
-      <SetVariable id="1425" style="set-variable">
+      <SetVariable id="1427" style="set-variable">
         <Variable list="false" local="false" variableName="Hs" />
         <BinaryOp op="+" style="op-add">
           <BinaryOp op="*" style="op-mul">
@@ -390,19 +399,19 @@
           <Variable list="false" local="false" variableName="pTrigMin" />
         </BinaryOp>
       </SetVariable>
-      <WaitSeconds id="1426" style="wait-seconds">
+      <WaitSeconds id="1428" style="wait-seconds">
         <Variable list="false" local="false" variableName="pDt" />
       </WaitSeconds>
     </Instructions>
   </While>
-  <Comment style="comment" id="1428">
+  <Comment style="comment" id="1430">
     <Constant text="---- phase C: powered descent with speed profile, throttle control and horizontal cancel ----" style="comment-text" canReplace="false" />
   </Comment>
-  <SetActivationGroup id="1429" style="set-ag">
+  <SetActivationGroup id="1431" style="set-ag">
     <Constant text="8" />
     <Constant style="true" bool="true" />
   </SetActivationGroup>
-  <While id="1444" style="while">
+  <While id="1446" style="while">
     <BoolOp op="and" style="op-and">
       <BoolOp op="and" style="op-and">
         <Not style="op-not">
@@ -419,14 +428,14 @@
       </Comparison>
     </BoolOp>
     <Instructions>
-      <SetVariable id="1430" style="set-variable">
+      <SetVariable id="1432" style="set-variable">
         <Variable list="false" local="false" variableName="Vd" />
         <BinaryOp op="-" style="op-sub">
           <Constant number="0" />
           <CraftProperty property="Vel.VerticalSurfaceVelocity" style="prop-name" />
         </BinaryOp>
       </SetVariable>
-      <SetVariable id="1431" style="set-variable">
+      <SetVariable id="1433" style="set-variable">
         <Variable list="false" local="false" variableName="Gm" />
         <BinaryOp op="/" style="op-div">
           <Variable list="false" local="false" variableName="Mu" />
@@ -439,7 +448,7 @@
           </BinaryOp>
         </BinaryOp>
       </SetVariable>
-      <SetVariable id="1432" style="set-variable">
+      <SetVariable id="1434" style="set-variable">
         <Variable list="false" local="false" variableName="Am" />
         <BinaryOp op="-" style="op-sub">
           <BinaryOp op="/" style="op-div">
@@ -449,21 +458,21 @@
           <Variable list="false" local="false" variableName="Gm" />
         </BinaryOp>
       </SetVariable>
-      <SetVariable id="1433" style="set-variable">
+      <SetVariable id="1435" style="set-variable">
         <Variable list="false" local="false" variableName="HN" />
         <VectorOp op="dot" style="vec-op-2">
           <CraftProperty property="Vel.SurfaceVelocity" style="prop-name" />
           <CraftProperty property="Nav.North" style="prop-name" />
         </VectorOp>
       </SetVariable>
-      <SetVariable id="1434" style="set-variable">
+      <SetVariable id="1436" style="set-variable">
         <Variable list="false" local="false" variableName="HE" />
         <VectorOp op="dot" style="vec-op-2">
           <CraftProperty property="Vel.SurfaceVelocity" style="prop-name" />
           <CraftProperty property="Nav.East" style="prop-name" />
         </VectorOp>
       </SetVariable>
-      <SetVariable id="1435" style="set-variable">
+      <SetVariable id="1437" style="set-variable">
         <Variable list="false" local="false" variableName="HSp" />
         <MathFunction function="sqrt" style="op-math">
           <BinaryOp op="+" style="op-add">
@@ -478,7 +487,7 @@
           </BinaryOp>
         </MathFunction>
       </SetVariable>
-      <SetVariable id="1436" style="set-variable">
+      <SetVariable id="1438" style="set-variable">
         <Variable list="false" local="false" variableName="Vdes" />
         <BinaryOp op="max" style="op-max">
           <Variable list="false" local="false" variableName="pFinalV" />
@@ -502,7 +511,7 @@
           </BinaryOp>
         </BinaryOp>
       </SetVariable>
-      <SetVariable id="1437" style="set-variable">
+      <SetVariable id="1439" style="set-variable">
         <Variable list="false" local="false" variableName="Tilt" />
         <BinaryOp op="*" style="op-mul">
           <BinaryOp op="min" style="op-min">
@@ -524,7 +533,7 @@
           </BinaryOp>
         </BinaryOp>
       </SetVariable>
-      <SetVariable id="1438" style="set-variable">
+      <SetVariable id="1440" style="set-variable">
         <Variable list="false" local="false" variableName="Hdg" />
         <BinaryOp op="*" style="op-mul">
           <Variable list="false" local="false" variableName="A2D" />
@@ -540,7 +549,7 @@
           </BinaryOp>
         </BinaryOp>
       </SetVariable>
-      <SetVariable id="1439" style="set-variable">
+      <SetVariable id="1441" style="set-variable">
         <Variable list="false" local="false" variableName="Thr" />
         <BinaryOp op="min" style="op-min">
           <Constant number="1" />
@@ -573,41 +582,41 @@
           </BinaryOp>
         </BinaryOp>
       </SetVariable>
-      <SetInput input="throttle" style="set-input" id="1440">
+      <SetInput input="throttle" style="set-input" id="1442">
         <Variable list="false" local="false" variableName="Thr" />
       </SetInput>
-      <SetTargetHeading property="pitch" style="set-heading" id="1441">
+      <SetTargetHeading property="pitch" style="set-heading" id="1443">
         <BinaryOp op="-" style="op-sub">
           <Constant number="90" />
           <Variable list="false" local="false" variableName="Tilt" />
         </BinaryOp>
       </SetTargetHeading>
-      <SetTargetHeading property="heading" style="set-heading" id="1442">
+      <SetTargetHeading property="heading" style="set-heading" id="1444">
         <Variable list="false" local="false" variableName="Hdg" />
       </SetTargetHeading>
-      <WaitSeconds id="1443" style="wait-seconds">
+      <WaitSeconds id="1445" style="wait-seconds">
         <Variable list="false" local="false" variableName="pDt" />
       </WaitSeconds>
     </Instructions>
   </While>
-  <SetInput input="throttle" style="set-input" id="1445">
+  <SetInput input="throttle" style="set-input" id="1447">
     <Constant number="0" />
   </SetInput>
-  <If id="1447" style="if">
+  <If id="1449" style="if">
     <CraftProperty property="Misc.Grounded" style="prop-name" />
     <Instructions>
-      <DisplayMessage id="1446" style="display">
+      <DisplayMessage id="1448" style="display">
         <Constant text="Touchdown. Luna auto-land complete." style="comment-text" canReplace="false" />
         <Constant number="6" />
       </DisplayMessage>
     </Instructions>
   </If>
-  <If id="1449" style="if">
+  <If id="1451" style="if">
     <Not style="op-not">
       <CraftProperty property="Misc.Grounded" style="prop-name" />
     </Not>
     <Instructions>
-      <DisplayMessage id="1448" style="display">
+      <DisplayMessage id="1450" style="display">
         <Constant text="Auto-land ended without touchdown (no thrust, timeout, or engine failure)." style="comment-text" canReplace="false" />
         <Constant number="6" />
       </DisplayMessage>

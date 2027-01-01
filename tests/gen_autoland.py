@@ -54,6 +54,9 @@ def WAITS(v):         return E('WaitSeconds', {'id': nid(), 'style': 'wait-secon
 def IF(cond, body):   return E('If', {'id': nid(), 'style': 'if'}, [cond, E('Instructions', {}, body)])
 def WHILE(cond, body):return E('While', {'id': nid(), 'style': 'while'}, [cond, E('Instructions', {}, body)])
 def LOCK(ind):        return E('LockNavSphere', {'indicatorType': ind, 'style': 'lock-nav-sphere', 'id': nid()})
+def SETPART(name, on): return E('SetCraftProperty', {'property': 'Part.SetActivated', 'id': nid(), 'style': 'set-part'},
+                                [E('CraftProperty', {'property': 'Part.NameToID', 'style': 'part-id'}, [E('Constant', {'text': name})]),
+                                 E('Constant', {'style': 'true', 'bool': 'true' if on else 'false'})])
 def SETAG(group, on): return E('SetActivationGroup', {'id': nid(), 'style': 'set-ag'},
                                [E('Constant', {'text': group}), E('Constant', {'style': 'true', 'bool': 'true' if on else 'false'})])
 def NOTE(text):       return E('Comment', {'style': 'comment', 'id': nid()}, [T(text)])
@@ -99,7 +102,9 @@ thread = [
     NOTE('---- Luna auto-land: setup ----'),
     SETV('Mu', B('*', N('6.6743e-11'), PLANET('mass'))),
     SETV('Rp', PLANET('radius')),
-    MSG('Luna auto-land armed. Requires landing engines activated and landing legs in group 8.'),
+    NOTE('---- activate the descent propulsion system (throttleable, stage 11) by part name ----'),
+    SETPART('Descent Propulsion System', True),
+    MSG('Luna auto-land armed. Descent Propulsion System activated; landing legs on group 8.'),
 
     NOTE('---- phase A: deorbit burn if periapsis is above target ----'),
     IF(C('g', CP('Orbit.Periapsis'), V('pTgtPe')), [
@@ -118,7 +123,7 @@ thread = [
           common_descent_state() + [trigger_height(), WAITS(V('pDt'))]),
 
     NOTE('---- phase C: powered descent with speed profile, throttle control and horizontal cancel ----'),
-    SETAG('8', True),
+    SETAG('8', True),  # Landing Legs group: Crew Cabin group index 7 (1-based 8)
     WHILE(AND(NOT(GROUNDED), C('l', TIME, V('pMaxT')), C('g', V('Am'), N('0'))), [
         *common_descent_state(),
         SETV('HN', DOT(CP('Vel.SurfaceVelocity'), CP('Nav.North'))),
